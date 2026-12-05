@@ -76,4 +76,12 @@ public interface ToolMaterials {
             50,
             null
     );
+    ToolMaterial OMNI = new ToolMaterial(
+            BlockTags.INCORRECT_FOR_NETHERITE_TOOL,
+            1000,
+            20f,
+            4f,
+            50,
+            null
+    );
 }

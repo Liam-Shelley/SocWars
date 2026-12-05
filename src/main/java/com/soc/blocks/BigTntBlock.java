@@ -3,6 +3,7 @@ package com.soc.blocks;
 import com.soc.entities.BigTntEntity;
 import com.soc.game.manager.GamesManager;
 import com.soc.util.Sounds;
+import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.LivingEntity;
@@ -24,6 +25,18 @@ public class BigTntBlock extends Block {
     public BigTntBlock(Settings settings, BigTntEntity.BigTntType tntType) {
         super(settings);
         this.tntType = tntType;
+    }
+
+    public static BigTntBlock nuclear(AbstractBlock.Settings settings) {
+        return new BigTntBlock(settings, BigTntEntity.BigTntType.NUCLEAR);
+    }
+
+    public static BigTntBlock hydrogen(AbstractBlock.Settings settings) {
+        return new BigTntBlock(settings, BigTntEntity.BigTntType.HYDROGEN);
+    }
+
+    public static BigTntBlock doom(AbstractBlock.Settings settings) {
+        return new BigTntBlock(settings, BigTntEntity.BigTntType.DOOM);
     }
 
     @Override

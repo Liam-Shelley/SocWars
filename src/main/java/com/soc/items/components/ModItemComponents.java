@@ -5,6 +5,8 @@ import com.soc.SocWars;
 import com.soc.items.util.ExtendedRarity;
 import com.soc.util.ServerArmPose;
 import net.minecraft.component.ComponentType;
+import net.minecraft.component.type.EquippableComponent;
+import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageType;
 import net.minecraft.item.consume.UseAction;
@@ -15,6 +17,7 @@ import net.minecraft.registry.RegistryKeys;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.Unit;
 
+import java.util.List;
 import java.util.function.Predicate;
 
 public interface ModItemComponents {
@@ -218,5 +221,10 @@ public interface ModItemComponents {
 			Registries.DATA_COMPONENT_TYPE,
 			Identifier.of(SocWars.MOD_ID, "full_death_protection"),
 			ComponentType.<Float>builder().codec(Codec.FLOAT).build()
+	);
+	ComponentType<List<EquippableComponent>> MULTI_EQUIPPABLE = Registry.register(
+			Registries.DATA_COMPONENT_TYPE,
+			Identifier.of(SocWars.MOD_ID, "multi_equippable"),
+			ComponentType.<List<EquippableComponent>>builder().codec(Codec.list(EquippableComponent.CODEC)).build()
 	);
 }

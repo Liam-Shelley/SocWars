@@ -1,9 +1,12 @@
 package com.soc.mixin;
 
+import com.llamalad7.mixinextras.expression.Definition;
+import com.llamalad7.mixinextras.expression.Expression;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.soc.effects.util.OnEffectRemoved;
-import com.soc.items.components.ModItemComponents;
 import com.soc.items.components.ArmourSetBonus;
+import com.soc.items.components.ModItemComponents;
 import com.soc.lib.ModEntityAttributes;
 import com.soc.util.MutableBoolean;
 import net.minecraft.component.DataComponentTypes;
@@ -118,4 +121,16 @@ public abstract class LivingEntityMixin extends EntityMixin {
     @SuppressWarnings("CancellableInjectionUsage")
     @Inject(method = "tryUseDeathProtector", at = @At(value = "JUMP", opcode = Opcodes.IFNULL, ordinal = 1), cancellable = true)
     protected void socwars$customDeathProtectors(DamageSource source, CallbackInfoReturnable<Boolean> cir) {}
+
+    //MultiEquippable component god this is going to suck
+
+    //@Definition(id = "slot", local = @Local(type = EquipmentSlot.class))
+    //@Definition(id = "equippableComponent", local = @Local(type = EquippableComponent.class))
+    //@Expression("slot == ?.?()")
+    //@ModifyExpressionValue(method = "onEquipStack", at = @At("MIXINEXTRAS:EXPRESSION"))
+    //private boolean a(boolean original) {
+
+    //}
+
+    //@Inject(method = "equip")
 }

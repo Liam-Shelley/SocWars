@@ -1,6 +1,5 @@
 package com.soc.datagen;
 
-import com.soc.SocWars;
 import com.soc.items.util.ModItems;
 import com.soc.items.util.GenerateItem;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
@@ -10,10 +9,6 @@ import net.minecraft.client.data.ItemModelGenerator;
 import net.minecraft.client.data.Model;
 import net.minecraft.client.data.Models;
 import net.minecraft.item.Item;
-
-import java.util.Arrays;
-
-import static java.lang.reflect.Modifier.isStatic;
 
 public class SocWarsModelProvider extends FabricModelProvider {
 	public SocWarsModelProvider(FabricDataOutput output) {
@@ -27,27 +22,15 @@ public class SocWarsModelProvider extends FabricModelProvider {
 
 	@Override
 	public void generateItemModels(ItemModelGenerator itemModelGenerator) {
-		generateModelsForItemsDeclaredInClass(itemModelGenerator, ModItems.class);
+		SocWarsDataGenerator.forAnnotatedFieldInClass(ModItems.class, GenerateItem.class, Item.class, (item, annotation) -> {
+			itemModelGenerator.register(item, getModel(annotation.value()));
+		});
 	}
 
-	private static void generateModelsForItemsDeclaredInClass(ItemModelGenerator itemModelGenerator, Class<?> itemsClass) {
-		Arrays.stream(itemsClass.getDeclaredFields()).filter(field ->
-				isStatic(field.getModifiers()) &&
-				field.canAccess(null) &&
-				field.isAnnotationPresent(GenerateItem.class) &&
-				Item.class.isAssignableFrom(field.getType())
-		).forEach(field -> {
-			try {
-				final Item item = (Item)field.get(null);
-				final Model model = switch(field.getAnnotation(GenerateItem.class).value()) {
-					case GENERATED -> Models.GENERATED;
-					case HANDHELD -> Models.HANDHELD;
-				};
-
-				itemModelGenerator.register(item, model);
-			} catch (Exception e) {
-				SocWars.LOGGER.warn("Failed to generate item model for {}: {}", field.getName(), e.getMessage());
-			}
-		});
+	private static Model getModel(GenerateItem.Model value) {
+		return switch(value) {
+			case GENERATED -> Models.GENERATED;
+			case HANDHELD -> Models.HANDHELD;
+		};
 	}
 }

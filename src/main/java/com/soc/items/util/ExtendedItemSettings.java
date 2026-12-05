@@ -10,12 +10,14 @@ import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.*;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageType;
 import net.minecraft.entity.effect.StatusEffect;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.projectile.ArrowEntity;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 import net.minecraft.item.ToolMaterial;
 import net.minecraft.item.consume.ApplyEffectsConsumeEffect;
 import net.minecraft.item.consume.UseAction;
@@ -46,7 +48,7 @@ import static com.soc.lib.SocWarsLib.getHoldTimeSeconds;
 import static net.minecraft.component.type.PotionContentsComponent.buildTooltip;
 
 public class ExtendedItemSettings extends Item.Settings {
-	int RING_GRACE_TICKS = 9;
+	public static final int RING_GRACE_TICKS = 9;
 
 	public ExtendedItemSettings itemHit(ItemHitComponent component) {
 		return this.component(ModItemComponents.ITEM_HIT, component);
@@ -245,9 +247,17 @@ public class ExtendedItemSettings extends Item.Settings {
 		return this.bow(drawTime, arrowSpeed, arrowType, durability, 72000);
 	}
 
+	public <T extends ArrowEntity> ExtendedItemSettings bow(float drawTime, float arrowSpeed, EntityType<T> arrowType, int durability, boolean requiresSneaking) {
+		return this.bow(drawTime, arrowSpeed, arrowType, durability, 72000, requiresSneaking);
+	}
+
 	public <T extends ArrowEntity> ExtendedItemSettings bow(float drawTime, float arrowSpeed, EntityType<T> arrowType, int durability, int maxUseTime) {
+		return this.bow(drawTime, arrowSpeed, arrowType, durability, maxUseTime, false);
+	}
+
+	public <T extends ArrowEntity> ExtendedItemSettings bow(float drawTime, float arrowSpeed, EntityType<T> arrowType, int durability, int maxUseTime, boolean requiresSneaking) {
 		return this
-				.component(ModItemComponents.BOW, new BowComponent<>(drawTime, arrowSpeed, arrowType))
+				.component(ModItemComponents.BOW, new BowComponent<>(drawTime, arrowSpeed, arrowType, requiresSneaking))
 				.useAction(UseAction.BOW)
 				.useTime(maxUseTime)
 				.maxDamage(durability);
@@ -261,6 +271,27 @@ public class ExtendedItemSettings extends Item.Settings {
 		return this.component(ModItemComponents.EXTENDED_RARITY, rarity);
 	}
 
+	//public ExtendedItemSettings multiEquippable(EquippableComponent... slots) {
+	//	return this.component(ModItemComponents.MULTI_EQUIPPABLE, List.of(slots));
+	//} //TODO: Actually figure this out
+
+	public ExtendedItemSettings multiTool(ToolMaterial toolMaterial, float attackDamage, float attackSpeed, float disableBlockingTime) {
+		return this
+				.component(DataComponentTypes.TOOL, new ToolComponent(List.of(
+						ToolComponent.Rule.ofNeverDropping(Registries.createEntryLookup(Registries.BLOCK).getOrThrow(toolMaterial.incorrectBlocksForDrops())),
+						ToolComponent.Rule.ofAlwaysDropping(Registries.createEntryLookup(Registries.BLOCK).getOrThrow(BlockTags.PICKAXE_MINEABLE), toolMaterial.speed()),
+						ToolComponent.Rule.ofAlwaysDropping(Registries.createEntryLookup(Registries.BLOCK).getOrThrow(BlockTags.AXE_MINEABLE), toolMaterial.speed()),
+						ToolComponent.Rule.ofAlwaysDropping(Registries.createEntryLookup(Registries.BLOCK).getOrThrow(BlockTags.SHOVEL_MINEABLE), toolMaterial.speed()),
+						ToolComponent.Rule.ofAlwaysDropping(Registries.createEntryLookup(Registries.BLOCK).getOrThrow(BlockTags.HOE_MINEABLE), toolMaterial.speed()) //TODO: Shears Mineable tag?
+				), toolMaterial.speed(), 1, true))
+				.component(DataComponentTypes.WEAPON, new WeaponComponent(1, disableBlockingTime))
+				.attributeModifiers(toolMaterial.createToolAttributeModifiers(attackDamage, attackSpeed))
+				.maxDamage(toolMaterial.durability() * 3/2)
+				.enchantable(toolMaterial.enchantmentValue());
+	}
+
+
+
 	public static <T extends Entity> T spawnEntityWithVelocity(T entity, ServerWorld world, LivingEntity user, float speed) {
 		entity.setPosition(user.getEyePos().add(user.getRotationVector().multiply(0.75d)));
 		entity.setVelocity(user.getRotationVector().multiply(speed));
@@ -268,6 +299,14 @@ public class ExtendedItemSettings extends Item.Settings {
 		world.spawnEntity(entity);
 
 		return entity;
+	}
+
+	public static void unBow(ItemStack stack) {
+
+	}
+
+	public static void unFood(ItemStack stack) {
+
 	}
 
 	//region Overrides so that I can call my extended functions after the superclass functions
@@ -296,6 +335,11 @@ public class ExtendedItemSettings extends Item.Settings {
 	@Override
 	public ExtendedItemSettings sword(ToolMaterial material, float attackDamage, float attackSpeed) {
 		return (ExtendedItemSettings)super.sword(material, attackDamage, attackSpeed);
+	}
+
+	@Override
+	public ExtendedItemSettings equippable(EquipmentSlot slot) {
+		return (ExtendedItemSettings)super.equippable(slot);
 	}
 
 	@Override
@@ -331,6 +375,11 @@ public class ExtendedItemSettings extends Item.Settings {
 	@Override
 	public ExtendedItemSettings repairable(TagKey<Item> repairIngredientsTag) {
 		return (ExtendedItemSettings)super.repairable(repairIngredientsTag);
+	}
+
+	@Override
+	public ExtendedItemSettings food(FoodComponent foodComponent) {
+		return (ExtendedItemSettings)super.food(foodComponent);
 	}
 
 	//endregion

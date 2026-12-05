@@ -29,16 +29,21 @@ import static com.soc.lib.SocWarsLib.hasInfinity;
 import static net.minecraft.item.RangedWeaponItem.BOW_PROJECTILES;
 import static net.minecraft.item.RangedWeaponItem.load;
 
-public record BowComponent<T extends ArrowEntity>(float drawTime, float arrowSpeed, EntityType<T> arrowType) implements ItemStopUsingComponent, ItemUseComponent, ScaledUseDuration {
+public record BowComponent<T extends ArrowEntity>(float drawTime, float arrowSpeed, EntityType<T> arrowType, boolean requiresSneaking) implements ItemStopUsingComponent, ItemUseComponent, ScaledUseDuration {
 	public static final Codec<BowComponent<?>> CODEC = RecordCodecBuilder.create(builder -> builder.group(
 			Codec.FLOAT.fieldOf("draw_time").orElse(1f).forGetter(BowComponent::drawTime),
 			Codec.FLOAT.fieldOf("arrow_speed").orElse(1f).forGetter(BowComponent::arrowSpeed),
-			EntityType.CODEC.fieldOf("entity_type").forGetter(BowComponent::arrowType)
+			EntityType.CODEC.fieldOf("entity_type").forGetter(BowComponent::arrowType),
+			Codec.BOOL.fieldOf("requires_sneaking").orElse(false).forGetter(BowComponent::requiresSneaking)
 	).apply(builder, BowComponent::fromCodec));
 
+	public BowComponent(float drawTime, float arrowSpeed, EntityType<T> arrowType) {
+		this(drawTime, arrowSpeed, arrowType, false);
+	}
+
 	@SuppressWarnings("unchecked")
-	private static <T extends ArrowEntity> BowComponent<?> fromCodec(float drawTime, float velocity, EntityType<?> arrowType) {
-		return new BowComponent<>(drawTime, velocity, (EntityType<T>)arrowType);
+	private static <T extends ArrowEntity> BowComponent<?> fromCodec(float drawTime, float velocity, EntityType<?> arrowType, boolean requiresSneaking) {
+		return new BowComponent<>(drawTime, velocity, (EntityType<T>)arrowType, requiresSneaking);
 	}
 
 	public static void playBowSound(World world, LivingEntity user, float drawAmount) {
@@ -56,7 +61,7 @@ public record BowComponent<T extends ArrowEntity>(float drawTime, float arrowSpe
 
 	@Override
 	public ActionResult use(World world, PlayerEntity user, Hand hand) {
-		if (!getProjectileType(user.getStackInHand(hand), user, BOW_PROJECTILES).isEmpty()) {
+		if ((!this.requiresSneaking || user.isSneaking()) && !getProjectileType(user.getStackInHand(hand), user, BOW_PROJECTILES).isEmpty()) {
 			user.setCurrentHand(hand);
 			return ActionResult.CONSUME;
 		} else {
@@ -66,6 +71,8 @@ public record BowComponent<T extends ArrowEntity>(float drawTime, float arrowSpe
 
 	@Override
 	public boolean onStoppedUsing(ItemStack stack, World world, LivingEntity user, int remainingUseTicks) {
+		if (this.requiresSneaking && !user.isSneaking()) return false;
+
 		final float drawProgress = this.drawProgress(stack, remainingUseTicks, user);
 		if (!this.drawnEnoughToShoot(stack, remainingUseTicks, user, drawProgress)) return false;
 
@@ -81,7 +88,7 @@ public record BowComponent<T extends ArrowEntity>(float drawTime, float arrowSpe
 
 		playBowSound(world, user, drawProgress);
 
-		return false;
+		return true;
 	}
 
 	private void shootAll(ServerWorld world, LivingEntity shooter, Hand hand, ItemStack stack, List<ItemStack> projectiles, float speed, float divergence, boolean critical) {

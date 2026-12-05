@@ -14,25 +14,19 @@ import net.minecraft.util.math.Direction;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
-public class TierBlock extends HorizontalFacingBlock {
+public class TierBlock extends SimpleHorizontalFacingBlock {
     public static final MapCodec<TierBlock> CODEC = createCodec(settings -> new TierBlock(settings, 0));
     public static final IntProperty TIER = IntProperty.of("tier", 0, 3);
 
     public TierBlock(Settings settings, int tier) {
         super(settings);
-        this.setDefaultState(this.getDefaultState().with(TIER, tier).with(FACING, Direction.NORTH));
+        this.setDefaultState(this.getDefaultState().with(TIER, tier));
     }
 
     @Override
     protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
-        builder.add(TIER).add(FACING);
-    }
-
-    @Override
-    public void onPlaced(World world, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack itemStack) {
-        if (placer == null) return;
-
-        world.setBlockState(pos, state.with(FACING, Direction.getFacing(placer.getRotationVector().getHorizontal())));
+        super.appendProperties(builder);
+        builder.add(TIER);
     }
 
     @Override

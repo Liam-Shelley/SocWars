@@ -4,24 +4,37 @@ classTweaker v2 named
 accessible method net/minecraft/item/consume/ConsumeEffect$Type register (Ljava/lang/String;Lcom/mojang/serialization/MapCodec;Lnet/minecraft/network/codec/PacketCodec;)Lnet/minecraft/item/consume/ConsumeEffect$Type;
 accessible method net/minecraft/item/DebugStickItem cycle (Lnet/minecraft/block/BlockState;Lnet/minecraft/state/property/Property;Z)Lnet/minecraft/block/BlockState;
 accessible method net/minecraft/item/equipment/ArmorMaterials createDefenseMap (IIIII)Ljava/util/Map;
+accessible method net/minecraft/item/ToolMaterial createToolAttributeModifiers (FF)Lnet/minecraft/component/type/AttributeModifiersComponent;
+accessible method net/minecraft/block/TntBlock primeTnt (Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/entity/LivingEntity;)Z
+
+accessible field net/minecraft/entity/player/PlayerEntity ABSORPTION_AMOUNT Lnet/minecraft/entity/data/TrackedData;
+accessible field net/minecraft/client/render/model/BakedModelManager modelGroups Lit/unimi/dsi/fastutil/objects/Object2IntMap;
+accessible field net/minecraft/client/option/GameOptions soundVolumeLevels Ljava/util/Map;
+accessible field net/minecraft/component/ComponentMap$Builder components Lit/unimi/dsi/fastutil/objects/Reference2ObjectMap;
+accessible field net/minecraft/item/Item$Settings components Lnet/minecraft/component/ComponentMap$Builder;
+
+accessible field net/minecraft/entity/damage/DamageTracker recentDamage Ljava/util/List;
+
 accessible class net/minecraft/client/render/item/HeldItemRenderer$HandRenderType
 
 #bow stuff
 accessible method net/minecraft/item/RangedWeaponItem load (Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;Lnet/minecraft/entity/LivingEntity;)Ljava/util/List;
+accessible method net/minecraft/entity/projectile/PersistentProjectileEntity setPierceLevel (B)V
+
 accessible field net/minecraft/entity/projectile/PersistentProjectileEntity stack Lnet/minecraft/item/ItemStack;
 accessible field net/minecraft/entity/projectile/PersistentProjectileEntity weapon Lnet/minecraft/item/ItemStack;
-accessible method net/minecraft/entity/projectile/PersistentProjectileEntity setPierceLevel (B)V
 
 #recolourable edit boxes
 accessible field net/minecraft/client/gui/widget/EditBoxWidget textColor I
 mutable field net/minecraft/client/gui/widget/EditBoxWidget textColor I
 
 #structure template splitting
+accessible method net/minecraft/structure/StructureTemplate$PalettedBlockInfoList <init> (Ljava/util/List;)V
+
 accessible field net/minecraft/structure/StructureTemplate blockInfoLists Ljava/util/List;
 accessible field net/minecraft/structure/StructureTemplate entities Ljava/util/List;
 accessible field net/minecraft/structure/StructureTemplate size Lnet/minecraft/util/math/Vec3i;
 accessible field net/minecraft/structure/StructureTemplate author Ljava/lang/String;
-accessible method net/minecraft/structure/StructureTemplate$PalettedBlockInfoList <init> (Ljava/util/List;)V
 
 #stupid crashing fix that I don't understand the root cause of
 inject-interface net/minecraft/entity/ItemEntity net/minecraft/inventory/Inventory

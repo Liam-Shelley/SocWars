@@ -20,6 +20,7 @@ import net.minecraft.world.GameMode;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Comparator;
 import java.util.function.Consumer;
 
 import static com.soc.lib.SocWarsLib.*;
@@ -38,12 +39,20 @@ public class SocWarsItem extends Item { //I wonder if I should just turn this in
 		stack.streamAll(ItemHitAllComponent.class).forEach(itemHitAll -> itemHitAll.hit(player, stack));
 	}
 
+	//@Override
+	//public boolean onClicked(ItemStack stack, ItemStack otherStack, Slot slot, ClickType clickType, PlayerEntity player, StackReference cursorStackReference) {
+	//	return super.onClicked(stack, otherStack, slot, clickType, player, cursorStackReference);
+	//} //Maybe useful for MultiEquippable
+
 	@Override
 	public ActionResult use(World world, PlayerEntity user, Hand hand) {
-		return user.getStackInHand(hand)
+		final ActionResult result = user.getStackInHand(hand)
 				.streamAll(ItemUseComponent.class)
+				.sorted(Comparator.comparingInt(ItemUseComponent::priority))
 				.map(itemUse -> itemUse.use(world, user, hand))
-				.reduce(super.use(world, user, hand), (a, b) -> b.isAccepted() ? a : a.isAccepted() ? b : a); //Honestly I have no idea how I actually want to handle this
+				.reduce(ActionResult.PASS, SocWarsItem::combineActionResults);
+
+		return combineActionResults(result, super.use(world, user, hand)); //Honestly I have no idea how I actually want to handle this
 	}
 
 	@Override
@@ -68,7 +77,7 @@ public class SocWarsItem extends Item { //I wonder if I should just turn this in
 		return user.getStackInHand(hand)
 				.streamAll(ItemUseOnBlockComponent.class)
 				.map(itemUseOnBlock -> itemUseOnBlock.useOnBlock(world, user, hand, world.getBlockState(pos), pos, context.getSide()))
-				.reduce(super.useOnBlock(context), (a, b) -> b.isAccepted() ? a : a.isAccepted() ? b : a); //Ditto
+				.reduce(super.useOnBlock(context), SocWarsItem::combineActionResults); //Ditto
 	}
 
 	@Override
@@ -114,5 +123,9 @@ public class SocWarsItem extends Item { //I wonder if I should just turn this in
 
 	public static float getUseScale(ItemStack stack) {
 		return stack.streamAll(ScaledUseDuration.class).map(component -> component.getScale(stack)).reduce(1f, (a, b) -> a * b);
+	}
+
+	private static ActionResult combineActionResults(ActionResult a, ActionResult b) {
+		return b.isAccepted() ? a : a.isAccepted() ? b : a;
 	}
 }

@@ -2,6 +2,8 @@ package com.soc.items.util;
 
 import com.google.common.util.concurrent.AtomicDouble;
 import com.soc.SocWars;
+import com.soc.blocks.Omniblock;
+import com.soc.blocks.util.ModBlocks;
 import com.soc.effects.util.ModEffects;
 import com.soc.entities.*;
 import com.soc.entities.util.ModEntities;
@@ -29,6 +31,7 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
+import net.minecraft.block.TntBlock;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.*;
 import net.minecraft.enchantment.Enchantments;
@@ -47,6 +50,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.projectile.*;
 import net.minecraft.entity.projectile.thrown.EnderPearlEntity;
 import net.minecraft.item.*;
+import net.minecraft.item.consume.UseAction;
 import net.minecraft.item.equipment.EquipmentType;
 import net.minecraft.network.packet.s2c.play.ParticleS2CPacket;
 import net.minecraft.particle.ParticleTypes;
@@ -84,6 +88,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import static com.soc.blocks.Omniblock.DAMAGE;
 import static com.soc.blocks.util.ModBlocks.CHEST_PLACEHOLDER;
 import static com.soc.blocks.util.ModBlocks.MANY_BEDS_BLOCK;
 import static com.soc.game.manager.AbstractGameManager.getBlockDamagePredicate;
@@ -1187,16 +1192,7 @@ public interface ModItems {
 	);
 	@GenerateItem(HANDHELD)
 	Item FISHAXE = registerAndGroup("fishaxe", SocWarsItem::new, new ExtendedItemSettings()
-			.component(DataComponentTypes.TOOL, new ToolComponent(List.of(
-					ToolComponent.Rule.ofNeverDropping(Registries.createEntryLookup(Registries.BLOCK).getOrThrow(BlockTags.INCORRECT_FOR_NETHERITE_TOOL)),
-					ToolComponent.Rule.ofAlwaysDropping(Registries.createEntryLookup(Registries.BLOCK).getOrThrow(BlockTags.PICKAXE_MINEABLE), ToolMaterials.FISH.speed()),
-					ToolComponent.Rule.ofAlwaysDropping(Registries.createEntryLookup(Registries.BLOCK).getOrThrow(BlockTags.AXE_MINEABLE), ToolMaterials.FISH.speed()),
-					ToolComponent.Rule.ofAlwaysDropping(Registries.createEntryLookup(Registries.BLOCK).getOrThrow(BlockTags.SHOVEL_MINEABLE), ToolMaterials.FISH.speed()),
-					ToolComponent.Rule.ofAlwaysDropping(Registries.createEntryLookup(Registries.BLOCK).getOrThrow(BlockTags.HOE_MINEABLE), ToolMaterials.FISH.speed()) //TODO: Shears Mineable tag?
-			), ToolMaterials.FISH.speed(), 1, true))
-			.component(DataComponentTypes.WEAPON, new WeaponComponent(1, 2.5f))
-			.enchantable(50)
-			.maxDamage(ToolMaterials.FISH.durability() * 3/2)
+			.multiTool(ToolMaterials.FISH, 4f, -2.8f, 2f)
 			.rarity(Rarity.EPIC),
 			ItemGroups.TOOLS
 	);
@@ -2042,7 +2038,60 @@ public interface ModItems {
 			.rarity(Rarity.RARE),
 			ItemGroups.COMBAT
 	);
+	Item OMNIBLOCK = registerAndGroup("omniblock", SocWarsItem::new, new ExtendedItemSettings()
+			.rarity(ExtendedRarity.LEGENDARY)
+			.bow(1.2f, 3f, EntityType.ARROW, 1, true)
+			.multiTool(ToolMaterials.OMNI, 4f, -1f, 3f)
+			.itemUse(ItemUseComponent.withPriority((world, user, hand) -> {
+				final ItemStack stack = user.getStackInHand(hand);
+				if (user.isSneaking()) {
+					stack.set(ModItemComponents.USE_ACTION, UseAction.BOW);
+					stack.set(ModItemComponents.USE_TIME, 72000);
+				} else {
+					stack.set(ModItemComponents.USE_ACTION, UseAction.EAT);
+					stack.set(ModItemComponents.USE_TIME, ConsumableComponents.FOOD.getConsumeTicks());
+				}
 
+				return ActionResult.PASS;
+			}, -1))
+			.itemUseOnBlock((world, user, hand, state, pos, face) -> {
+				final ItemStack stack = user.getStackInHand(hand);
+				final Consumer<BlockPos> placeFunction = user.isSneaking() ?
+					blockPos -> {
+							stack.damage(300, user);
+							TntBlock.primeTnt(world, blockPos, user);
+					}:
+					blockPos -> {
+							world.setBlockState(blockPos, ModBlocks.OMNIBLOCK.getDefaultState().with(DAMAGE, (int)(stack.getOrDefault(DataComponentTypes.DAMAGE, 0) / Omniblock.DAMAGE_CONVERSION_FACTOR)));
+							stack.decrementUnlessCreative(1, user);
+					};
+
+				if (state.isReplaceable()) {
+					placeFunction.accept(pos);
+					return ActionResult.SUCCESS_SERVER;
+				}
+
+				final BlockPos offset = pos.offset(face);
+				if (world.getBlockState(offset).isReplaceable()) {
+					placeFunction.accept(offset);
+					return ActionResult.SUCCESS_SERVER;
+				}
+
+				return ActionResult.FAIL;
+			})
+			.food(new FoodComponent(10, 10f, true), ModConsumeEffects.DIAMOND_APPLE)
+			.itemFinishUse((stack, world, user) -> {
+				if (!user.isSneaking()) {
+					stack.damage(150, user, user.getActiveHand());
+					stack.decrementUnlessCreative(-1, user);
+				}
+			})
+			.component(ModItemComponents.CAN_CONDITIONALLY_CONSUME, entity -> !entity.isSneaking()),
+			ModItemGroups.BLOCKS_KEY,
+			ItemGroups.COMBAT,
+			ItemGroups.TOOLS,
+			ItemGroups.BUILDING_BLOCKS
+	);
 
 
 
