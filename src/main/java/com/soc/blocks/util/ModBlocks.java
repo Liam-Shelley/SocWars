@@ -25,6 +25,7 @@ import java.util.function.Function;
 import java.util.function.UnaryOperator;
 
 import static com.soc.blocks.util.GenerateBlockLoot.Type.SELF;
+import static com.soc.blocks.util.GenerateBlockLoot.Type.SELF_SILK_TOUCH;
 import static net.minecraft.item.Item.BLOCK_ITEMS;
 
 public interface ModBlocks {
@@ -111,7 +112,7 @@ public interface ModBlocks {
             true,
             ModItemGroups.BLOCKS_KEY
     );
-    @GenerateBlockLoot(SELF)
+    @GenerateBlockLoot(SELF_SILK_TOUCH)
     Block PERSPEX_BLOCK = ModBlocks.register("perspex_block", Block::new, AbstractBlock.Settings.create()
             .requiresTool()
             .strength(3f, 1200f).nonOpaque().solidBlock(Blocks::never),

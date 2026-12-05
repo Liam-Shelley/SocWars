@@ -19,6 +19,7 @@ public class SocWarsBlockLootTableProvider extends FabricBlockLootTableProvider 
 		SocWarsDataGenerator.forAnnotatedFieldInClass(ModBlocks.class, GenerateBlockLoot.class, Block.class, (block, annotation) -> {
 			switch(annotation.value()) {
 				case SELF -> this.addDrop(block);
+				case SELF_SILK_TOUCH -> this.addDropWithSilkTouch(block);
 			}
 		});
 	}

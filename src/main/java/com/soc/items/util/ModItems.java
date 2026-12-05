@@ -2084,6 +2084,7 @@ public interface ModItems {
 				if (!user.isSneaking()) {
 					stack.damage(150, user, user.getActiveHand());
 					stack.decrementUnlessCreative(-1, user);
+					if (user instanceof PlayerEntity player) player.getItemCooldownManager().set(stack, 10 * 20);
 				}
 			})
 			.component(ModItemComponents.CAN_CONDITIONALLY_CONSUME, entity -> !entity.isSneaking()),
