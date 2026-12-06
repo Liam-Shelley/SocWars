@@ -48,6 +48,7 @@
   "block.socwars.spawn_placeholder": "Spawn Placeholder",
   "block.socwars.team_shop_placeholder": "Team Shop Placeholder",
   "block.socwars.unobtanium_block": "Block of Unobtanium",
+  "commands.enchant.over_level": "Applying enchantment over maximum level of %s (%s)",
   "block.socwars.whiter_concrete": "Whiter Concrete",
   "block_pos": "(%s, %s, %s)",
   "button.kit_block.buy_kit": "Buy me! (%s %s)",

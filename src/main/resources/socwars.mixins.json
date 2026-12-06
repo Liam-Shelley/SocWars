@@ -6,6 +6,7 @@
     "AbstractBlockMixin",
     "AfterItemDroppedOnDropTrigger",
     "AfterPlayerLeaveEventTrigger",
+    "AllowAddingSameEnchantmentInCommand",
     "ApplyComponentWithAttributeModifiers",
     "BlockOffsetEvaluateNullPos",
     "BowAttackGoalRecognisesCustomBows",
@@ -64,6 +65,7 @@
     "SpongeSmokescreen",
     "ThrownEntityMixin",
     "UncapAttributes",
+    "UncapEnchantCommand",
     "VelocityPacketUnlimit"
   ],
   "injectors": {
