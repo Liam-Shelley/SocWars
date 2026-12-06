@@ -6,6 +6,7 @@ import net.minecraft.block.ShapeContext;
 import net.minecraft.entity.Entity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
+import net.minecraft.loot.context.LootWorldContext;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.shape.VoxelShape;
@@ -13,6 +14,7 @@ import net.minecraft.util.shape.VoxelShapes;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.WorldView;
 
+import java.util.List;
 import java.util.Objects;
 
 public class ManyBedsBlock extends ColourStateBlock {
@@ -42,5 +44,15 @@ public class ManyBedsBlock extends ColourStateBlock {
     @Override
     protected ItemStack getPickStack(WorldView world, BlockPos pos, BlockState state, boolean includeData) {
         return new ItemStack(Objects.requireNonNullElse(ModItems.MANY_BEDS_BLOCKS.get(state.get(ColourStateBlock.COLOUR)), Items.AIR));
+    }
+
+    //TODO: Redo this in a way that actually makes sense because this is awful
+    @Override
+    protected List<ItemStack> getDroppedStacks(BlockState state, LootWorldContext.Builder builder) {
+        final List<ItemStack> droppedStacks = super.getDroppedStacks(state, builder);
+
+		droppedStacks.replaceAll(stack -> new ItemStack(Objects.requireNonNullElse(ModItems.MANY_BEDS_BLOCKS.get(state.get(ColourStateBlock.COLOUR)), Items.AIR), stack.getCount()));
+
+        return droppedStacks;
     }
 }

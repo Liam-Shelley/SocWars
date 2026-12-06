@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "socwars:omni"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "socwars:omni"
+      }
+    ]
+  }
+}

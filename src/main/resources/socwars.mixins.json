@@ -23,6 +23,7 @@
     "DropSelectedItemOnDropTrigger",
     "EnderChestDepositableProperty",
     "EntityMixin",
+    "EquipmentHolderMixin",
     "ExplosionImplMixin",
     "ExplosiveProjectileEntityToggleAddParticles",
     "FluidBlockBreakCancel",
@@ -32,6 +33,7 @@
     "GetItemSettingsComponentsMap",
     "HungerTweaks",
     "ItemEntityInventoryMixin",
+    "ItemMixin",
     "ItemStackMixin",
     "JadeBlockMorphSpoof",
     "LightweightKnockbackModifier",
@@ -61,6 +63,7 @@
     "SkeletonsUseCustomBows",
     "SpongeSmokescreen",
     "ThrownEntityMixin",
+    "UncapAttributes",
     "VelocityPacketUnlimit"
   ],
   "injectors": {

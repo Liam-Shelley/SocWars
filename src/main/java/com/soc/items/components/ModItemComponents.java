@@ -222,9 +222,9 @@ public interface ModItemComponents {
 			Identifier.of(SocWars.MOD_ID, "full_death_protection"),
 			ComponentType.<Float>builder().codec(Codec.FLOAT).build()
 	);
-	ComponentType<List<EquippableComponent>> MULTI_EQUIPPABLE = Registry.register(
+	ComponentType<MultiEquippableComponent> MULTI_EQUIPPABLE = Registry.register(
 			Registries.DATA_COMPONENT_TYPE,
 			Identifier.of(SocWars.MOD_ID, "multi_equippable"),
-			ComponentType.<List<EquippableComponent>>builder().codec(Codec.list(EquippableComponent.CODEC)).build()
+			ComponentType.<MultiEquippableComponent>builder().codec(MultiEquippableComponent.CODEC).build()
 	);
 }

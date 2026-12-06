@@ -4,7 +4,8 @@
 
 	"textures": {
 		"0": "socwars:block/empty_spawn_placeholder",
-		"1": "minecraft:block/gray_concrete"
+		"1": "minecraft:block/gray_concrete",
+		"particle": "minecraft:block/gray_concrete"
 	},
 	"elements": [
 		{

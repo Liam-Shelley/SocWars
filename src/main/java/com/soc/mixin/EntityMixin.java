@@ -6,11 +6,15 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import com.soc.items.components.MultiEquippableComponent;
 import com.soc.mixinducks.OwnableLightningAccess;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.LightningEntity;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.data.DataTracker;
+import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
@@ -24,8 +28,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
-import static com.soc.lib.SocWarsLib.damageSource;
 
 @Mixin(Entity.class)
 abstract class EntityMixin {
@@ -46,6 +48,9 @@ abstract class EntityMixin {
 
 	@Shadow
 	public abstract Vec3d getVelocity();
+
+	@Shadow
+	public abstract EntityType<?> getType();
 
 	@SuppressWarnings("CancellableInjectionUsage")
 	@Inject(method = "getBoundingBox", at = @At("HEAD"), cancellable = true)
@@ -80,5 +85,13 @@ abstract class EntityMixin {
 	@WrapOperation(method = "onStruckByLightning", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;damage(Lnet/minecraft/server/world/ServerWorld;Lnet/minecraft/entity/damage/DamageSource;F)Z"))
 	private boolean socwars$lightningStrikeOwnerDamageSource(Entity instance, ServerWorld serverWorld, DamageSource damageSource, float v, Operation<Boolean> original, @Local(argsOnly = true) LightningEntity lightning) {
 		return original.call(instance, serverWorld, new DamageSource(damageSource.getTypeRegistryEntry(), ((OwnableLightningAccess)lightning).socwars$getOwner()), v); //No idea why I can't just call getOwner() here the interface has been injected and I thought that was how that was supposed to work
+	}
+
+	@Definition(id = "get", method = "Lnet/minecraft/item/ItemStack;get(Lnet/minecraft/component/ComponentType;)Ljava/lang/Object;")
+	@Definition(id = "EQUIPPABLE", field = "Lnet/minecraft/component/DataComponentTypes;EQUIPPABLE:Lnet/minecraft/component/ComponentType;")
+	@Expression("?.get(EQUIPPABLE)")
+	@ModifyExpressionValue(method = "shearEquipment", at = @At("MIXINEXTRAS:EXPRESSION"))
+	private Object socwars$shearMultiEquippable(Object original, @Local EquipmentSlot slot, @Local(argsOnly = true) MobEntity entity) {
+		return MultiEquippableComponent.get(original, slot, entity.getEquippedStack(slot));
 	}
 }

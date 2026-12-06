@@ -1,6 +1,11 @@
 package com.soc.mixin;
 
+import com.llamalad7.mixinextras.expression.Definition;
+import com.llamalad7.mixinextras.expression.Expression;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.sugar.Local;
 import com.soc.items.components.ModItemComponents;
+import com.soc.items.components.MultiEquippableComponent;
 import com.soc.networking.s2c.CustomDeathProtectionPayload;
 import com.soc.player.Morph;
 import com.soc.player.PlayerData;
@@ -9,6 +14,7 @@ import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
@@ -20,7 +26,7 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
@@ -100,5 +106,13 @@ abstract class PlayerEntityMixin extends LivingEntityMixin {
 		}
 
 		stack.decrementUnlessCreative(1, (PlayerEntity)(Object)this);
+	}
+
+	@Definition(id = "get", method = "Lnet/minecraft/item/ItemStack;get(Lnet/minecraft/component/ComponentType;)Ljava/lang/Object;")
+	@Definition(id = "EQUIPPABLE", field = "Lnet/minecraft/component/DataComponentTypes;EQUIPPABLE:Lnet/minecraft/component/ComponentType;")
+	@Expression("?.get(EQUIPPABLE)")
+	@ModifyExpressionValue(method = "isEquipped", at = @At("MIXINEXTRAS:EXPRESSION"))
+	private Object socwars$isEquippedMultiEquippable(Object original, @Local EquipmentSlot slot, @Local ItemStack stack) {
+		return MultiEquippableComponent.get(original, slot, stack);
 	}
 }

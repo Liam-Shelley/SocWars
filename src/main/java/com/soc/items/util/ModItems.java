@@ -2087,6 +2087,7 @@ public interface ModItems {
 					if (user instanceof PlayerEntity player) player.getItemCooldownManager().set(stack, 10 * 20);
 				}
 			})
+			.multiArmour(ModArmourMaterials.OMNI, EquipmentType.HELMET, EquipmentType.BOOTS, EquipmentType.LEGGINGS, EquipmentType.CHESTPLATE)
 			.component(ModItemComponents.CAN_CONDITIONALLY_CONSUME, entity -> !entity.isSneaking()),
 			ModItemGroups.BLOCKS_KEY,
 			ItemGroups.COMBAT,

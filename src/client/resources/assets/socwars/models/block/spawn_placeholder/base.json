@@ -2,7 +2,8 @@
 	"format_version": "1.21.6",
 	"credit": "Made with Blockbench",
 	"textures": {
-		"1": "minecraft:block/gray_concrete"
+		"1": "minecraft:block/gray_concrete",
+		"particle": "minecraft:block/gray_concrete"
 	},
 	"elements": [
 		{

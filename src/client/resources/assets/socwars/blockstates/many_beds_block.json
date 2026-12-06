@@ -44,6 +44,12 @@
     },
     "colour=black": {
       "model": "socwars:block/many_beds_block/black"
+    },
+    "colour=white": {
+      "model": "socwars:block/many_beds_block/white"
+    },
+    "colour=empty": {
+      "model": "socwars:block/many_beds_block/white"
     }
   }
 }

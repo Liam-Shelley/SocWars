@@ -1,5 +1,6 @@
 package com.soc.items.util;
 
+import com.google.common.collect.ImmutableList;
 import com.soc.items.components.*;
 import com.soc.items.components.ArmourSetBonus;
 import com.soc.util.ServerArmPose;
@@ -38,12 +39,14 @@ import net.minecraft.util.Rarity;
 import net.minecraft.util.Unit;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.function.Function;
 import java.util.function.IntFunction;
 import java.util.function.Predicate;
 import java.util.stream.IntStream;
 
+import static com.soc.items.components.MultiEquippableComponent.createMultiEquippableAttributeModifiers;
 import static com.soc.lib.SocWarsLib.getHoldTimeSeconds;
 import static net.minecraft.component.type.PotionContentsComponent.buildTooltip;
 
@@ -271,9 +274,13 @@ public class ExtendedItemSettings extends Item.Settings {
 		return this.component(ModItemComponents.EXTENDED_RARITY, rarity);
 	}
 
-	//public ExtendedItemSettings multiEquippable(EquippableComponent... slots) {
-	//	return this.component(ModItemComponents.MULTI_EQUIPPABLE, List.of(slots));
-	//} //TODO: Actually figure this out
+	public ExtendedItemSettings multiEquippable(EquippableComponent... components) {
+		return this.component(ModItemComponents.MULTI_EQUIPPABLE, new MultiEquippableComponent(components));
+	}
+
+	public ExtendedItemSettings multiEquippable(EquippableComponent base, EquipmentSlot... slots) {
+		return this.component(ModItemComponents.MULTI_EQUIPPABLE, new MultiEquippableComponent(base, slots));
+	}
 
 	public ExtendedItemSettings multiTool(ToolMaterial toolMaterial, float attackDamage, float attackSpeed, float disableBlockingTime) {
 		return this
@@ -290,7 +297,15 @@ public class ExtendedItemSettings extends Item.Settings {
 				.enchantable(toolMaterial.enchantmentValue());
 	}
 
-
+	public ExtendedItemSettings multiArmour(ArmorMaterial material, EquipmentType... types) {
+		return this
+				.attributeModifiers(createMultiEquippableAttributeModifiers(material, types))
+				.enchantable(material.enchantmentValue())
+				.repairable(material.repairIngredient())
+				.multiEquippable(
+					EquippableComponent.builder(null).equipSound(material.equipSound()).model(material.assetId()).build(), Arrays.stream(types).map(EquipmentType::getEquipmentSlot).toArray(EquipmentSlot[]::new)
+				);
+	}
 
 	public static <T extends Entity> T spawnEntityWithVelocity(T entity, ServerWorld world, LivingEntity user, float speed) {
 		entity.setPosition(user.getEyePos().add(user.getRotationVector().multiply(0.75d)));
@@ -344,6 +359,15 @@ public class ExtendedItemSettings extends Item.Settings {
 
 	@Override
 	public ExtendedItemSettings attributeModifiers(AttributeModifiersComponent attributeModifiersComponent) {
+		if (this.components.contains(DataComponentTypes.ATTRIBUTE_MODIFIERS)) {
+			final AttributeModifiersComponent base = (AttributeModifiersComponent)this.components.components.get(DataComponentTypes.ATTRIBUTE_MODIFIERS);
+			final ImmutableList.Builder<AttributeModifiersComponent.Entry> combinedModifiersBuilder = ImmutableList.builder();
+
+			combinedModifiersBuilder.addAll(base.modifiers());
+			combinedModifiersBuilder.addAll(attributeModifiersComponent.modifiers());
+
+			return (ExtendedItemSettings)super.attributeModifiers(new AttributeModifiersComponent(combinedModifiersBuilder.build()));
+		}
 		return (ExtendedItemSettings)super.attributeModifiers(attributeModifiersComponent);
 	}
 
