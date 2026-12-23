@@ -193,11 +193,16 @@ public interface ModEntities {
             .trackingTickInterval(20)
     );
     EntityType<DecoyEntity> DECOY = ModEntities.registerType(Identifier.of(SocWars.MOD_ID, "decoy"), EntityType.Builder.create(DecoyEntity::new, SpawnGroup.MISC)
-            //Worth doing to avoid issues?    .disableSaving()
             .dropsNothing()
             .dimensions(0.6f, 1.8f)
             .maxTrackingRange(4)
             .eyeHeight(1.62f)
+    );
+    EntityType<CaltropEntity> CALTROP = ModEntities.registerType(Identifier.of(SocWars.MOD_ID, "caltrop"), EntityType.Builder.<CaltropEntity>create(CaltropEntity::new, SpawnGroup.MISC)
+            .dropsNothing()
+            .dimensions(0.3f, 0.3f)
+            .maxTrackingRange(2)
+            .eyeHeight(0.1f)
     );
 
     static <T extends Entity> EntityType<T> registerType(Identifier id, EntityType.Builder<T> type) {

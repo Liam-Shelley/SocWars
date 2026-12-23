@@ -54,7 +54,7 @@ public class SocWarsClient implements ClientModInitializer {
 		DeathNoteVignette.initialise();
 
 		EntityModelLayers.initialise();
-		EntityRenderers.initialise();
+		ModEntityRenderers.initialise();
 		BlockEntityRenderers.initialise();
 		BlockRenderLayers.initialise();
 

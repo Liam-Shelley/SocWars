@@ -7,10 +7,9 @@ import com.soc.renderer.entity.*;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.block.Blocks;
 import net.minecraft.client.render.entity.ArrowEntityRenderer;
-import net.minecraft.client.render.entity.EntityRendererFactory;
 import net.minecraft.util.Identifier;
 
-public interface EntityRenderers {
+public interface ModEntityRenderers {
     static void initialise() {
         EntityRendererRegistry.register(ModEntities.NUCLEAR_BOMB, BigTntRenderer::new);
         EntityRendererRegistry.register(ModEntities.HYDROGEN_BOMB, BigTntRenderer::new);
@@ -40,5 +39,6 @@ public interface EntityRenderers {
         EntityRendererRegistry.register(ModEntities.UNSTOPPABLE_BOW_ARROW, ArrowEntityRenderer::new);
         EntityRendererRegistry.register(ModEntities.SEEKING_BOW_ARROW, ArrowEntityRenderer::new);
         EntityRendererRegistry.register(ModEntities.DECOY, DecoyEntityRenderer::new);
+        EntityRendererRegistry.register(ModEntities.CALTROP, CaltropEntityRenderer::new);
     }
 }

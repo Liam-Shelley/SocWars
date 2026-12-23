@@ -2096,6 +2096,13 @@ public interface ModItems {
 			.rarity(Rarity.RARE),
 			ItemGroups.COMBAT
 	);
+	@GenerateItem(GENERATED)
+	Item CALTROPS = registerAndGroup("caltropes", SocWarsItem::new, new ExtendedItemSettings()
+			.maxCount(64)
+			.throwable(CaltropEntity::new, 0.9f)
+			.rarity(Rarity.UNCOMMON),
+			ItemGroups.COMBAT
+	);
 
 
 

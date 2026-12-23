@@ -2,7 +2,7 @@ package com.soc.entities;
 
 import com.soc.entities.util.ModEntities;
 import com.soc.networking.s2c.BatchParticlePayload;
-import com.soc.networking.s2c.ModTrackedData;
+import com.soc.entities.util.ModTrackedData;
 import com.soc.util.ModCodecs;
 import com.soc.util.ModItemTags;
 import com.soc.util.SphereExplosion;

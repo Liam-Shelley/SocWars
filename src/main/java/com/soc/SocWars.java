@@ -22,7 +22,7 @@ import com.soc.lib.Events;
 import com.soc.networking.C2SPayloads;
 import com.soc.networking.C2SReceivers;
 import com.soc.networking.S2CPayloads;
-import com.soc.networking.s2c.ModTrackedData;
+import com.soc.entities.util.ModTrackedData;
 import com.soc.player.CollectiblesManager;
 import com.soc.player.DeathNoteState;
 import com.soc.player.PlayerDataManager;

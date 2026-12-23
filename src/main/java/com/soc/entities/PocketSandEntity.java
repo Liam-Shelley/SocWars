@@ -18,7 +18,7 @@ public class PocketSandEntity extends ThrownEntity {
     }
 
     public PocketSandEntity(LivingEntity user) {
-        super(ModEntities.POCKET_SAND, user.getWorld());
+        this(ModEntities.POCKET_SAND, user.getWorld());
     }
 
     @Override
