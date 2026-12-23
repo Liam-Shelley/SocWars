@@ -100,7 +100,7 @@ abstract class PlayerEntityMixin extends LivingEntityMixin {
 		if ((Object)this instanceof ServerPlayerEntity serverPlayer) {
 			final CustomDeathProtectionPayload payload = new CustomDeathProtectionPayload(serverPlayer.getId(), stack.copy());
 
-			for (ServerPlayerEntity nearbyPlayer : PlayerLookup.world(serverPlayer.getWorld())) {
+			for (ServerPlayerEntity nearbyPlayer : PlayerLookup.around(serverPlayer.getWorld(), serverPlayer.getPos(), 50d)) {
 				ServerPlayNetworking.send(nearbyPlayer, payload);
 			}
 		}

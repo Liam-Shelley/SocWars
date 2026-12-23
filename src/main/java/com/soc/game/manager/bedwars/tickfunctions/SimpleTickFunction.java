@@ -25,7 +25,7 @@ public class SimpleTickFunction extends AbstractTickFunction {
     public static void initialise() {}
 
     public static final AbstractTickFunction HEAL_POOL = register(new SimpleTickFunction("heal_pool", PotionContentsComponent.createStack(Items.POTION, Potions.HEALING), (pos, team, tier, world) -> {
-        final List<Vec3d> positions = new ArrayList<>(); //Optimise this garbage at some point hey //nvm the managers take up like 0.5% of the tick time I don't need to optimise this
+        final List<Vec3d> positions = new ArrayList<>(); //Optimise this rubbish at some point hey | nvm the managers take up like 0.5% of the tick time I don't need to optimise this
         for (int i = 0; i < (tier << 2); i++) {
             positions.add(pos.add(randomCentredVec3d(world.random, 25)));
         }

@@ -7,6 +7,7 @@ import com.soc.renderer.entity.*;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.block.Blocks;
 import net.minecraft.client.render.entity.ArrowEntityRenderer;
+import net.minecraft.client.render.entity.EntityRendererFactory;
 import net.minecraft.util.Identifier;
 
 public interface EntityRenderers {
@@ -38,5 +39,6 @@ public interface EntityRenderers {
         EntityRendererRegistry.register(ModEntities.ANTI_GRAVITY_BOW_ARROW, ArrowEntityRenderer::new);
         EntityRendererRegistry.register(ModEntities.UNSTOPPABLE_BOW_ARROW, ArrowEntityRenderer::new);
         EntityRendererRegistry.register(ModEntities.SEEKING_BOW_ARROW, ArrowEntityRenderer::new);
+        EntityRendererRegistry.register(ModEntities.DECOY, DecoyEntityRenderer::new);
     }
 }

@@ -681,6 +681,15 @@ public final class SocWarsLib {
         return list;
     }
 
+    public static <T> List<T> nObjects(int n, Supplier<T> supplier) {
+        final List<T> list = new ArrayList<>(n);
+        for (int i = 0; i < n; i++) {
+            list.add(supplier.get());
+        }
+
+        return list;
+    }
+
     public static @NotNull Item leatherArmour(EquipmentSlot slot) {
         return switch (slot) {
             case HEAD -> Items.LEATHER_HELMET;

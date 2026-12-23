@@ -1,19 +1,14 @@
 package com.soc.networking.c2s;
 
 import com.soc.SocWars;
-import com.soc.networking.HoldsBlockEntity;
+import com.soc.networking.helper.HoldsBlockEntity;
 import com.soc.networking.helper.BlockLocation;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
-import net.minecraft.network.codec.PacketCodecs;
 import net.minecraft.network.packet.CustomPayload;
-import net.minecraft.registry.RegistryKey;
-import net.minecraft.registry.RegistryKeys;
 import net.minecraft.util.Identifier;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
 
 public record MapBlockStructureCheckPayload(BlockLocation block) implements CustomPayload, HoldsBlockEntity {
     public static final Identifier MAP_BLOCK_STRUCTURE_CHECK_ID = Identifier.of(SocWars.MOD_ID, "map_block_structure_check");

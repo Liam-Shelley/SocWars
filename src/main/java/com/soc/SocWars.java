@@ -22,6 +22,7 @@ import com.soc.lib.Events;
 import com.soc.networking.C2SPayloads;
 import com.soc.networking.C2SReceivers;
 import com.soc.networking.S2CPayloads;
+import com.soc.networking.s2c.ModTrackedData;
 import com.soc.player.CollectiblesManager;
 import com.soc.player.DeathNoteState;
 import com.soc.player.PlayerDataManager;
@@ -57,6 +58,7 @@ public class SocWars implements ModInitializer {
 		C2SPayloads.initialise();
 		S2CPayloads.initialise();
 		C2SReceivers.initialise();
+		ModTrackedData.initialise();
 		Coroutines.initialise();
 		Events.initialise();
 		ModEvents.initialise();

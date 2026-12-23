@@ -11,7 +11,6 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.damage.DamageTypes;
-import net.minecraft.entity.data.DataTracker;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.screen.SimpleNamedScreenHandlerFactory;
@@ -46,16 +45,11 @@ public class BedwarsShopEntity extends LivingEntity {
     }
 
     @SuppressWarnings("UnusedReturnValue")
-    public static BedwarsShopEntity spawnWithPos(World world, Vec3d pos, ShopType shopType) {
+    public static BedwarsShopEntity spawnAtPos(World world, Vec3d pos, ShopType shopType) {
         final BedwarsShopEntity entity = new BedwarsShopEntity(shopType.getEntityType(), world, shopType);
         entity.setPosition(pos);
         world.spawnEntity(entity);
         return entity;
-    }
-
-    @Override
-    protected void initDataTracker(DataTracker.Builder builder) {
-        super.initDataTracker(builder);
     }
 
     @Override

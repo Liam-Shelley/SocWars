@@ -102,7 +102,7 @@ import static com.soc.util.SphereExplosion.fireExplosion;
 import static net.minecraft.item.Items.ENCHANTED_GOLDEN_APPLE;
 import static net.minecraft.item.Items.NETHERITE_SWORD;
 
-@SuppressWarnings("PointlessArithmeticExpression")
+@SuppressWarnings({"PointlessArithmeticExpression", "unused"})
 public interface ModItems {
 	//region some garbage that I need to move out
 	SoundEvent[] TAUNTS = {
@@ -252,9 +252,7 @@ public interface ModItems {
 	Item ORANGE_SWORD = registerAndGroup("orange_sword", SocWarsItem::new, new ExtendedItemSettings()
 			.sword(ToolMaterials.BASE, 5f, -2.1f)
 			.maxDamage(500)
-			.itemHit((stack, target, attacker) -> {
-				attacker.getWorld().playSound(null, attacker.getBlockPos(), Sounds.VINE_BOOM, SoundCategory.PLAYERS, 1f, 1f);
-			}),
+			.itemHit((stack, target, attacker) -> attacker.getWorld().playSound(null, attacker.getBlockPos(), Sounds.VINE_BOOM, SoundCategory.PLAYERS, 1f, 1f)),
 			ItemGroups.COMBAT
 	);
 	@GenerateItem(HANDHELD)
@@ -329,35 +327,30 @@ public interface ModItems {
 			.rarity(Rarity.RARE)
 			.sword(ToolMaterials.BASE, 4.5f, -2.2f)
 			.maxDamage(400)
-			.itemHit((stack, target, attacker) -> {
-				SphereExplosion.explode(target.getWorld(), target.getPos(), 2.5f, 0.5f, 1.4f, 0.75f, true, attacker, null);
-			}),
+			.itemHit((stack, target, attacker) -> SphereExplosion.explode(target.getWorld(), target.getPos(), 2.5f, 0.5f, 1.4f, 0.75f, true, attacker, null)),
 			ItemGroups.COMBAT
 	);
 	@GenerateItem(GENERATED)
 	Item SHATTERSTAR = registerAndGroup("shatterstar", SocWarsItem::new, new ExtendedItemSettings()
 			.maxCount(1)
 			.rarity(Rarity.RARE)
-			.itemHit((stack, target, attacker) -> {
-				modifyEquipment(target, attacker, ReplaceMode.PRESENT,
-						(targetEntity, slot) -> target.equipStack(slot, ItemStack.EMPTY),
-						(targetEntity, slot) -> target.setStackInHand(Hand.MAIN_HAND, ItemStack.EMPTY));
-			}),
+			.itemHit((stack, target, attacker) -> modifyEquipment(target, attacker, ReplaceMode.PRESENT,
+					(targetEntity, slot) -> target.equipStack(slot, ItemStack.EMPTY),
+					(targetEntity, slot) -> target.setStackInHand(Hand.MAIN_HAND, ItemStack.EMPTY))
+			),
 			ItemGroups.COMBAT
 	);
 	@GenerateItem(GENERATED)
 	Item LEATHERER = registerAndGroup("leatherer", SocWarsItem::new, new ExtendedItemSettings()
 			.maxCount(1)
 			.rarity(Rarity.RARE)
-			.itemHit((stack, target, attacker) -> {
-				modifyEquipment(target, attacker, ReplaceMode.NOT_LEATHER, (targetEntity, slot) -> {
-					final ItemStack item = leatherArmour(slot).getDefaultStack();
-					item.addEnchantment(enchantmentEntry(target.getWorld(), Enchantments.BINDING_CURSE), 1);
-					item.addEnchantment(enchantmentEntry(target.getWorld(), Enchantments.VANISHING_CURSE), 1);
+			.itemHit((stack, target, attacker) -> modifyEquipment(target, attacker, ReplaceMode.NOT_LEATHER, (targetEntity, slot) -> {
+				final ItemStack item = leatherArmour(slot).getDefaultStack();
+				item.addEnchantment(enchantmentEntry(target.getWorld(), Enchantments.BINDING_CURSE), 1);
+				item.addEnchantment(enchantmentEntry(target.getWorld(), Enchantments.VANISHING_CURSE), 1);
 
-					target.equipStack(slot, item);
-				}, null);
-			}),
+				target.equipStack(slot, item);
+			}, null)),
 			ItemGroups.COMBAT
 	);
 	@GenerateItem(HANDHELD)
@@ -380,9 +373,7 @@ public interface ModItems {
 	@GenerateItem(HANDHELD)
 	Item FLESHY_BLADE = registerAndGroup("fleshy_blade", SocWarsItem::new, new ExtendedItemSettings()
 			.sword(ToolMaterials.BASE, 6f, -2.2f)
-			.itemHit((stack, target, attacker) -> {
-				attacker.getWorld().playSound(null, target.getBlockPos(), Sounds.FLESH, SoundCategory.MASTER, 1f, 1f);
-			})
+			.itemHit((stack, target, attacker) -> attacker.getWorld().playSound(null, target.getBlockPos(), Sounds.FLESH, SoundCategory.MASTER, 1f, 1f))
 			.dynamicTooltip((stack, time) -> List.of(Text.translatable(time % 25 > 2 ? "tooltip.fleshy_blade" : "tooltip.fleshy_blade.wet").formatted(Formatting.RED))),
 			ItemGroups.COMBAT
 	);
@@ -391,9 +382,7 @@ public interface ModItems {
 			.sword(ToolMaterials.BASE, 5.5f, -2.5f)
 			.maxDamage(400)
 			.rarity(Rarity.RARE)
-			.itemHit((stack, target, attacker) -> {
-				fireExplosion(target.getWorld(), target.getBlockPos(), 4f, attacker);
-			}),
+			.itemHit((stack, target, attacker) -> fireExplosion(target.getWorld(), target.getBlockPos(), 4f, attacker)),
 			ItemGroups.COMBAT
 	);
 	@GenerateItem(HANDHELD)
@@ -426,9 +415,7 @@ public interface ModItems {
 	Item FULL_METAL_SWORD = registerAndGroup("full_metal_sword", SocWarsItem::new, new ExtendedItemSettings()
 			.sword(ToolMaterials.BASE, 4.5f, -2.3f)
 			.maxDamage(500)
-			.itemHit((stack, target, attacker) -> {
-				attacker.getWorld().playSound(null, attacker.getBlockPos(), Sounds.GET_SOME, SoundCategory.PLAYERS, 1f, 1f);
-			})
+			.itemHit((stack, target, attacker) -> attacker.getWorld().playSound(null, attacker.getBlockPos(), Sounds.GET_SOME, SoundCategory.PLAYERS, 1f, 1f))
 			.damageType(ModDamageTypes.FULL_METAL_SWORD)
 			.simpleTooltip(Text.translatable("tooltip.full_metal_sword")),
 			ItemGroups.COMBAT
@@ -441,13 +428,11 @@ public interface ModItems {
 					new AttributeModifiersComponent.Entry(EntityAttributes.MOVEMENT_SPEED, new EntityAttributeModifier(Identifier.of(SocWars.MOD_ID, "seeking_stick_speed"), 0.05d, EntityAttributeModifier.Operation.ADD_VALUE), AttributeModifierSlot.MAINHAND, AttributeModifiersComponent.Display.getHidden()),
 					new AttributeModifiersComponent.Entry(EntityAttributes.ATTACK_DAMAGE, new EntityAttributeModifier(Identifier.of(SocWars.MOD_ID, "seeking_stick_damage"), 6.5d, EntityAttributeModifier.Operation.ADD_VALUE), AttributeModifierSlot.MAINHAND)
 			)))
-			.itemHit((stack, target, attacker) -> {
-				GamesManager.getInstance().getGame(target).ifPresent(game -> {
-					if (game instanceof AbstractHidingGameManager<?, ?, ?> hidingGameManager) {
-						hidingGameManager.tryFindPlayer(attacker, (ServerPlayerEntity)target);
-					}
-				});
-			})
+			.itemHit((stack, target, attacker) -> GamesManager.getInstance().getGame(target).ifPresent(game -> {
+				if (game instanceof AbstractHidingGameManager<?, ?, ?> hidingGameManager) {
+					hidingGameManager.tryFindPlayer(attacker, (ServerPlayerEntity)target);
+				}
+			}))
 			.simpleTooltip(Text.translatable("tooltip.seeking_stick")),
 			ItemGroups.COMBAT
 	);
@@ -820,11 +805,9 @@ public interface ModItems {
 	Item GOO_SHOVEL = registerAndGroup("goo_shovel", SocWarsItem::new, new ExtendedItemSettings()
 			.sword(ToolMaterials.POTIONWEAPON, -2f, -3f)
 			.component(DataComponentTypes.TOOL, new ToolComponent(List.of(ToolComponent.Rule.ofNeverDropping(Registries.createEntryLookup(Registries.BLOCK).getOrThrow(BlockTags.INCORRECT_FOR_DIAMOND_TOOL)), ToolComponent.Rule.ofAlwaysDropping(Registries.createEntryLookup(Registries.BLOCK).getOrThrow(BlockTags.SHOVEL_MINEABLE), 6.5f)), 1.0f, 1, true))
-			.rarity(Rarity.UNCOMMON) //The code above is definitely okay and not terrible whatsoever //TODO: Make some custom method in ExtendedItemSettings to do this for me in an "elegant" way
+			.rarity(Rarity.UNCOMMON)
 			.maxDamage(20)
-			.itemHit((stack, target, attacker) -> {
-				target.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 5 * 20, 1, false, true));
-			}),
+			.itemHit((stack, target, attacker) -> target.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 5 * 20, 1, false, true))),
 			ItemGroups.COMBAT
 	);
 	@GenerateItem(HANDHELD)
@@ -833,9 +816,9 @@ public interface ModItems {
 			.rarity(Rarity.RARE)
 			.maxDamage(300)
 			.itemHit((stack, target, attacker) -> {
-				final Consumer<LivingEntity> effectApplicator = entity -> { //TODO: Extract this to a lib file because this is gross
+				final Consumer<LivingEntity> effectApplicator = entity -> { //TODO: Extract this because this is gross
 					entity.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 3 * 20, 6, false, true));
-					//entity.addStatusEffect(new StatusEffectInstance(ModEffects.NO_JUMPING, 3 * 20, 6, false, true)); //TODO: Make an effect that prevents jumping
+					entity.addStatusEffect(new StatusEffectInstance(ModEffects.ARTHRODESIS, 3 * 20, 1, false, true));
 				};
 				effectApplicator.accept(target);
 				effectApplicator.accept(attacker);
@@ -859,18 +842,14 @@ public interface ModItems {
 	);
 	@GenerateItem(HANDHELD)
 	Item RED_SWORD = registerAndGroup("red_sword", SocWarsItem::new, new ExtendedItemSettings()
-			.itemHit((stack, target, attacker) -> {
-				target.addStatusEffect(new StatusEffectInstance(StatusEffects.WEAKNESS, 5 * 20, 0, false, true));
-			})
+			.itemHit((stack, target, attacker) -> target.addStatusEffect(new StatusEffectInstance(StatusEffects.WEAKNESS, 5 * 20, 0, false, true)))
 			.sword(ToolMaterials.POTIONWEAPON, 1f, -2.1f)
 			.maxDamage(400),
 			ItemGroups.COMBAT
 	);
 	@GenerateItem(HANDHELD)
 	Item PURPLE_SWORD = registerAndGroup("purple_sword", SocWarsItem::new, new ExtendedItemSettings()
-			.itemHit((stack, target, attacker) -> {
-				attacker.addStatusEffect(new StatusEffectInstance(StatusEffects.INVISIBILITY, 1 * 20, 0, false, true));
-			})
+			.itemHit((stack, target, attacker) -> attacker.addStatusEffect(new StatusEffectInstance(StatusEffects.INVISIBILITY, 1 * 20, 0, false, true)))
 			.sword(ToolMaterials.POTIONWEAPON, 1f, -2.2f)
 			.rarity(Rarity.RARE)
 			.maxDamage(900),
@@ -923,22 +902,14 @@ public interface ModItems {
 	@GenerateItem(GENERATED)
 	Item SHRINKING_PILLS = registerAndGroup("shrinking_pills", SocWarsItem::new, new ExtendedItemSettings()
 			.rarity(Rarity.UNCOMMON)
-			.conditionallyConsumable(0.8f, (stack, world, user) -> {
-				scaleEntity(user, SQRT2 * 0.5f);
-			}, user -> {
-				return canMultiplyAttribute(user, EntityAttributes.SCALE, SCALE_MODIFIER_ID, SQRT2 * 0.5f, MAX_SCALE_FACTOR);
-			})
+			.conditionallyConsumable(0.8f, (stack, world, user) -> scaleEntity(user, SQRT2 * 0.5f), user -> canMultiplyAttribute(user, EntityAttributes.SCALE, SCALE_MODIFIER_ID, SQRT2 * 0.5f, MAX_SCALE_FACTOR))
 			.simpleTooltip(Text.translatable("tooltip.shrinking_pills")),
 			ItemGroups.FOOD_AND_DRINK
 	);
 	@GenerateItem(GENERATED)
 	Item BIGGENING_PILLS = registerAndGroup("biggening_pills", SocWarsItem::new, new ExtendedItemSettings()
 			.rarity(Rarity.UNCOMMON)
-			.conditionallyConsumable(0.8f, (stack, world, user) -> {
-				scaleEntity(user, SQRT2);
-			}, user -> {
-				return canMultiplyAttribute(user, EntityAttributes.SCALE, SCALE_MODIFIER_ID, SQRT2, MAX_SCALE_FACTOR);
-			})
+			.conditionallyConsumable(0.8f, (stack, world, user) -> scaleEntity(user, SQRT2), user -> canMultiplyAttribute(user, EntityAttributes.SCALE, SCALE_MODIFIER_ID, SQRT2, MAX_SCALE_FACTOR))
 			.simpleTooltip(Text.translatable("tooltip.biggening_pills")),
 			ItemGroups.FOOD_AND_DRINK
 	);
@@ -2093,6 +2064,37 @@ public interface ModItems {
 			ItemGroups.COMBAT,
 			ItemGroups.TOOLS,
 			ItemGroups.BUILDING_BLOCKS
+	);
+	@GenerateItem(HANDHELD)
+	Item DECOY_GLOVE = registerAndGroup("decoy_glove", SocWarsItem::new, new ExtendedItemSettings()
+			.maxCount(1)
+			.itemUse((world, user, hand) -> {
+				user.getStackInHand(hand).decrementUnlessCreative(1, user);
+
+				if (user instanceof ServerPlayerEntity serverPlayer) {
+					DecoyEntity.spawnFromPlayer(serverPlayer, false);
+				}
+
+				return ActionResult.SUCCESS;
+			})
+			.simpleTooltip(Text.translatable("tooltip.decoy_glove"))
+			.rarity(Rarity.UNCOMMON),
+			ItemGroups.COMBAT
+	);
+	@GenerateItem(HANDHELD)
+	Item DECOY_GLOVE_MK2 = registerAndGroup("decoy_glove_mk2", SocWarsItem::new, new ExtendedItemSettings()
+			.maxCount(1)
+			.itemUse((world, user, hand) -> {
+				user.getStackInHand(hand).decrementUnlessCreative(1, user);
+
+				if (user instanceof ServerPlayerEntity serverPlayer) {
+					DecoyEntity.spawnFromPlayer(serverPlayer, true);
+				}
+
+				return ActionResult.SUCCESS;
+			})
+			.rarity(Rarity.RARE),
+			ItemGroups.COMBAT
 	);
 
 

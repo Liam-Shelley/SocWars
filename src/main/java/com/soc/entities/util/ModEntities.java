@@ -192,6 +192,13 @@ public interface ModEntities {
             .maxTrackingRange(6)
             .trackingTickInterval(20)
     );
+    EntityType<DecoyEntity> DECOY = ModEntities.registerType(Identifier.of(SocWars.MOD_ID, "decoy"), EntityType.Builder.create(DecoyEntity::new, SpawnGroup.MISC)
+            //Worth doing to avoid issues?    .disableSaving()
+            .dropsNothing()
+            .dimensions(0.6f, 1.8f)
+            .maxTrackingRange(4)
+            .eyeHeight(1.62f)
+    );
 
     static <T extends Entity> EntityType<T> registerType(Identifier id, EntityType.Builder<T> type) {
         RegistryKey<EntityType<?>> key = RegistryKey.of(RegistryKeys.ENTITY_TYPE, id);

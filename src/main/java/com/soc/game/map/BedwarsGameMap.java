@@ -185,8 +185,8 @@ public class BedwarsGameMap extends AbstractGameMap {
     @Override
     public void placeMap() {
         super.placeMap();
-        this.individualShops.forEach(pos -> BedwarsShopEntity.spawnWithPos(this.world, this.pos(pos).toBottomCenterPos(), ShopType.INDIVIDUAL));
-        this.teamShops.forEach(pos -> BedwarsShopEntity.spawnWithPos(this.world, this.pos(pos).toBottomCenterPos(), ShopType.TEAM));
+        this.individualShops.forEach(pos -> BedwarsShopEntity.spawnAtPos(this.world, this.pos(pos).toBottomCenterPos(), ShopType.INDIVIDUAL));
+        this.teamShops.forEach(pos -> BedwarsShopEntity.spawnAtPos(this.world, this.pos(pos).toBottomCenterPos(), ShopType.TEAM));
     }
 
     @Override

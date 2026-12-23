@@ -10,6 +10,7 @@ public interface ModItemTags {
 	TagKey<Item> TOOLS = fromString("tools");
 	TagKey<Item> RINGS = fromString("rings");
 	TagKey<Item> SWORDS = fromString("swords");
+	TagKey<Item> DECOY_NO_HOLD = fromString("decoy_no_hold");
 	
 	private static TagKey<Item> fromString(String id) {
 		return TagKey.of(RegistryKeys.ITEM, Identifier.of(SocWars.MOD_ID, id));

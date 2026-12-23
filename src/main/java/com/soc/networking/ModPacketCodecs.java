@@ -16,6 +16,7 @@ import java.util.UUID;
 
 public interface ModPacketCodecs {
     PacketCodec<ByteBuf, UUID> UUID = PacketCodecs.STRING.xmap(java.util.UUID::fromString, java.util.UUID::toString);
+    PacketCodec<ByteBuf, UUID> NULLABLE_UUID = nullable(UUID);
     PacketCodec<ByteBuf, RegistryKey<World>> WORLD_KEY = RegistryKey.createPacketCodec(RegistryKeys.WORLD);
     PacketCodec<ByteBuf, BlockPos> BLOCK_POS = PacketCodecs.LONG.xmap(BlockPos::fromLong, BlockPos::asLong);
     PacketCodec<ByteBuf, BlockState> BLOCK_STATE = PacketCodecs.entryOf(Block.STATE_IDS);
@@ -24,6 +25,30 @@ public interface ModPacketCodecs {
             Vec3d.PACKET_CODEC, Box::getMaxPos,
             Box::new
     );
+
+    private static <T> PacketCodec<ByteBuf, T> nullable(PacketCodec<ByteBuf, T> packetCodec) {
+        return new PacketCodec<>() {
+            @Override
+            public T decode(ByteBuf buf) {
+                return buf.readBoolean() ? packetCodec.decode(buf) : null;
+            }
+
+            @Override
+            public void encode(ByteBuf buf, T value) {
+                if (value == null) {
+                    buf.writeBoolean(false);
+                } else {
+                    buf.writeBoolean(true);
+                    packetCodec.encode(buf, value);
+                }
+            }
+        };
+    }
+
+
+
+
+
 //    PacketCodec<ByteBuf, BufferedImage> IMAGE = new PacketCodec<>() {
 //        @Override
 //        public void encode(ByteBuf buf, BufferedImage value) {

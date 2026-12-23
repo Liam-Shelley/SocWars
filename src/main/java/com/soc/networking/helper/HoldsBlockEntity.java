@@ -1,9 +1,7 @@
-package com.soc.networking;
+package com.soc.networking.helper;
 
-import com.soc.networking.helper.BlockLocation;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.util.math.BlockPos;
 
 public interface HoldsBlockEntity {
     BlockEntity getBlockEntity(ServerPlayNetworking.Context context);
