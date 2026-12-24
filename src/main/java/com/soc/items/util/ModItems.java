@@ -2097,9 +2097,9 @@ public interface ModItems {
 			ItemGroups.COMBAT
 	);
 	@GenerateItem(GENERATED)
-	Item CALTROPS = registerAndGroup("caltropes", SocWarsItem::new, new ExtendedItemSettings()
+	Item CALTROPS = registerAndGroup("caltrops", SocWarsItem::new, new ExtendedItemSettings()
 			.maxCount(64)
-			.throwable(CaltropEntity::new, 0.9f)
+			.throwable(CaltropEntity::new, 0.4f)
 			.rarity(Rarity.UNCOMMON),
 			ItemGroups.COMBAT
 	);

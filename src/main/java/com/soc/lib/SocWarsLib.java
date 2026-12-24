@@ -664,12 +664,49 @@ public final class SocWarsLib {
     }
 
     public static int max(int... ints) {
+        if (ints.length == 0) return 0;
+
         int max = Integer.MIN_VALUE;
         for (int i : ints) {
             if (i > max) max = i;
         }
 
         return max;
+    }
+
+    public static int min(int... ints) {
+        if (ints.length == 0) return 0;
+
+        int min = Integer.MAX_VALUE;
+        for (int i : ints) {
+            if (i < min) min = i;
+        }
+
+        return min;
+    }
+
+    public static <T> double max(List<T> ins, ToDoubleFunction<T> mapper) {
+        if (ins.isEmpty()) return 0d;
+
+        double max = -Double.MAX_VALUE;
+        for (T in : ins) {
+            final double d = mapper.applyAsDouble(in);
+            if (d > max) max = d;
+        }
+
+        return max;
+    }
+
+    public static <T> double min(List<T> ins, ToDoubleFunction<T> mapper) {
+        if (ins.isEmpty()) return 0d;
+
+        double min = Double.MAX_VALUE;
+        for (T in : ins) {
+            final double d = mapper.applyAsDouble(in);
+            if (d < min) min = d;
+        }
+
+        return min;
     }
 
     public static <T> List<T> mapFromRange(int start, int end, IntFunction<T> mapper) {

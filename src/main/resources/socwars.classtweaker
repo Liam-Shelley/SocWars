@@ -36,6 +36,10 @@ accessible field net/minecraft/structure/StructureTemplate entities Ljava/util/L
 accessible field net/minecraft/structure/StructureTemplate size Lnet/minecraft/util/math/Vec3i;
 accessible field net/minecraft/structure/StructureTemplate author Ljava/lang/String;
 
+#screwing with entity dimensions
+accessible field net/minecraft/entity/Entity dimensions Lnet/minecraft/entity/EntityDimensions;
+accessible field net/minecraft/entity/Entity standingEyeHeight F
+
 #stupid crashing fix that I don't understand the root cause of
 inject-interface net/minecraft/entity/ItemEntity net/minecraft/inventory/Inventory
 
