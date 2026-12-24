@@ -1,16 +1,16 @@
 package com.soc.networking.helper;
 
 import com.soc.game.manager.bedwars.PlayerStats;
-import com.soc.networking.ModPacketCodecs;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
 import net.minecraft.network.codec.PacketCodecs;
+import net.minecraft.util.Uuids;
 
 import java.util.UUID;
 
 public final class PerPlayerBedwarsInfo {
     public static final PacketCodec<RegistryByteBuf, PerPlayerBedwarsInfo> PACKET_CODEC = PacketCodec.tuple(
-            ModPacketCodecs.UUID, PerPlayerBedwarsInfo::player,
+            Uuids.PACKET_CODEC, PerPlayerBedwarsInfo::player,
             PacketCodecs.BOOLEAN, PerPlayerBedwarsInfo::isAlive,
             PerPlayerBedwarsInfo::new
     );

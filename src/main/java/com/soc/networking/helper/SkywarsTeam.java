@@ -1,16 +1,16 @@
 package com.soc.networking.helper;
 
-import com.soc.networking.ModPacketCodecs;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
 import net.minecraft.network.codec.PacketCodecs;
+import net.minecraft.util.Uuids;
 
 import java.util.UUID;
 import java.util.stream.Stream;
 
 public class SkywarsTeam implements GameTeam {
     public static final PacketCodec<RegistryByteBuf, SkywarsTeam> PACKET_CODEC = PacketCodec.tuple(
-            ModPacketCodecs.UUID, SkywarsTeam::getPlayer,
+            Uuids.PACKET_CODEC, SkywarsTeam::getPlayer,
             PacketCodecs.INTEGER, team -> team.lives,
             SkywarsTeam::new
     );

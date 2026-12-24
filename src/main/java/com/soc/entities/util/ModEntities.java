@@ -180,7 +180,7 @@ public interface ModEntities {
     );
     EntityType<CaltropEntity> CALTROP = ModEntities.registerType(Identifier.of(SocWars.MOD_ID, "caltrop"), EntityType.Builder.<CaltropEntity>create(CaltropEntity::new, SpawnGroup.MISC)
             .dropsNothing()
-            .dimensions(0.3f, 0.3f)
+            .dimensions(0.4f, 0.35f)
             .maxTrackingRange(2)
     );
 
