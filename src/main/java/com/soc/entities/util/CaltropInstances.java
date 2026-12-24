@@ -10,12 +10,15 @@ import net.minecraft.util.math.Vec3d;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 
 import static com.soc.lib.SocWarsLib.max;
 import static com.soc.lib.SocWarsLib.min;
 
 public record CaltropInstances(List<Vec3d> instances) {
-	public record Merged(CaltropInstances instances, Vec3d offset) {}
+
+	public record Modified(CaltropInstances instances, Vec3d offset) {}
 
 	public static final Codec<CaltropInstances> CODEC = RecordCodecBuilder.create(instance -> instance.group(
 			Codec.list(Vec3d.CODEC).fieldOf("instances").forGetter(CaltropInstances::instances)
@@ -29,7 +32,7 @@ public record CaltropInstances(List<Vec3d> instances) {
 
 	public static final CaltropInstances DEFAULT = new CaltropInstances(List.of(Vec3d.ZERO));
 
-	public Merged merge(CaltropInstances other, Vec3d otherOffset) {
+	public Modified merge(CaltropInstances other, Vec3d otherOffset) {
 		final double minX = Math.min(min(this.instances, Vec3d::getX), min(other.instances, instance -> instance.getX() + otherOffset.x));
 		final double minZ = Math.min(min(this.instances, Vec3d::getZ), min(other.instances, instance -> instance.getZ() + otherOffset.z));
 		final double maxX = Math.max(max(this.instances, Vec3d::getX), max(other.instances, instance -> instance.getX() + otherOffset.x));
@@ -46,7 +49,31 @@ public record CaltropInstances(List<Vec3d> instances) {
 			instances.add(instance.add(otherOffset).subtract(offset)); //sorry gc
 		}
 
-		return new Merged(new CaltropInstances(instances), offset);
+		return new Modified(new CaltropInstances(instances), offset);
+	}
+
+	public Modified remove(int i) {
+		return this.removeInternal(list -> list.remove(i));
+	}
+
+	public Modified remove(Vec3d o) {
+		return this.removeInternal(list -> list.remove(o));
+	}
+
+	private Modified removeInternal(Consumer<List<?>> removeFunction) {
+		final List<Vec3d> instances = new ArrayList<>(this.instances);
+		removeFunction.accept(instances);
+
+		final double minX = min(instances, Vec3d::getX);
+		final double minZ = min(instances, Vec3d::getZ);
+		final double maxX = max(instances, Vec3d::getX);
+		final double maxZ = max(instances, Vec3d::getZ);
+
+		final Vec3d offset = new Vec3d((maxX + minX) * 0.5d, 0d, (maxZ + minZ) * 0.5d);
+
+		instances.replaceAll(instance -> instance.subtract(offset));
+
+		return new Modified(new CaltropInstances(instances), offset);
 	}
 
 	public float getWidth() {

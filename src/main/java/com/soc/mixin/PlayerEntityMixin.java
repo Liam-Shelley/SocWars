@@ -3,7 +3,10 @@ package com.soc.mixin;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import com.soc.entities.util.CanHitInContext;
 import com.soc.items.components.ModItemComponents;
 import com.soc.items.components.MultiEquippableComponent;
 import com.soc.networking.s2c.CustomDeathProtectionPayload;
@@ -41,6 +44,9 @@ abstract class PlayerEntityMixin extends LivingEntityMixin {
 	@Shadow
 	@Final
 	PlayerInventory inventory;
+
+	@Shadow
+	public abstract double getEntityInteractionRange();
 
 	@Override
 	protected void socwars$getBoundingBox(CallbackInfoReturnable<Box> cir) {
@@ -114,5 +120,11 @@ abstract class PlayerEntityMixin extends LivingEntityMixin {
 	@ModifyExpressionValue(method = "isEquipped", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private Object socwars$isEquippedMultiEquippable(Object original, @Local EquipmentSlot slot, @Local ItemStack stack) {
 		return MultiEquippableComponent.get(original, slot, stack);
+	}
+
+	@SuppressWarnings("ConstantValue")
+	@WrapOperation(method = "attack", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;sidedDamage(Lnet/minecraft/entity/damage/DamageSource;F)Z"))
+	private boolean socwars$canAttackInContext(Entity instance, DamageSource source, float amount, Operation<Boolean> original) {
+		return (!(instance instanceof CanHitInContext canHitInContext) || canHitInContext.canHit((PlayerEntity)(Object)this)) && original.call(instance, source, amount);
 	}
 }

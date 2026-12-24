@@ -40,7 +40,6 @@ public class CaltropEntityRenderer extends EntityRenderer<CaltropEntity, Caltrop
         }
 
         matrices.push();
-        matrices.translate(0f, -0.75f, 0f);
 
         for (Vec3d instance : state.instances) {
             matrices.push();
@@ -55,15 +54,20 @@ public class CaltropEntityRenderer extends EntityRenderer<CaltropEntity, Caltrop
 
     private static void renderHitboxes(CaltropEntityRenderState state, MatrixStack matrices, VertexConsumerProvider vertexConsumers) {
         final VertexConsumer vertexConsumer = vertexConsumers.getBuffer(RenderLayer.getLines());
-        final float hitboxWidth = state.entityType.getWidth() * 0.5f * WIDTH_COLLISION_SCALE;
-        final float hitboxHeight = state.entityType.getHeight() * HEIGHT_COLLISION_SCALE;
+        final float hitboxWidth = state.entityType.getWidth() * 0.5f ;
+        final float effectBoxWidth = hitboxWidth * WIDTH_COLLISION_SCALE;
+        final float hitboxHeight = state.entityType.getHeight();
+        final float effectBoxHeight = hitboxHeight * HEIGHT_COLLISION_SCALE;
 
         for (Vec3d instance : state.instances) {
             matrices.push();
 
             matrices.translate(instance);
+            if (state.instances.size() > 1) VertexRendering.drawBox(
+                    matrices, vertexConsumer, -hitboxWidth, 0d, -hitboxWidth, hitboxWidth, hitboxHeight, hitboxWidth, 0.2f, 1f, 0.2f, 1f
+            );
             VertexRendering.drawBox(
-                    matrices, vertexConsumer, -hitboxWidth, 0d, -hitboxWidth, hitboxWidth, hitboxHeight, hitboxWidth, 1f, 0.25f, 0.25f, 1f
+                    matrices, vertexConsumer, -effectBoxWidth, 0d, -effectBoxWidth, effectBoxWidth, effectBoxHeight, effectBoxWidth, 1f, 0.2f, 0.2f, 1f
             );
 
             matrices.pop();

@@ -8,6 +8,7 @@
     "BlockProtectionOnBreak",
     "BlockProtectionOnPlace",
     "BlockProtectionRenderOutline",
+    "CanHitAllowContext",
     "ClientPlayerInteractionManagerMixin",
     "CollectibleBlockEntitySparkles",
     "DeathNoteVignetteClearOnQuit",

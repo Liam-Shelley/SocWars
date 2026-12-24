@@ -1,5 +1,6 @@
 package com.soc.util;
 
+import com.soc.entities.util.PreExplosion;
 import net.minecraft.block.AbstractFireBlock;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
@@ -58,7 +59,10 @@ public class SphereExplosion {
     }
 
     private static void applyDamageAndKnockback(World world, Vec3d centre, float explosionRadius, float damageFactor, float knockbackFactor, DamageSource source) {
-        final List<Entity> nearbyEntities = world.getOtherEntities(null, Box.of(centre, explosionRadius * 4f, explosionRadius * 4f, explosionRadius * 4f));
+        final Box box = Box.of(centre, explosionRadius * 2f, explosionRadius * 2f, explosionRadius * 2f);
+        PreExplosion.applyForWorld(world, box);
+
+        final List<Entity> nearbyEntities = world.getOtherEntities(null, box);
         final Set<PlayerEntity> knockbackAppliedPlayers = new HashSet<>();
 
         nearbyEntities.forEach(entity -> {

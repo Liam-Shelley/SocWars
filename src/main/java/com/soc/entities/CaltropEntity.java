@@ -1,8 +1,7 @@
 package com.soc.entities;
 
-import com.soc.entities.util.CaltropInstances;
-import com.soc.entities.util.ModEntities;
-import com.soc.entities.util.ModTrackedData;
+import com.soc.entities.util.*;
+import com.soc.items.util.ModItems;
 import com.soc.util.ModDamageTypes;
 import net.minecraft.entity.*;
 import net.minecraft.entity.damage.DamageSource;
@@ -10,19 +9,24 @@ import net.minecraft.entity.data.DataTracker;
 import net.minecraft.entity.data.TrackedData;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.ItemStack;
+import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.storage.ReadView;
 import net.minecraft.storage.WriteView;
+import net.minecraft.util.ActionResult;
+import net.minecraft.util.Hand;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Iterator;
-import java.util.List;
+import java.util.*;
+import java.util.stream.IntStream;
 
 import static com.soc.lib.SocWarsLib.damageSource;
 
-public class CaltropEntity extends Entity implements Ownable {
+public class CaltropEntity extends Entity implements Ownable, PreExplosion, CanHitInContext {
     private static final TrackedData<CaltropInstances> INSTANCES = DataTracker.registerData(CaltropEntity.class, ModTrackedData.CALTROP_INSTANCES);
 
     private static final String INSTANCES_KEY = "instances";
@@ -44,9 +48,14 @@ public class CaltropEntity extends Entity implements Ownable {
         this.calculateDimensions();
     }
 
-    public CaltropEntity(LivingEntity user) {
+    public CaltropEntity(Entity user) {
         this(ModEntities.CALTROP, user.getWorld());
         this.setOwner(user);
+    }
+
+    public CaltropEntity(Entity user, Vec3d position) {
+        this(user);
+        this.setPosition(position);
     }
 
     private void setInstances(CaltropInstances instances) {
@@ -67,6 +76,7 @@ public class CaltropEntity extends Entity implements Ownable {
         this.applyGravity();
         this.applyDrag();
         this.move(MovementType.SELF, this.getVelocity());
+        this.tickBlockCollision();
         this.tickEntityCollisions();
         super.tick();
     }
@@ -81,8 +91,98 @@ public class CaltropEntity extends Entity implements Ownable {
 	}
 
     @Override
+    public boolean canHit() {
+        return true;
+    }
+
+    @Override
+    public boolean canHit(Entity interactor, Vec3d interactionStartPos, Vec3d viewDirection, Vec3d interactionEndPos) {
+        return this.extracted(interactionStartPos, interactionEndPos);
+    }
+
+    private boolean extracted(Vec3d interactionStartPos, Vec3d interactionEndPos) {
+        if (this.missedFullBox(interactionStartPos, interactionEndPos)) return false;
+
+        for (Vec3d instance : this.getInstances().instances()) {
+            final Optional<Vec3d> raycast = this.getType().getDimensions().getBoxAt(this.getPos().add(instance)).raycast(interactionStartPos, interactionEndPos);
+            if (raycast.isPresent()) return true;
+        }
+
+        return false;
+    }
+
+    @Override
+    public ActionResult interact(PlayerEntity player, Hand hand) {
+        if (!player.getWorld().isClient && player.getStackInHand(hand).isEmpty() && player.equals(this.getOwner())) {
+            final Optional<Integer> targetedInstance = this.getTargetedInstance(player);
+            if (targetedInstance.isPresent()) {
+                this.removeInstance(targetedInstance.get());
+                player.giveOrDropStack(new ItemStack(ModItems.CALTROPS));
+                return ActionResult.SUCCESS;
+            }
+        }
+
+        return super.interact(player, hand);
+    }
+
+    @Override
     public boolean damage(ServerWorld world, DamageSource source, float amount) {
-        return false; //Maybe allow collection? May have to redo half of the merging system
+        if (source.getAttacker() instanceof PlayerEntity playerEntity) {
+            final Optional<Integer> targetedInstance = this.getTargetedInstance(playerEntity);
+            if (targetedInstance.isPresent()) {
+                playerEntity.damage(world, damageSource(world, ModDamageTypes.CALTROP, this, this.getOwner()), 3f);
+
+                final float removalChance = playerEntity.getStackInHand(Hand.MAIN_HAND).isIn(ItemTags.PICKAXES) ? 0.75f : 0.25f;
+
+                if (world.random.nextFloat() < removalChance) {
+                    final Vec3d pos = this.getPos().add(this.getInstances().instances().get(targetedInstance.get()));
+                    world.spawnEntity(new ItemEntity(world, pos.x, pos.y, pos.z, new ItemStack(ModItems.CALTROPS)));
+
+                    this.removeInstance(targetedInstance.get());
+                }
+            }
+        }
+
+        return false;
+    }
+
+    private Optional<Integer> getTargetedInstance(PlayerEntity player) {
+        final Vec3d interactionStartPos = player.getEyePos();
+        final Vec3d interactionEndPos = player.getEyePos().add(player.getRotationVector().multiply(player.getEntityInteractionRange()));
+
+        if (this.missedFullBox(interactionStartPos, interactionEndPos)) return Optional.empty();
+
+		final List<Vec3d> candidates = this.getInstances().instances()
+				.stream()
+				.filter(instance -> this.getType().getDimensions().getBoxAt(this.getPos().add(instance)).raycast(interactionStartPos, interactionEndPos).isPresent())
+                .toList();
+
+        return IntStream.range(0, candidates.size())
+                .boxed().min(Comparator.comparingDouble(i -> candidates.get(i).subtract(this.getPos()).subtract(interactionStartPos).dotProduct(player.getRotationVector())))
+                .flatMap(i -> {
+					final int index = this.getInstances().instances().indexOf(candidates.get(i));
+                    return index == -1 ? Optional.empty() : Optional.of(index);
+                });
+    }
+
+    private boolean missedFullBox(Vec3d interactionStartPos, Vec3d interactionEndPos) {
+        return this.getBoundingBox().raycast(interactionStartPos, interactionEndPos).isEmpty();
+    }
+
+    @Override
+    public void beforeExplosion() {
+        this.split();
+    }
+
+    private void split() {
+        for (int i = this.getInstances().instances().size() - 1; i > 0; i--) {
+            this.getWorld().spawnEntity(new CaltropEntity(this.getOwner(), this.getPos().add(this.getInstances().instances().get(i))));
+        }
+
+        final Vec3d offset = this.getInstances().instances().getFirst();
+        this.setPosition(this.getPos().subtract(offset));
+
+        this.setInstances(CaltropInstances.DEFAULT);
     }
 
     @Override
@@ -162,7 +262,7 @@ public class CaltropEntity extends Entity implements Ownable {
 	}
 
     private void attemptMerge() {
-        final List<CaltropEntity> nearbyCaltrops = getNearbyCaltrops();
+        final List<CaltropEntity> nearbyCaltrops = this.getNearbyCaltrops();
         for (CaltropEntity nearbyCaltrop : nearbyCaltrops) {
             if (this.getBoundingBox().intersects(
                     nearbyCaltrop.getBoundingBox().minX - MAX_WIDTH,
@@ -183,23 +283,31 @@ public class CaltropEntity extends Entity implements Ownable {
     }
 
     private boolean merge(CaltropEntity other) {
-        if (this.getInstances().size() + other.getInstances().size() > MAX_INSTANCES || this.getVelocity().lengthSquared() > 0.01d) return false;
+        if (this.getInstances().size() + other.getInstances().size() > MAX_INSTANCES || this.getVelocity().lengthSquared() > 0.01d || !Objects.equals(this.getOwner(), other.getOwner())) return false;
 
         final Vec3d otherOffset = other.getPos().subtract(this.getPos());
-        final CaltropInstances.Merged merged = this.getInstances().merge(other.getInstances(), otherOffset);
+        final CaltropInstances.Modified modified = this.getInstances().merge(other.getInstances(), otherOffset);
 
-        if (merged.instances().getWidth() > MAX_WIDTH) return false;
+        if (modified.instances().getWidth() > MAX_WIDTH) return false;
 
-        this.setInstances(merged.instances());
+        this.setInstances(modified.instances());
 
         this.calculateDimensions();
-        this.setPosition(this.getPos().add(merged.offset()));
+        this.setPosition(this.getPos().add(modified.offset()));
 
         if (other.getWorld() instanceof ServerWorld) other.discard();
 
-        this.attemptMerge();
-
         return true;
+    }
+
+    private void removeInstance(int i) {
+        if (this.getInstances().size() == 1) this.discard();
+
+        final CaltropInstances.Modified modified = this.getInstances().remove(i);
+        this.setInstances(modified.instances());
+
+        this.calculateDimensions();
+        this.setPosition(this.getPos().add(modified.offset()));
     }
 
     @Override

@@ -217,7 +217,7 @@ public class ExtendedItemSettings extends Item.Settings {
 				.maxDamage(durability);
 	}
 
-	public <T extends Entity> ExtendedItemSettings throwable(Function<LivingEntity, T> entityCreator, float speed) {
+	public <T extends Entity> ExtendedItemSettings throwable(Function<? super LivingEntity, T> entityCreator, float speed) {
 		return this.itemUse((world, user, hand) -> {
 			if (world instanceof ServerWorld serverWorld) {
 				spawnEntityWithVelocity(entityCreator.apply(user), serverWorld, user, speed);
