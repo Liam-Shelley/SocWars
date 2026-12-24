@@ -13,13 +13,17 @@ public class CaltropModel extends EntityModel<EntityRenderState> {
 	}
 
 	public static TexturedModelData getTexturedModelData() {
-		final ModelData modelData = new ModelData();
-		final ModelPartData modelPartData = modelData.getRoot();
-		final ModelPartData main = modelPartData.addChild("main", ModelPartBuilder.create()
-				.uv(0, 10).cuboid(-3f, -8f, -1f, 6f, 2f, 2f, new Dilation(0f))
-				.uv(-4, 7).cuboid(-4f, -6f, -1f, 8f, 2f, 2f, new Dilation(0f))
-				.uv(3, 6).cuboid(-2f, -10f, -1f, 4f, 2f, 2f, new Dilation(0f))
-				.uv(3, 5).cuboid(-1f, -12f, -1f, 2f, 2f, 2f, new Dilation(0f)), ModelTransform.origin(0f, 24f, 0f));
+		ModelData modelData = new ModelData();
+		ModelPartData modelPartData = modelData.getRoot();
+		ModelPartData bb_main = modelPartData.addChild("bb_main", ModelPartBuilder.create(), ModelTransform.origin(0.0F, 24.0F, 0.0F));
+
+		ModelPartData cube_r1 = bb_main.addChild("cube_r1", ModelPartBuilder.create().uv(0, 0).cuboid(-1.0F, -6.0F, -1.0F, 2.0F, 6.0F, 2.0F, new Dilation(0.0F)), ModelTransform.of(0.0F, -3.0F, 0.0F, -1.9199F, 1.8762F, 0.0F));
+
+		ModelPartData cube_r2 = bb_main.addChild("cube_r2", ModelPartBuilder.create().uv(0, 0).cuboid(-1.0F, -6.0F, -1.0F, 2.0F, 6.0F, 2.0F, new Dilation(0.0F)), ModelTransform.of(0.0F, -3.0F, 0.0F, -1.9199F, -2.3126F, 0.0F));
+
+		ModelPartData cube_r3 = bb_main.addChild("cube_r3", ModelPartBuilder.create().uv(0, 0).cuboid(-1.0F, -6.5F, -1.0F, 2.0F, 6.0F, 2.0F, new Dilation(0.0F)), ModelTransform.of(0.0F, -2.0F, 0.0F, 0.0F, 0.0436F, 0.0F));
+
+		ModelPartData cube_r4 = bb_main.addChild("cube_r4", ModelPartBuilder.create().uv(0, 0).cuboid(-1.0F, -6.0F, -1.0F, 2.0F, 6.0F, 2.0F, new Dilation(0.0F)), ModelTransform.of(0.0F, -3.0F, 0.0F, -1.9199F, -0.2182F, 0.0F));
 		return TexturedModelData.of(modelData, 16, 16);
 	}
 }
