@@ -326,23 +326,28 @@ public final class SocWarsLib {
         return Optional.empty();
     }
 
-    public static DamageSource damageSource(World world, RegistryKey<DamageType> damageType, Entity attacker) {
+    public static DamageSource damageSource(World world, RegistryKey<DamageType> damageType, @Nullable Entity source, @Nullable Entity attacker) {
         return new DamageSource(
                 world.getRegistryManager()
                         .getOrThrow(RegistryKeys.DAMAGE_TYPE)
                         .getEntry(damageType.getValue()).orElseThrow(),
+                source,
                 attacker
         );
+    }
+
+    public static DamageSource damageSource(World world, RegistryKey<DamageType> damageType, @Nullable Entity attacker) {
+        return damageSource(world, damageType, attacker, attacker);
+    }
+
+    public static DamageSource damageSource(World world, RegistryKey<DamageType> damageType) {
+        return damageSource(world, damageType, null);
     }
 
     public static RegistryEntry<Enchantment> enchantment(World world, RegistryKey<Enchantment> enchantment) {
         return world.getRegistryManager()
                 .getOrThrow(RegistryKeys.ENCHANTMENT)
                 .getEntry(enchantment.getValue()).orElseThrow();
-    }
-
-    public static DamageSource damageSource(World world, RegistryKey<DamageType> damageType) {
-        return damageSource(world, damageType, null);
     }
 
     public static void copyTeam(World world, LivingEntity assignee, LivingEntity source) {
@@ -356,7 +361,7 @@ public final class SocWarsLib {
 
     public static LivingEntity randomHostileMob(ServerWorld world, Vec3d pos) {
         int index = world.random.nextBetween(0, 19);
-        if (index == 20 && world.random.nextFloat() < 0.4f) index = world.random.nextBetween(0, 18); //Hacky way to make the warden options 2% chance
+        if (index == 20 && world.random.nextFloat() < 0.4f) index = world.random.nextBetween(0, 18); //Hacky way to make the warden a 2% chance
 
         final LivingEntity mob = switch (index) {
             case 0 -> new ZombieEntity(EntityType.ZOMBIE, world);

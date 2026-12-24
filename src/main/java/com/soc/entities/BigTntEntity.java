@@ -87,7 +87,7 @@ public class BigTntEntity extends Entity implements Ownable {
     }
 
     private void explode() {
-        SphereExplosion.explode(this.getWorld(), this.getPos(), this.tntType.explosionRadius, this.tntType.explosionRadius < 20 ? 2f : 5f, 10f, 2f, true, LazyEntityReference.resolve(this.igniter, this.getWorld(), LivingEntity.class), null);
+        SphereExplosion.explode(this.getWorld(), this.getPos(), this.tntType.explosionRadius, this.tntType.explosionRadius < 20 ? 2f : 5f, 10f, 2f, true, this, LazyEntityReference.resolve(this.igniter, this.getWorld(), LivingEntity.class), null);
     }
 
     protected void writeCustomData(WriteView view) {

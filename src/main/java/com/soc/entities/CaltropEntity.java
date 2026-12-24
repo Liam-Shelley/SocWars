@@ -3,23 +3,25 @@ package com.soc.entities;
 import com.soc.entities.util.CaltropInstances;
 import com.soc.entities.util.ModEntities;
 import com.soc.entities.util.ModTrackedData;
+import com.soc.util.ModDamageTypes;
 import net.minecraft.entity.*;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.data.DataTracker;
 import net.minecraft.entity.data.TrackedData;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
-import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.storage.ReadView;
 import net.minecraft.storage.WriteView;
-import net.minecraft.text.Text;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Iterator;
 import java.util.List;
+
+import static com.soc.lib.SocWarsLib.damageSource;
 
 public class CaltropEntity extends Entity implements Ownable {
     private static final TrackedData<CaltropInstances> INSTANCES = DataTracker.registerData(CaltropEntity.class, ModTrackedData.CALTROP_INSTANCES);
@@ -30,7 +32,10 @@ public class CaltropEntity extends Entity implements Ownable {
     private static final int MAX_INSTANCES = 20;
     private static final float MAX_WIDTH = 3f;
 
-    private static final int COLLISION_CHECK_INTERVAL = 3;
+    private static final int COLLISION_CHECK_INTERVAL = 4;
+    private static final int MAX_COLLISIONS = 3;
+    public static final float WIDTH_COLLISION_SCALE = 2.5f;
+    public static final float HEIGHT_COLLISION_SCALE = 2f;
 
     private LazyEntityReference<Entity> owner = null;
 
@@ -65,6 +70,11 @@ public class CaltropEntity extends Entity implements Ownable {
         this.move(MovementType.SELF, this.getVelocity());
         this.tickEntityCollisions();
         super.tick();
+    }
+
+    @Override
+    protected double getGravity() {
+        return 0.045d;
     }
 
 	private void applyDrag() {
@@ -111,32 +121,50 @@ public class CaltropEntity extends Entity implements Ownable {
 	private void tickEntityCollisions() {
         if (this.getWorld().getTime() % COLLISION_CHECK_INTERVAL > 0) return;
 
+        final Entity owner = this.getOwner();
+
         final List<LivingEntity> nearbyEntities = (List<LivingEntity>)(Object)this.getWorld().getOtherEntities(this, this.getBoundingBox().expand(1d), entity -> entity instanceof LivingEntity);
         for (LivingEntity nearbyEntity : nearbyEntities) {
-            final int collisions = this.checkCollision(nearbyEntity.getBoundingBox(), 3);
+            int collisions = this.checkCollision(nearbyEntity, MAX_COLLISIONS);
             if (collisions > 0) {
-                nearbyEntity.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS));
-                if (nearbyEntity instanceof ServerPlayerEntity serverPlayer) serverPlayer.sendMessage(Text.of(String.valueOf(collisions)), false);
+                collisions = this.checkCollisionsForNearbyClusters(collisions, nearbyEntity);
+
+                nearbyEntity.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 15 + COLLISION_CHECK_INTERVAL, collisions - 1, false, true));
+                if (this.getWorld() instanceof ServerWorld serverWorld && nearbyEntity.hurtTime == 0) {
+                    nearbyEntity.damage(serverWorld, damageSource(serverWorld, ModDamageTypes.CALTROP, this, owner), collisions * 0.4f);
+                }
             }
         }
 	}
 
-	private int checkCollision(Box boundingBox, int maxCollisions) {
-        final float width = this.getType().getWidth() * 1.5f;
-        final float height = this.getType().getHeight() * 2f;
+	private int checkCollisionsForNearbyClusters(int currentCollisions, LivingEntity nearbyEntity) { //Actually seems to work flawlessly woohoo! I mean it probably does check all touching caltrop clusters as many times as there are clusters but oh well it shouldn't be an issue
+        if (currentCollisions >= MAX_COLLISIONS) return currentCollisions;
+
+        final Iterator<CaltropEntity> nearbyCaltrops = this.getNearbyCaltrops().iterator();
+
+        while (currentCollisions < MAX_COLLISIONS && nearbyCaltrops.hasNext()) {
+            currentCollisions += nearbyCaltrops.next().checkCollision(nearbyEntity, MAX_COLLISIONS - currentCollisions);
+        }
+        
+        return currentCollisions;
+	}
+
+    private int checkCollision(LivingEntity nearbyEntity, int maxCollisions) {
+        final float width = this.getType().getWidth() * 0.5f * WIDTH_COLLISION_SCALE;
+        final float height = this.getType().getHeight() * HEIGHT_COLLISION_SCALE;
 
         int collisions = 0;
 
         for (Vec3d instance : this.getInstances().instances()) {
-            if (boundingBox.intersects(this.getX() + instance.x - width, this.getY() + instance.y, this.getZ() + instance.z - width, this.getX() + instance.x + width, this.getY() + instance.y + height, this.getZ() + instance.z + width) && ++collisions >= maxCollisions) return collisions;
+            if (nearbyEntity.getBoundingBox().intersects(this.getX() + instance.x - width, this.getY() + instance.y, this.getZ() + instance.z - width, this.getX() + instance.x + width, this.getY() + instance.y + height, this.getZ() + instance.z + width) && ++collisions >= maxCollisions) return collisions;
         }
 
         return collisions;
 	}
 
     private void attemptMerge() {
-        final List<Entity> nearbyCaltrops = this.getWorld().getOtherEntities(this, this.getBoundingBox().expand(MAX_WIDTH), entity -> entity.getType() == ModEntities.CALTROP && entity.getVelocity().lengthSquared() < 0.01d);
-        for (Entity nearbyCaltrop : nearbyCaltrops) {
+        final List<CaltropEntity> nearbyCaltrops = getNearbyCaltrops();
+        for (CaltropEntity nearbyCaltrop : nearbyCaltrops) {
             if (this.getBoundingBox().intersects(
                     nearbyCaltrop.getBoundingBox().minX - MAX_WIDTH,
                     nearbyCaltrop.getBoundingBox().minY - 0.5d,
@@ -145,9 +173,14 @@ public class CaltropEntity extends Entity implements Ownable {
                     nearbyCaltrop.getBoundingBox().maxY + 0.5d,
                     nearbyCaltrop.getBoundingBox().maxZ + MAX_WIDTH
             )) {
-                if (((CaltropEntity)nearbyCaltrop).merge(this)) return;
+                if (nearbyCaltrop.merge(this)) return;
             }
         }
+    }
+
+    @SuppressWarnings("unchecked")
+    private List<CaltropEntity> getNearbyCaltrops() {
+        return (List<CaltropEntity>)(Object)this.getWorld().getOtherEntities(this, this.getBoundingBox().expand(MAX_WIDTH), entity -> entity.getType() == ModEntities.CALTROP/* && entity.getVelocity().lengthSquared() < 0.01d*/);
     }
 
     private boolean merge(CaltropEntity other) {

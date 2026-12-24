@@ -5,7 +5,6 @@ import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.projectile.ArrowEntity;
 import net.minecraft.util.hit.BlockHitResult;
-import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
 public class ArrowMegaboomBowEntity extends ArrowEntity {
@@ -18,7 +17,7 @@ public class ArrowMegaboomBowEntity extends ArrowEntity {
 		super.onHit(target);
 
 		this.discard();
-		SphereExplosion.explode(this.getWorld(), target.getPos(), 7f, 1.5f, 0.7f, 0.7f, true, this.getOwner(), null);
+		SphereExplosion.explode(this.getWorld(), target.getPos(), 7f, 1.5f, 0.7f, 0.7f, true, this, this.getOwner(), null);
 	}
 
 	@Override
@@ -26,6 +25,6 @@ public class ArrowMegaboomBowEntity extends ArrowEntity {
 		super.onBlockHit(blockHitResult);
 
 		this.discard();
-		SphereExplosion.explode(this.getWorld(), blockHitResult.getPos(), 8f, 1.5f, 0.9f, 0.8f, true, this.getOwner(), null);
+		SphereExplosion.explode(this.getWorld(), blockHitResult.getPos(), 8f, 1.5f, 0.9f, 0.8f, true, this, this.getOwner(), null);
 	}
 }

@@ -21,6 +21,10 @@ public interface ModDamageTypes {
     RegistryKey<DamageType> DEATH_NOTE = register("death_note");
     RegistryKey<DamageType> ONE_HIT_WONDER = register("one_hit_wonder");
     RegistryKey<DamageType> UNSWORD = register("unsword");
+    RegistryKey<DamageType> DECOY = register("decoy");
+    RegistryKey<DamageType> CALTROP = register("caltrop");
+    RegistryKey<DamageType> RED_SHELL = register("red_shell");
+    RegistryKey<DamageType> BLUE_SHELL = register("blue_shell");
 
     static RegistryKey<DamageType> register(String id) {
         return RegistryKey.of(RegistryKeys.DAMAGE_TYPE, Identifier.of(SocWars.MOD_ID, id));

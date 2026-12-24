@@ -4,13 +4,16 @@ import com.soc.entities.util.ModEntities;
 import com.soc.networking.s2c.BatchParticlePayload;
 import com.soc.entities.util.ModTrackedData;
 import com.soc.util.ModCodecs;
+import com.soc.util.ModDamageTypes;
 import com.soc.util.ModItemTags;
 import com.soc.util.SphereExplosion;
 import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.EquipmentSlot;
+import net.minecraft.entity.Ownable;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.damage.DamageSource;
@@ -29,13 +32,14 @@ import net.minecraft.storage.WriteView;
 import net.minecraft.util.Arm;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.UUID;
 
 import static com.soc.lib.SocWarsLib.*;
 import static com.soc.lib.SocWarsLib.nObjects;
 
-public class DecoyEntity extends MobEntity {
+public class DecoyEntity extends MobEntity implements Ownable {
     private static final String PLAYER_KEY = "player";
     private static final String EXPLODES = "explodes";
 
@@ -126,7 +130,7 @@ public class DecoyEntity extends MobEntity {
         this.discard();
 
         if (this.explodes) {
-            SphereExplosion.explode(world, this.getPos(), 5f, 1f, 1.75f, 4f, true, world.getEntity(this.getPlayer()), null); //TODO: Custom damage type
+            SphereExplosion.explode(world, this.getPos(), 5f, 1f, 1.75f, 6f, true, this, this.getOwner(), ModDamageTypes.DECOY);
         }
 
         return true;
@@ -149,6 +153,11 @@ public class DecoyEntity extends MobEntity {
 
     public static DefaultAttributeContainer.Builder createDecoyEntityAttributes() {
         return MobEntity.createLivingAttributes().add(EntityAttributes.FOLLOW_RANGE, 0d);
+    }
+
+    @Override
+    public @Nullable Entity getOwner() {
+        return this.getWorld().getEntity(this.getPlayer());
     }
 }
 

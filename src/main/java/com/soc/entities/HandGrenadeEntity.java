@@ -97,6 +97,6 @@ public class HandGrenadeEntity extends ThrownEntity {
     }
 
     protected void detonate() {
-        SphereExplosion.explode(this.getWorld(), this.getPos(), 3f, 1.5f, 12f, 3f, true, this.getOwner(), ModDamageTypes.SPHERE_EXPLOSION);
+        SphereExplosion.explode(this.getWorld(), this.getPos(), 3f, 1.5f, 12f, 3f, true, this, this.getOwner(), ModDamageTypes.SPHERE_EXPLOSION);
     }
 }

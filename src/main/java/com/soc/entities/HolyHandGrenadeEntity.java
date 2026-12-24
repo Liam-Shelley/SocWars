@@ -24,6 +24,6 @@ public class HolyHandGrenadeEntity extends HandGrenadeEntity {
 
 	@Override
     protected void detonate() {
-        SphereExplosion.explode(this.getWorld(), this.getPos(), 8f, 1.5f, 7f, 1f, false, this.getOwner(), ModDamageTypes.HOLY_HAND_GRENADE);
+        SphereExplosion.explode(this.getWorld(), this.getPos(), 8f, 1.5f, 7f, 1f, false, this, this.getOwner(), ModDamageTypes.HOLY_HAND_GRENADE);
     }
 }

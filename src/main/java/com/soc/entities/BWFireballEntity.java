@@ -51,22 +51,22 @@ public class BWFireballEntity extends FireballEntity {
     protected void onCollision(HitResult hitResult) {
         if (hitResult.getType() == HitResult.Type.ENTITY && ((EntityHitResult)hitResult).getEntity() == this.getOwner()) return;
         if (this.getWorld() instanceof ServerWorld world) {
-            this.explodeFunction.explode(world, this.getPos(), this.explosionPower, this.getOwner());
+            this.explodeFunction.explode(world, this.getPos(), this.explosionPower, this, this.getOwner());
         }
         this.discard();
     }
 
-    public static void fireballExplosion(ServerWorld world, Vec3d pos, float explosionPower, Entity owner) {
-        SphereExplosion.explode(world, pos, explosionPower, 1.5f, 1.1f, 1f, true, owner, null);
+    public static void fireballExplosion(ServerWorld world, Vec3d pos, float explosionPower, BWFireballEntity fireball, Entity owner) {
+        SphereExplosion.explode(world, pos, explosionPower, 1.5f, 1.1f, 1f, true, fireball, owner, null);
         SphereExplosion.fireExplosion(world, BlockPos.ofFloored(pos), explosionPower, 0.2f, owner);
     }
 
-    public static void kineticFireballExplosion(ServerWorld world, Vec3d pos, float explosionPower, Entity owner) {
-        SphereExplosion.explode(world, pos, explosionPower, 1.5f, 1.1f, 3f, true, owner, null);
+    public static void kineticFireballExplosion(ServerWorld world, Vec3d pos, float explosionPower, BWFireballEntity fireball, Entity owner) {
+        SphereExplosion.explode(world, pos, explosionPower, 1.5f, 1.1f, 3f, true, fireball, owner, null);
         SphereExplosion.fireExplosion(world, BlockPos.ofFloored(pos), explosionPower, 0.2f, owner);
     }
 
-    public static void snailExplosion(ServerWorld world, Vec3d pos, float explosionPower, Entity owner) {
+    public static void snailExplosion(ServerWorld world, Vec3d pos, float explosionPower, BWFireballEntity fireball, Entity owner) {
         world.createExplosion(owner, damageSource(world, DamageTypes.EXPLOSION, owner), new ExplosionBehavior() {
             @Override
             public float calculateDamage(Explosion explosion, Entity entity, float amount) {
@@ -75,11 +75,11 @@ public class BWFireballEntity extends FireballEntity {
         }, pos.x, pos.y, pos.z, explosionPower, true, World.ExplosionSourceType.BLOCK);
     }
 
-    public static void waterballExplosion(ServerWorld world, Vec3d pos, float explosionPower, Entity owner) {
+    public static void waterballExplosion(ServerWorld world, Vec3d pos, float explosionPower, BWFireballEntity fireball, Entity owner) {
         world.setBlockState(BlockPos.ofFloored(pos), Blocks.WATER.getDefaultState());
     }
 
-    public static void lightningOrbExplosion(ServerWorld world, Vec3d pos, float explosionPower, Entity owner) {
+    public static void lightningOrbExplosion(ServerWorld world, Vec3d pos, float explosionPower, BWFireballEntity fireball, Entity owner) {
         final Events events = Events.getInstance();
         for (int i = 0; i < 20; i++) {
             final Entity lightning = new LightningEntity(EntityType.LIGHTNING_BOLT, world);

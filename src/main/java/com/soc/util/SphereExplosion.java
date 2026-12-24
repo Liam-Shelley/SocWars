@@ -31,6 +31,10 @@ public class SphereExplosion {
     private SphereExplosion() {}
 
     public static void explode(World world, Vec3d centre, float explosionRadius, float explosionVariance, float damageFactor, float knockbackFactor, boolean blockDamage, @Nullable Entity causingEntity, @Nullable RegistryKey<DamageType> damageType) {
+        explode(world, centre, explosionRadius, explosionVariance, damageFactor, knockbackFactor, blockDamage, causingEntity, causingEntity, damageType);
+    }
+
+    public static void explode(World world, Vec3d centre, float explosionRadius, float explosionVariance, float damageFactor, float knockbackFactor, boolean blockDamage, @Nullable Entity sourceEntity, @Nullable Entity causingEntity, @Nullable RegistryKey<DamageType> damageType) {
         final BiPredicate<BlockPos, BlockState> baseDamage = getBlockDamagePredicate(world, blockDamage, causingEntity);
 
         final BiPredicate<BlockPos, BlockState> damage;
@@ -50,7 +54,7 @@ public class SphereExplosion {
                 if (damage.test(pos, currentState)) world.setBlockState(pos, Blocks.AIR.getDefaultState());
         });
 
-        applyDamageAndKnockback(world, centre, explosionRadius, damageFactor, knockbackFactor, damageSource(world, damageType == null ? ModDamageTypes.SPHERE_EXPLOSION : damageType, causingEntity));
+        applyDamageAndKnockback(world, centre, explosionRadius, damageFactor, knockbackFactor, damageSource(world, damageType == null ? ModDamageTypes.SPHERE_EXPLOSION : damageType, sourceEntity, causingEntity));
     }
 
     private static void applyDamageAndKnockback(World world, Vec3d centre, float explosionRadius, float damageFactor, float knockbackFactor, DamageSource source) {

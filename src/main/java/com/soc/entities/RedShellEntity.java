@@ -1,10 +1,13 @@
 package com.soc.entities;
 
 import com.soc.entities.util.ModEntities;
+import com.soc.util.ModDamageTypes;
 import com.soc.util.SphereExplosion;
 import net.minecraft.entity.*;
 import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.entity.damage.DamageType;
 import net.minecraft.entity.data.DataTracker;
+import net.minecraft.registry.RegistryKey;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.storage.ReadView;
 import net.minecraft.storage.WriteView;
@@ -107,8 +110,12 @@ public class RedShellEntity extends Entity implements Ownable {
     }
 
     protected void explode() {
-        SphereExplosion.explode(this.getWorld(), this.getPos(), 3f, 1f, 5f, 2f, true, null, null);
+        SphereExplosion.explode(this.getWorld(), this.getPos(), 3f, 1f, 5f, 2f, true, this, this.getOwner(), this.getDamageType());
         this.discard();
+    }
+
+    protected RegistryKey<DamageType> getDamageType() {
+        return ModDamageTypes.RED_SHELL;
     }
 
     private void pickAxis(List<Direction> except, boolean align) {

@@ -17,7 +17,7 @@ public class ArrowBoomBowEntity extends ArrowEntity {
 		super.onHit(target);
 
 		this.discard();
-		SphereExplosion.explode(this.getWorld(), target.getPos(), 4f, 1.5f, 0.7f, 0.7f, true, this.getOwner(), null);
+		SphereExplosion.explode(this.getWorld(), target.getPos(), 4f, 1.5f, 0.7f, 0.7f, true, this, this.getOwner(), null);
 	}
 
 	@Override
@@ -25,6 +25,6 @@ public class ArrowBoomBowEntity extends ArrowEntity {
 		super.onBlockHit(blockHitResult);
 
 		this.discard();
-		SphereExplosion.explode(this.getWorld(), blockHitResult.getPos(), 4.5f, 1.5f, 0.9f, 0.8f, true, this.getOwner(), null);
+		SphereExplosion.explode(this.getWorld(), blockHitResult.getPos(), 4.5f, 1.5f, 0.9f, 0.8f, true, this, this.getOwner(), null);
 	}
 }
