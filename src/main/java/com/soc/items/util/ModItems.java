@@ -1976,7 +1976,7 @@ public interface ModItems {
 			ItemGroups.COMBAT
 	);
 	Item LASER_DRILL = registerAndGroup("laser_drill", SocWarsItem::new, new ExtendedItemSettings()
-			.component(ModItemComponents.CREATIVE_MINING)
+			.creativeMining(false)
 			.itemPostMine((stack, world, state, pos, miner) -> {
 				int damage = (int) Math.ceil(state.getHardness(world, pos));
 				if (damage < 0) damage = 500; //Did not expect it to heal itself when you break bedrock
@@ -2269,6 +2269,11 @@ public interface ModItems {
 		} else {
 			user.giveItemStack(item);
 		}
+	}
+
+	static boolean canCreativelyMine(PlayerEntity player, BlockPos blockPos) {
+		final Boolean creativeMining = Objects.requireNonNull(player).getMainHandStack().get(ModItemComponents.CREATIVE_MINING);
+		return creativeMining != null && (creativeMining || !player.getWorld().getBlockState(blockPos).isIn(ModBlockTags.SURVIVAL_CREATIVE_MINING_IMMUNE));
 	}
 	//endregion
 }

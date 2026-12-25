@@ -6,6 +6,7 @@ accessible method net/minecraft/item/DebugStickItem cycle (Lnet/minecraft/block/
 accessible method net/minecraft/item/equipment/ArmorMaterials createDefenseMap (IIIII)Ljava/util/Map;
 accessible method net/minecraft/item/ToolMaterial createToolAttributeModifiers (FF)Lnet/minecraft/component/type/AttributeModifiersComponent;
 accessible method net/minecraft/block/TntBlock primeTnt (Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/entity/LivingEntity;)Z
+accessible method net/minecraft/client/render/entity/EntityRenderDispatcher renderFire (Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;Lnet/minecraft/client/render/entity/state/EntityRenderState;Lorg/joml/Quaternionf;)V
 
 accessible field net/minecraft/entity/player/PlayerEntity ABSORPTION_AMOUNT Lnet/minecraft/entity/data/TrackedData;
 accessible field net/minecraft/client/render/model/BakedModelManager modelGroups Lit/unimi/dsi/fastutil/objects/Object2IntMap;

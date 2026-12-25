@@ -5,13 +5,18 @@ import com.soc.entities.CaltropEntity;
 import com.soc.model.CaltropModel;
 import com.soc.model.EntityModelLayers;
 import com.soc.renderstate.CaltropEntityRenderState;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.render.*;
+import net.minecraft.client.render.entity.EntityRenderDispatcher;
 import net.minecraft.client.render.entity.EntityRenderer;
 import net.minecraft.client.render.entity.EntityRendererFactory;
+import net.minecraft.client.render.entity.state.EntityRenderState;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
+import org.joml.Quaternionf;
 
 import static com.soc.entities.CaltropEntity.HEIGHT_COLLISION_SCALE;
 import static com.soc.entities.CaltropEntity.WIDTH_COLLISION_SCALE;
@@ -39,8 +44,6 @@ public class CaltropEntityRenderer extends EntityRenderer<CaltropEntity, Caltrop
             renderHitboxes(state, matrices, vertexConsumers);
         }
 
-        matrices.push();
-
         for (Vec3d instance : state.instances) {
             matrices.push();
 
@@ -49,7 +52,28 @@ public class CaltropEntityRenderer extends EntityRenderer<CaltropEntity, Caltrop
 
             matrices.pop();
         }
-        matrices.pop();
+
+        if (state.onFireInstanced) {
+            renderFire(state, matrices, vertexConsumers);
+        }
+    }
+
+    private static void renderFire(CaltropEntityRenderState state, MatrixStack matrices, VertexConsumerProvider vertexConsumers) {
+        final EntityRenderDispatcher entityRenderDispatcher = MinecraftClient.getInstance().getEntityRenderDispatcher();
+        final Quaternionf rotation = MathHelper.rotateAround(MathHelper.Y_AXIS, entityRenderDispatcher.getRotation(), new Quaternionf());
+
+        final EntityRenderState dummyRenderState = new EntityRenderState();
+        dummyRenderState.width = state.entityType.getWidth();
+        dummyRenderState.height = state.entityType.getHeight();
+
+        for (Vec3d instance : state.instances) {
+            matrices.push();
+
+            matrices.translate(instance);
+            entityRenderDispatcher.renderFire(matrices, vertexConsumers, dummyRenderState, rotation);
+
+            matrices.pop();
+        }
     }
 
     private static void renderHitboxes(CaltropEntityRenderState state, MatrixStack matrices, VertexConsumerProvider vertexConsumers) {
@@ -106,5 +130,7 @@ public class CaltropEntityRenderer extends EntityRenderer<CaltropEntity, Caltrop
     public void updateRenderState(CaltropEntity entity, CaltropEntityRenderState state, float tickProgress) {
         super.updateRenderState(entity, state, tickProgress);
         state.instances = entity.getInstances().instances();
+        state.onFireInstanced = state.onFire;
+        state.onFire = false;
     }
 }

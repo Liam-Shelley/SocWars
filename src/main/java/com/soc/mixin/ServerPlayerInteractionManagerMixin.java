@@ -8,11 +8,14 @@ import com.soc.items.components.ModItemComponents;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.network.ServerPlayerInteractionManager;
 import net.minecraft.util.Hand;
+import net.minecraft.util.math.BlockPos;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
+
+import static com.soc.items.util.ModItems.canCreativelyMine;
 
 @Mixin(ServerPlayerInteractionManager.class)
 abstract class ServerPlayerInteractionManagerMixin {
@@ -28,7 +31,9 @@ abstract class ServerPlayerInteractionManagerMixin {
 	@Definition(id = "creativeMode", field = "Lnet/minecraft/entity/player/PlayerAbilities;creativeMode:Z")
 	@Expression("?.?().creativeMode")
 	@ModifyExpressionValue(method = "processBlockBreakingAction", at = @At("MIXINEXTRAS:EXPRESSION"))
-	private boolean socwars$creativeMiningComponentBreaking(boolean original) {
-		return original || this.player.getMainHandStack().contains(ModItemComponents.CREATIVE_MINING);
+	private boolean socwars$creativeMiningComponentBreaking(boolean original, @Local(argsOnly = true) BlockPos blockPos) {
+		if (original) return true;
+
+		return canCreativelyMine(this.player, blockPos);
 	}
 }

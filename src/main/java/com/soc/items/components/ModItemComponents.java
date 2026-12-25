@@ -192,10 +192,10 @@ public interface ModItemComponents {
 			Identifier.of(SocWars.MOD_ID, "extended_rarity"),
 			ComponentType.<ExtendedRarity>builder().codec(ExtendedRarity.CODEC).build()
 	);
-	ComponentType<Unit> CREATIVE_MINING = Registry.register(
+	ComponentType<Boolean> CREATIVE_MINING = Registry.register(
 			Registries.DATA_COMPONENT_TYPE,
 			Identifier.of(SocWars.MOD_ID, "creative_mining"),
-			ComponentType.<Unit>builder().codec(Unit.CODEC).build()
+			ComponentType.<Boolean>builder().codec(Codec.BOOL).build()
 	);
 	ComponentType<Unit> CACTUS_ARMOUR = Registry.register(
 			Registries.DATA_COMPONENT_TYPE,

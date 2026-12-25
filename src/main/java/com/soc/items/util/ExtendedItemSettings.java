@@ -278,6 +278,10 @@ public class ExtendedItemSettings extends Item.Settings {
 		return this.component(ModItemComponents.MULTI_EQUIPPABLE, new MultiEquippableComponent(components));
 	}
 
+	public ExtendedItemSettings creativeMining(boolean bypassUnbreakable) {
+		return this.component(ModItemComponents.CREATIVE_MINING, bypassUnbreakable);
+	}
+
 	public ExtendedItemSettings multiEquippable(EquippableComponent base, EquipmentSlot... slots) {
 		return this.component(ModItemComponents.MULTI_EQUIPPABLE, new MultiEquippableComponent(base, slots));
 	}

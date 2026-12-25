@@ -7,4 +7,5 @@ import java.util.List;
 
 public class CaltropEntityRenderState extends EntityRenderState {
 	public List<Vec3d> instances;
+	public boolean onFireInstanced;
 }
