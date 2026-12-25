@@ -39,6 +39,7 @@ import net.minecraft.entity.*;
 import net.minecraft.entity.attribute.EntityAttributeModifier;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.entity.damage.DamageTypes;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.RavagerEntity;
@@ -570,7 +571,7 @@ public interface ModItems {
 			.maxDamage(16)
 			.rarity(Rarity.RARE)
 			.itemUse((world, user, hand) -> {
-				shootEntity(user, hand, 1, 10, 2 * 20, entity -> scaleEntity(entity, SQRT2 * 0.5f));
+				shootEntity(user, hand, 1, 10, 5, 2 * 20, entity -> scaleEntity(entity, SQRT2 * 0.5f));
 
 				return ActionResult.SUCCESS;
 			})
@@ -581,7 +582,7 @@ public interface ModItems {
 			.maxDamage(16)
 			.rarity(Rarity.RARE)
 			.itemUse((world, user, hand) -> {
-				shootEntity(user, hand, 1, 10, 2 * 20, entity -> scaleEntity(entity, SQRT2));
+				shootEntity(user, hand, 1, 10, 5, 2 * 20, entity -> scaleEntity(entity, SQRT2));
 
 				return ActionResult.SUCCESS;
 			}),
@@ -1974,7 +1975,6 @@ public interface ModItems {
 			.rarity(Rarity.EPIC),
 			ItemGroups.COMBAT
 	);
-	@GenerateItem(HANDHELD)
 	Item LASER_DRILL = registerAndGroup("laser_drill", SocWarsItem::new, new ExtendedItemSettings()
 			.component(ModItemComponents.CREATIVE_MINING)
 			.itemPostMine((stack, world, state, pos, miner) -> {
@@ -2110,6 +2110,32 @@ public interface ModItems {
 			.rarity(Rarity.UNCOMMON),
 			ItemGroups.COMBAT
 	);
+	Item SONIC_CHARGER = registerAndGroup("sonic_charger", SocWarsItem::new, new ExtendedItemSettings()
+			.maxDamage(34)
+			.rarity(Rarity.RARE)
+			.itemUse((world, user, hand) -> {
+				if (world instanceof ServerWorld serverWorld) {
+					final boolean success = shootEntity(user, hand, 2, 6, 3 * 20, 15 * 20, entity -> {
+						entity.damage(serverWorld, damageSource(world, DamageTypes.SONIC_BOOM, user), 10f); //Currently matches vanilla but we shall see about balance
+					});
+
+					world.playSound(null, user.getBlockPos(), SoundEvents.ENTITY_WARDEN_SONIC_BOOM, SoundCategory.PLAYERS, 3f, 1f);
+
+					final Vec3d origin = user.getPos().add(user.getRotationVector(0.0F, user.getYaw() + (user.getMainArm() == Arm.RIGHT ^! (hand == Hand.MAIN_HAND) ? 80 : -80)).multiply(0.5)); //I love that xnor so much for no reason
+					final Vec3d destination = user.getEyePos().add(user.getRotationVector().multiply(15f));
+
+					final Vec3d direction = destination.subtract(origin).normalize();
+
+					for (Vec3d pos = origin; pos.squaredDistanceTo(origin) < 20d * 20d; pos = pos.add(direction)) {
+						serverWorld.spawnParticles(ParticleTypes.SONIC_BOOM, pos.x, pos.y, pos.z, 1, 0.0, 0.0, 0.0, 0.0);
+					}
+				}
+
+				return ActionResult.SUCCESS;
+			})
+			.simpleTooltip(Text.translatable("tooltip.sonic_charger")),
+			ItemGroups.COMBAT
+	);
 
 
 
@@ -2188,26 +2214,28 @@ public interface ModItems {
 	}
 
 	@SuppressWarnings("SameParameterValue")
-	private static void shootEntity(PlayerEntity user, Hand hand, int missDamage, int hitDamage, int hitCooldown, Consumer<LivingEntity> effect) {
+	private static boolean shootEntity(PlayerEntity user, Hand hand, int missDamage, int hitDamage, int missCooldown, int hitCooldown, Consumer<LivingEntity> effect) {
 		final EntityHitResult hit = ProjectileUtil.raycast(
 				user,
 				user.getEyePos(),
 				user.getEyePos().add(user.getRotationVector().multiply(250d)),
 				user.getBoundingBox().stretch(user.getRotationVector().multiply(250d)),
 				entity -> entity instanceof LivingEntity,
-				250f * 250f
+				15f * 15f
 		);
 
 		final ItemStack stack = user.getStackInHand(hand);
 
 		if (hit == null) {
 			stack.damage(missDamage, user, hand);
-			user.getItemCooldownManager().set(user.getStackInHand(hand), 2);
+			user.getItemCooldownManager().set(user.getStackInHand(hand), missCooldown);
+			return false;
 		} else {
 			stack.damage(hitDamage, user, hand);
 			user.getItemCooldownManager().set(user.getStackInHand(hand), hitCooldown);
 
 			effect.accept((LivingEntity)hit.getEntity()); //I hereby declare this cast safe because I already filter for living entities
+			return true;
 		}
 	}
 
