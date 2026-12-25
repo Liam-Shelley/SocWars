@@ -13,17 +13,17 @@ public class CaltropModel extends EntityModel<EntityRenderState> {
 	}
 
 	public static TexturedModelData getTexturedModelData() {
-		ModelData modelData = new ModelData();
-		ModelPartData modelPartData = modelData.getRoot();
-		ModelPartData bb_main = modelPartData.addChild("bb_main", ModelPartBuilder.create(), ModelTransform.origin(0.0F, 0.0F, 0.0F));
+		final ModelData modelData = new ModelData();
+		final ModelPartData modelPartData = modelData.getRoot();
+		final ModelPartData bb_main = modelPartData.addChild("bb_main", ModelPartBuilder.create(), ModelTransform.origin(0f, 0f, 0f));
 
-		ModelPartData cube_r1 = bb_main.addChild("cube_r1", ModelPartBuilder.create().uv(0, 0).cuboid(-1.0F, 0.0F, -1.0F, 1.5F, 6.0F, 1.5F, new Dilation(0.0F)), ModelTransform.of(0.0F, 3.0F, 0.0F, -1.9199F, 1.8762F, 0.0F));
+		final ModelPartData cube_r1 = bb_main.addChild("cube_r1", ModelPartBuilder.create().uv(8, 0).cuboid(-1f, 0f, -1f, 2f, 6f, 1.5f, new Dilation(0f)), ModelTransform.of(0f, 3f, 0f, -1.9199f, 1.8762f, 0f));
 
-		ModelPartData cube_r2 = bb_main.addChild("cube_r2", ModelPartBuilder.create().uv(0, 0).cuboid(-1.0F, 0.0F, -1.0F, 1.5F, 6.0F, 1.5F, new Dilation(0.0F)), ModelTransform.of(0.0F, 3.0F, 0.0F, -1.9199F, -2.3126F, 0.0F));
+		final ModelPartData cube_r2 = bb_main.addChild("cube_r2", ModelPartBuilder.create().uv(0, 8).cuboid(-1f, 0f, -1f, 2f, 6f, 1.5f, new Dilation(0f)), ModelTransform.of(0f, 3f, 0f, -1.9199f, -2.3126f, 0f));
 
-		ModelPartData cube_r3 = bb_main.addChild("cube_r3", ModelPartBuilder.create().uv(0, 0).cuboid(-1.0F, 0.5F, -1.0F, 1.5F, 6.0F, 1.5F, new Dilation(0.0F)), ModelTransform.of(0.0F, 2.0F, 0.0F, 0.0F, 0.0436F, 0.0F));
+		final ModelPartData cube_r3 = bb_main.addChild("cube_r3", ModelPartBuilder.create().uv(8, 8).cuboid(-1f, 0.5f, -1f, 2f, 6f, 1.5f, new Dilation(0f)), ModelTransform.of(0f, 2f, 0f, 0f, 0.0436f, 0f));
 
-		ModelPartData cube_r4 = bb_main.addChild("cube_r4", ModelPartBuilder.create().uv(0, 0).cuboid(-1.0F, 0.0F, -1.0F, 1.5F, 6.0F, 1.5F, new Dilation(0.0F)), ModelTransform.of(0.0F, 3.0F, 0.0F, -1.9199F, -0.2182F, 0.0F));
+		final ModelPartData cube_r4 = bb_main.addChild("cube_r4", ModelPartBuilder.create().uv(0, 0).cuboid(-1f, 0f, -1f, 2f, 6f, 1.5f, new Dilation(0f)), ModelTransform.of(0f, 3f, 0f, -1.9199f, -0.2182f, 0f));
 		return TexturedModelData.of(modelData, 16, 16);
 	}
 }
