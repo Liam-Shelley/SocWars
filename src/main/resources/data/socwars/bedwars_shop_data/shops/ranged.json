@@ -16,7 +16,8 @@
       "options": [
         "socwars:bedwars_shop_data/simple_items/heater_bow",
         "socwars:bedwars_shop_data/simple_items/chorus_bow",
-        "socwars:bedwars_shop_data/simple_items/boom_bow"
+        "socwars:bedwars_shop_data/simple_items/boom_bow",
+        "socwars:bedwars_shop_data/simple_items/anti_gravity_bow"
       ]
     },
     {
@@ -26,7 +27,8 @@
         "socwars:bedwars_shop_data/simple_items/alpha_bow",
         "socwars:bedwars_shop_data/simple_items/falcon_bow",
         "socwars:bedwars_shop_data/simple_items/sniper_rifle",
-        "socwars:bedwars_shop_data/simple_items/catastrophe_bow"
+        "socwars:bedwars_shop_data/simple_items/catastrophe_bow",
+        "socwars:bedwars_shop_data/simple_items/unstoppable_bow"
       ]
     },
     {
@@ -40,25 +42,6 @@
       "x": 4,
       "y": 1,
       "options": [
-        "socwars:bedwars_shop_data/simple_items/fireball",
-        "socwars:bedwars_shop_data/simple_items/fireball",
-        "socwars:bedwars_shop_data/simple_items/fireball",
-        "socwars:bedwars_shop_data/simple_items/fireball",
-        "socwars:bedwars_shop_data/simple_items/fireball",
-        "socwars:bedwars_shop_data/simple_items/fireball",
-        "socwars:bedwars_shop_data/simple_items/fireball",
-        "socwars:bedwars_shop_data/simple_items/fireball",
-        "socwars:bedwars_shop_data/simple_items/fireball",
-        "socwars:bedwars_shop_data/simple_items/fireball",
-        "socwars:bedwars_shop_data/simple_items/fireball",
-        "socwars:bedwars_shop_data/simple_items/fireball",
-        "socwars:bedwars_shop_data/simple_items/fireball",
-        "socwars:bedwars_shop_data/simple_items/fireball",
-        "socwars:bedwars_shop_data/simple_items/fireball",
-        "socwars:bedwars_shop_data/simple_items/fireball",
-        "socwars:bedwars_shop_data/simple_items/fireball",
-        "socwars:bedwars_shop_data/simple_items/fireball",
-        "socwars:bedwars_shop_data/simple_items/fireball",
         "socwars:bedwars_shop_data/simple_items/fireball"
       ]
     },
@@ -66,7 +49,8 @@
       "x": 2,
       "y": 2,
       "options": [
-        "socwars:bedwars_shop_data/simple_items/trident"
+        "socwars:bedwars_shop_data/simple_items/trident",
+        "socwars:bedwars_shop_data/simple_items/caltrop"
       ]
     },
     {
@@ -99,7 +83,8 @@
         "socwars:bedwars_shop_data/simple_items/holy_hand_grenade",
         "socwars:bedwars_shop_data/simple_items/shrink_ray",
         "socwars:bedwars_shop_data/simple_items/biggening_ray",
-        "socwars:bedwars_shop_data/simple_items/blue_shell"
+        "socwars:bedwars_shop_data/simple_items/blue_shell",
+        "socwars:bedwars_shop_data/simple_items/kinetic_fireball"
       ]
     }
   ]

@@ -229,7 +229,7 @@ public interface ModItems {
 	@GenerateItem(HANDHELD)
 	Item DEVASTATOR_PRIME = registerAndGroup("devastator_prime", SocWarsItem::new, new ExtendedItemSettings()
 			.rarity(Rarity.EPIC)
-			.sword(ToolMaterials.DEVASTATOR, 14.5f, -2.9f)
+			.sword(ToolMaterials.DEVASTATOR, 13f, -3.2f)
 			.enchantmentGlint()
 			.itemHit((stack, target, attacker) -> {
 						target.addStatusEffect(new StatusEffectInstance(StatusEffects.WITHER, 3 * 20, 1));
@@ -1979,6 +1979,7 @@ public interface ModItems {
 				stack.damage(damage, miner, EquipmentSlot.MAINHAND);
 				return true;
 			})
+			.simpleTooltip(Text.translatable("tooltip.laser_drill"))
 			.maxDamage(5000)
 			.rarity(Rarity.EPIC),
 			ItemGroups.TOOLS

@@ -80,6 +80,34 @@
     "pool": 7
   },
   {
+    "id": "socwars:decoy_glove",
+    "tier_1_weight": 3,
+    "tier_2_weight": 4,
+    "tier_3_weight": 5,
+    "tier_4_weight": 6,
+    "pool": 7
+  },
+  {
+    "id": "socwars:decoy_glove_mk2",
+    "tier_1_weight": 1,
+    "tier_2_weight": 2,
+    "tier_3_weight": 3,
+    "tier_4_weight": 4,
+    "pool": 7
+  },
+  {
+    "id": "socwars:guardian_fairy",
+    "tier_3_weight": 1,
+    "tier_4_weight": 2,
+    "pool": 7
+  },
+  {
+    "id": "socwars:portable_stasis_chamber",
+    "tier_3_weight": 5,
+    "tier_4_weight": 10,
+    "pool": 7
+  },
+  {
     "id": "minecraft:lava_bucket",
     "tier_1_weight": 5,
     "tier_2_weight": 5,

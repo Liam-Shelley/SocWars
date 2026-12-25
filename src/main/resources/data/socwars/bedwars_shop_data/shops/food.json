@@ -37,7 +37,9 @@
       "y": 2,
       "options": [
         "socwars:bedwars_shop_data/simple_items/iron_apple",
-        "socwars:bedwars_shop_data/simple_items/copper_apple"
+        "socwars:bedwars_shop_data/simple_items/copper_apple",
+        "socwars:bedwars_shop_data/simple_items/enchanted_iron_apple",
+        "socwars:bedwars_shop_data/simple_items/enchanted_copper_apple"
       ]
     },
     {
@@ -45,7 +47,8 @@
       "y": 2,
       "options": [
         "socwars:bedwars_shop_data/simple_items/chorus_fruit_salad",
-        "socwars:bedwars_shop_data/simple_items/diamond_apple"
+        "socwars:bedwars_shop_data/simple_items/diamond_apple",
+        "socwars:bedwars_shop_data/simple_items/enchanted_diamond_apple"
       ]
     },
     {
@@ -53,7 +56,9 @@
       "y": 2,
       "options": [
         "socwars:bedwars_shop_data/simple_items/emerald_apple",
-        "socwars:bedwars_shop_data/simple_items/netherite_apple"
+        "socwars:bedwars_shop_data/simple_items/enchanted_emerald_apple",
+        "socwars:bedwars_shop_data/simple_items/netherite_apple",
+        "socwars:bedwars_shop_data/simple_items/enchanted_netherite_apple"
       ]
     }
   ]

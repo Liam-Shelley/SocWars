@@ -14,6 +14,13 @@
     "pool": 8
   },
   {
+    "id": "socwars:kinetic_fireball",
+    "tier_2_weight": 40,
+    "tier_3_weight": 60,
+    "tier_4_weight": 100,
+    "pool": 8
+  },
+  {
     "id": "socwars:dragon_fireball",
     "tier_1_weight": 20,
     "tier_2_weight": 20,
@@ -97,6 +104,13 @@
     "tier_2_weight": 5,
     "tier_3_weight": 10,
     "tier_4_weight": 10,
+    "pool": 8
+  },
+  {
+    "id": "socwars:caltrop",
+    "tier_1_weight": 10,
+    "tier_2_weight": 3,
+    "count": 6,
     "pool": 8
   },
   {

@@ -26,7 +26,7 @@ import java.util.stream.IntStream;
 
 import static com.soc.lib.SocWarsLib.damageSource;
 
-public class CaltropEntity extends Entity implements Ownable, PreExplosion, CanHitInContext {
+public class CaltropEntity extends Entity implements Ownable, PreExplosion, CanHitInContext { //Maybe subclass into a MultipartEntity or something? There's so much going on in here
     private static final TrackedData<CaltropInstances> INSTANCES = DataTracker.registerData(CaltropEntity.class, ModTrackedData.CALTROP_INSTANCES);
 
     private static final String INSTANCES_KEY = "instances";
@@ -113,7 +113,7 @@ public class CaltropEntity extends Entity implements Ownable, PreExplosion, CanH
 
     @Override
     public ActionResult interact(PlayerEntity player, Hand hand) {
-        if (!player.getWorld().isClient && player.getStackInHand(hand).isEmpty() && player.equals(this.getOwner())) {
+        if (!player.getWorld().isClient && hand == Hand.MAIN_HAND && player.getStackInHand(hand).isEmpty() && player.equals(this.getOwner())) {
             final Optional<Integer> targetedInstance = this.getTargetedInstance(player);
             if (targetedInstance.isPresent()) {
                 this.removeInstance(targetedInstance.get());

@@ -41,6 +41,16 @@
     "pool": 4
   },
   {
+    "id": "socwars:anti_gravity_bow",
+    "tier_3_weight": 8,
+    "pool": 4
+  },
+  {
+    "id": "socwars:unstoppable_bow",
+    "tier_4_weight": 3,
+    "pool": 4
+  },
+  {
     "id": "minecraft:bow",
     "tier_1_weight": 6,
     "tier_2_weight": 8,

@@ -229,6 +229,17 @@
     "pool": 1
   },
   {
+    "id": "socwars:alpha_sword",
+    "tier_3_weight": 5,
+    "tier_4_weight": 8,
+    "pool": 1
+  },
+  {
+    "id": "socwars:omniblock",
+    "tier_4_weight": 1,
+    "pool": 1
+  },
+  {
     "id": "minecraft:stone_sword",
     "tier_1_weight": 10,
     "tier_2_weight": 5,
