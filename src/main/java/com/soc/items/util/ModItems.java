@@ -1788,7 +1788,8 @@ public interface ModItems {
 	);
 	Item UNSTOPPABLE_BOW = registerAndGroup("unstoppable_bow", SocWarsItem::new, new ExtendedItemSettings()
 			.rarity(Rarity.EPIC)
-			.bow(1.2f, 4f, ModEntities.UNSTOPPABLE_BOW_ARROW, 60),
+			.bow(1.2f, 4f, ModEntities.UNSTOPPABLE_BOW_ARROW, 60)
+			.simpleTooltip(Text.translatable("tooltip.unstoppable_bow")),
 			ItemGroups.COMBAT
 	);
 	Item SEEKING_BOW = registerAndGroup("seeking_bow", SocWarsItem::new, new ExtendedItemSettings()
@@ -1853,7 +1854,8 @@ public interface ModItems {
 				user.getStackInHand(hand).decrementUnlessCreative(1, user);
 
 				return ActionResult.SUCCESS;
-			}),
+			})
+			.simpleTooltip(Text.translatable("tooltip.goblin_spawn_egg")),
 			ItemGroups.SPAWN_EGGS
 	);
 	@GenerateItem(GENERATED)
@@ -1863,7 +1865,8 @@ public interface ModItems {
 			.noHeldItemRendering()
 			.renderBothHands()
 			.defaultArmPose(ServerArmPose.EMPTY)
-			.maxDamage(10000),
+			.maxDamage(10000)
+			.simpleTooltip(Text.translatable("tooltip.these_hands")),
 			ItemGroups.COMBAT
 	);
 	Item KNOCKBACK_STICK = registerAndGroup("knockback_stick", SocWarsItem::new, new ExtendedItemSettings()
@@ -1934,7 +1937,8 @@ public interface ModItems {
 			})
 			.sword(ToolMaterials.BASE, 9, -2f)
 			.rarity(Rarity.EPIC)
-			.maxDamage(1),
+			.maxDamage(1)
+			.simpleTooltip(Text.translatable("tooltip.ban_hammer")),
 			ItemGroups.COMBAT
 	);
 	@GenerateItem(GENERATED)
@@ -2000,7 +2004,8 @@ public interface ModItems {
 				}
 			})
 			.maxDamage(850)
-			.rarity(Rarity.EPIC),
+			.rarity(Rarity.EPIC)
+			.simpleTooltip(Text.translatable("tooltip.unsword")),
 			ItemGroups.TOOLS
 	);
 	@GenerateItem(HANDHELD)
@@ -2060,7 +2065,8 @@ public interface ModItems {
 				}
 			})
 			.multiArmour(ModArmourMaterials.OMNI, EquipmentType.HELMET, EquipmentType.BOOTS, EquipmentType.LEGGINGS, EquipmentType.CHESTPLATE)
-			.component(ModItemComponents.CAN_CONDITIONALLY_CONSUME, entity -> !entity.isSneaking()),
+			.component(ModItemComponents.CAN_CONDITIONALLY_CONSUME, entity -> !entity.isSneaking())
+			.simpleTooltip(Text.translatable("tooltip.omniblock")),
 			ModItemGroups.BLOCKS_KEY,
 			ItemGroups.COMBAT,
 			ItemGroups.TOOLS,
