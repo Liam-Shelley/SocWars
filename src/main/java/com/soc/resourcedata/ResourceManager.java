@@ -3,7 +3,7 @@ package com.soc.resourcedata;
 import com.soc.SocWars;
 import com.soc.resourcedata.listeners.BedwarsGeneratorData;
 import com.soc.resourcedata.listeners.BedwarsShopData;
-import com.soc.resourcedata.listeners.SkywarsLootData;
+import com.soc.resourcedata.listeners.ChestLootData;
 import com.soc.resourcedata.listeners.SpeakerSongData;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.minecraft.resource.ResourceType;
@@ -26,7 +26,7 @@ public class ResourceManager {
 
     public static void initialise() {
         final ResourceManagerHelper resourceManagerHelper = ResourceManagerHelper.get(ResourceType.SERVER_DATA);
-        resourceManagerHelper.registerReloadListener(SkywarsLootData.INSTANCE);
+        resourceManagerHelper.registerReloadListener(ChestLootData.INSTANCE);
         resourceManagerHelper.registerReloadListener(BedwarsGeneratorData.INSTANCE);
         resourceManagerHelper.registerReloadListener(BedwarsShopData.INSTANCE);
         resourceManagerHelper.registerReloadListener(SpeakerSongData.INSTANCE);

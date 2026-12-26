@@ -1,0 +1,59 @@
+[
+  {
+    "id": "socwars:nuclear_bomb",
+    "tier_3_weight": 8,
+    "tier_4_weight": 14,
+    "pool": 3
+  },
+  {
+    "id": "socwars:hydrogen_bomb",
+    "tier_3_weight": 4,
+    "tier_4_weight": 10,
+    "pool": 3
+  },
+  {
+    "id": "minecraft:mangrove_planks",
+    "tier_1_weight": 30,
+    "tier_2_weight": 25,
+    "tier_3_weight": 20,
+    "tier_4_weight": 15,
+    "count": 16,
+    "pool": 3
+  },
+  {
+    "id": "minecraft:cherry_planks",
+    "tier_1_weight": 30,
+    "tier_2_weight": 25,
+    "tier_3_weight": 20,
+    "tier_4_weight": 15,
+    "count": 16,
+    "pool": 3
+  },
+  {
+    "id": "minecraft:stone",
+    "tier_1_weight": 17,
+    "tier_2_weight": 8,
+    "tier_3_weight": 6,
+    "tier_4_weight": 2,
+    "count": 12,
+    "pool": 3
+  },
+  {
+    "id": "minecraft:obsidian",
+    "tier_1_weight": 10,
+    "tier_2_weight": 8,
+    "tier_3_weight": 7,
+    "tier_4_weight": 9,
+    "count": 8,
+    "pool": 3
+  },
+  {
+    "id": "minecraft:bedrock",
+    "tier_1_weight": 2,
+    "tier_2_weight": 3,
+    "tier_3_weight": 4,
+    "tier_4_weight": 3,
+    "count": 6,
+    "pool": 3
+  }
+]

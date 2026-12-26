@@ -25,7 +25,7 @@ import static com.soc.lib.SocWarsLib.enchantment;
 import static com.soc.lib.SocWarsLib.woolItemFromColour;
 import static net.minecraft.util.JsonHelper.deserialize;
 
-public class SkywarsLootDataContainer extends ItemDataContainer<SkywarsItemData> {
+public class ChestLootDataContainer extends ItemDataContainer<SkywarsItemData> {
     private Map<Integer, CumulativeWeightList<Pair<Item, Integer>>[]> cumulativeWeightPools = new HashMap<>();
     private final Map<Integer, PoolPopulation> poolPopulations = new HashMap<>();
 

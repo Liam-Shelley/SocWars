@@ -3,7 +3,6 @@ package com.soc.entities;
 import com.soc.entities.util.*;
 import com.soc.items.util.ModItems;
 import com.soc.util.ModDamageTypes;
-import net.minecraft.block.AbstractFireBlock;
 import net.minecraft.entity.*;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.effect.StatusEffectInstance;
@@ -24,7 +23,7 @@ import java.util.Objects;
 
 import static com.soc.lib.SocWarsLib.damageSource;
 
-public class CaltropEntity extends GroupedEntity<CaltropEntity> implements Ownable { //Maybe subclass into a MultipartEntity or something? There's so much going on in here
+public class CaltropEntity extends GroupedEntity<CaltropEntity> implements Ownable {
     private static final String OWNER_KEY = "owner";
 
     private LazyEntityReference<Entity> owner = null;

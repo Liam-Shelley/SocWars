@@ -4,7 +4,7 @@ import com.soc.SocWars;
 import com.soc.lib.SparseVoxelOctree;
 import com.soc.nbt.SkywarsChest;
 import com.soc.nbt.SpawnPosition;
-import com.soc.resourcedata.listeners.SkywarsLootData;
+import com.soc.resourcedata.listeners.ChestLootData;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.HorizontalFacingBlock;
 import net.minecraft.nbt.NbtCompound;
@@ -66,7 +66,7 @@ public class SkywarsGameMap extends AbstractGameMap {
     }
 
     public void populateInventory(int tier, BlockPos pos, int fillOrdinal) {
-        SkywarsLootData.INSTANCE.getSkywarsItemData().populateInventory(tier, this.world, pos, fillOrdinal, this.starterWoolColour(tier, pos, fillOrdinal));
+        ChestLootData.INSTANCE.getSkywarsItemData().populateInventory(tier, this.world, pos, fillOrdinal, this.starterWoolColour(tier, pos, fillOrdinal));
     }
 
     @Override
