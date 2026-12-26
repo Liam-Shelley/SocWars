@@ -293,6 +293,23 @@ public final class SocWarsLib {
         }
     }
 
+    public static void iterateInCubeInclusive(Vec3i pos1, Vec3i pos2, Consumer<BlockPos> function) {
+        final int minX = Math.min(pos1.getX(), pos2.getX());
+        final int minY = Math.min(pos1.getY(), pos2.getY());
+        final int minZ = Math.min(pos1.getZ(), pos2.getZ());
+        final int maxX = Math.max(pos1.getX(), pos2.getX());
+        final int maxY = Math.max(pos1.getY(), pos2.getY());
+        final int maxZ = Math.max(pos1.getZ(), pos2.getZ());
+
+        for (int x = minX; x <= maxX; x++) {
+            for (int y = minY; y <= maxY; y++) {
+                for (int z = minZ; z <= maxZ; z++) {
+                    function.accept(new BlockPos(x, y, z));
+                }
+            }
+        }
+    }
+
     public static boolean isBlockHidden(World world, BlockPos pos) {
         for (Direction direction : Direction.values()) {
             if (world.isAir(pos.offset(direction))) return false;

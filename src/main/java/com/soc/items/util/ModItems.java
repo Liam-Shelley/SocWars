@@ -3,6 +3,7 @@ package com.soc.items.util;
 import com.google.common.util.concurrent.AtomicDouble;
 import com.soc.SocWars;
 import com.soc.blocks.Omniblock;
+import com.soc.blocks.TierBlock;
 import com.soc.blocks.util.ModBlocks;
 import com.soc.effects.util.ModEffects;
 import com.soc.entities.*;
@@ -20,6 +21,7 @@ import com.soc.items.components.*;
 import com.soc.lib.*;
 import com.soc.mixin.GetAbsorptionAmountDataTracker;
 import com.soc.mixinducks.OwnableLightningAccess;
+import com.soc.nbt.LootChest;
 import com.soc.networking.s2c.AddVelocityPayload;
 import com.soc.networking.s2c.BatchParticlePayload;
 import com.soc.networking.s2c.OpenDeathNoteScreenPayload;
@@ -28,10 +30,7 @@ import com.soc.player.Morph;
 import com.soc.util.*;
 import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
-import net.minecraft.block.TntBlock;
+import net.minecraft.block.*;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.*;
 import net.minecraft.enchantment.Enchantments;
@@ -1895,17 +1894,24 @@ public interface ModItems {
 				if (world instanceof ServerWorld serverWorld) {
 					serverWorld.getStructureTemplateManager().getTemplate(Identifier.of(SocWars.MOD_ID, "portafort")).ifPresent(portafort -> {
 						final YSplitStructureTemplate portafortLayers = new YSplitStructureTemplate(portafort);
-						final StructurePlacementData placementData = new StructurePlacementData().setRotation(BlockRotation.values()[5 - user.getHorizontalFacing().ordinal()]);
+						final StructurePlacementData placementData = new StructurePlacementData().setRotation(BlockRotation.values()[(user.getHorizontalFacing().getHorizontalQuarterTurns() + 1) & 3]);
+
+						final BlockPos pivot = pos.offset(face);
+						final BlockPos originPos = pivot.subtract(new BlockPos(portafort.getSize().getX() >> 1, 0, portafort.getSize().getZ() >> 1).rotate(placementData.getRotation()));
+						final BlockPos endPos = originPos.add(new BlockPos(portafort.getSize().getX() - 1, 0, portafort.getSize().getZ() - 1).rotate(placementData.getRotation()));
 
 						for (int i = 0; i < portafortLayers.getLayers().size(); i++) {
 							final int finalI = i;
 							Events.getInstance().scheduleEvent(() -> {
 								final StructureTemplate layer = portafortLayers.getLayer(finalI);
-								final BlockPos layerOrigin = pos.offset(face).subtract(new BlockPos(layer.getSize().getX() >> 1, 0, layer.getSize().getZ() >> 1).rotate(placementData.getRotation()));
-								layer.place(serverWorld, layerOrigin, pos, placementData, serverWorld.random, Block.NOTIFY_LISTENERS);
-								iterateInCube(layerOrigin, layerOrigin.add(new BlockPos(layer.size).rotate(placementData.getRotation())), currentPos -> {
-									if (!world.getBlockState(currentPos).isAir()) {
-										world.setBlockState(currentPos, Blocks.STONE.getDefaultState());
+								layer.place(serverWorld, originPos, pivot, placementData, serverWorld.random, Block.NOTIFY_LISTENERS);
+
+								iterateInCubeInclusive(originPos.up(finalI), endPos.up(finalI), currentPos -> {
+									final BlockState currentState = world.getBlockState(currentPos);
+									if (currentState.isOf(CHEST_PLACEHOLDER)) {
+										final LootChest lootChest = new LootChest(currentPos, currentState);
+										world.setBlockState(currentPos, lootChest.getChestState());
+										GamesManager.getInstance().getGame(user).ifPresent(manager -> manager.addLootChest(lootChest));
 									}
 								});
 

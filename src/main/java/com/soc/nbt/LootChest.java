@@ -1,7 +1,11 @@
 package com.soc.nbt;
 
+import com.soc.blocks.TierBlock;
 import com.soc.game.map.IngameLootChest;
 import com.soc.game.map.SubtractPos;
+import net.minecraft.block.BlockState;
+import net.minecraft.block.Blocks;
+import net.minecraft.block.HorizontalFacingBlock;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
@@ -25,6 +29,18 @@ public record LootChest(BlockPos pos, int tier, Direction facing) implements ToN
                 chest.getTier(),
                 chest.getFacing()
         );
+    }
+
+    public LootChest(BlockPos pos, BlockState state) {
+        this(pos, state.get(TierBlock.TIER), state.get(HorizontalFacingBlock.FACING).getOpposite());
+    }
+
+    public BlockState getChestState() {
+        return getChestState(this.facing);
+    }
+
+    public static BlockState getChestState(Direction facing) {
+        return Blocks.CHEST.getDefaultState().with(HorizontalFacingBlock.FACING, facing);
     }
 
     @Override

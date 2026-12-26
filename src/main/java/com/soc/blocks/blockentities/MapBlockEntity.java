@@ -112,7 +112,7 @@ public class MapBlockEntity extends BlockEntity {
             final BlockState blockState = this.world.getBlockState(pos);
             if (!blockState.isIn(ModBlockTags.MAP_PLACEHOLDER)) return;
 
-            final Block block = blockState.getBlock();
+            final Block block = blockState.getBlock(); //TODO: Fix this garbage
             if (block == SPAWN_PLACEHOLDER) spawnPositions.add(new SpawnPosition(pos, blockState.get(ModifiableColourStateBlock.COLOUR).ordinal()));
             else if (block == CENTRE_PLACEHOLDER) centrePositions.add(pos);
             else if (block == DIAMOND_GEN_PLACEHOLDER) diamondGens.add(pos);
@@ -122,7 +122,7 @@ public class MapBlockEntity extends BlockEntity {
             else if (block == TEAM_SHOP_PLACEHOLDER) teamShops.add(pos);
             else if (block == CHEST_PLACEHOLDER) {
                 final BlockState state = world.getBlockState(pos);
-                lootChests.add(new LootChest(pos, state.get(TierBlock.TIER), state.get(HorizontalFacingBlock.FACING).getOpposite()));
+                lootChests.add(new LootChest(pos, state));
             }
 
             else if (block == POWERUP_PLACEHOLDER) powerups.add(pos);

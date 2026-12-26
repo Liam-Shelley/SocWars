@@ -1,6 +1,7 @@
 package com.soc.game.map;
 
 import com.soc.nbt.LootChest;
+import net.minecraft.block.BlockState;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.math.Direction;
 
@@ -38,4 +39,8 @@ public class IngameLootChest {
     public int getFillOrdinal() {
         return this.playersWhoHaveOpened.size() - 1;
     }
+
+	public BlockState getChestState() {
+        return LootChest.getChestState(this.facing);
+	}
 }

@@ -10,6 +10,7 @@ import com.soc.game.map.AbstractGameMap;
 import com.soc.game.map.SpreadRules;
 import com.soc.lib.Events;
 import com.soc.lib.ScoreboardHelper;
+import com.soc.nbt.LootChest;
 import com.soc.networking.s2c.*;
 import com.soc.player.Morph;
 import com.soc.player.PlayerDataManager;
@@ -63,7 +64,7 @@ import java.util.stream.Collectors;
 import static com.soc.lib.SocWarsLib.*;
 
 public abstract class AbstractGameManager<MAP extends AbstractGameMap, TABLE extends BaseGameTable, EVENT extends AbstractGameManager<?, ?, ?>> {
-	protected interface OnGameEnd {
+    protected interface OnGameEnd {
         void onGameEnd(ServerPlayerEntity player, boolean immediate);
 
         default void onGameEnd(ServerPlayerEntity player) {
@@ -730,6 +731,10 @@ public abstract class AbstractGameManager<MAP extends AbstractGameMap, TABLE ext
         for (ServerPlayerEntity player : this.getPlayers()) {
             this.world.getWaypointHandler().removePlayer(player);
         }
+    }
+
+    public void addLootChest(LootChest lootChest) {
+        this.map.addLootChest(lootChest);
     }
 
 	public UUID getGameUuid() {

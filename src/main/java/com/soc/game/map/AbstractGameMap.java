@@ -279,7 +279,7 @@ public abstract class AbstractGameMap {
 
     public void placeLootChests() {
         if (this.getLootContext() != null) this.lootChests.forEach((pos, chest) -> {
-            this.world.setBlockState(pos, Blocks.CHEST.getDefaultState().with(HorizontalFacingBlock.FACING, chest.getFacing()));
+            this.world.setBlockState(pos, chest.getChestState());
         });
     }
 
@@ -400,8 +400,8 @@ public abstract class AbstractGameMap {
         ifNotNull(this.getLootContext(), container -> container.populateInventory(tier, this.world, pos, fillOrdinal, Optional.empty()));
     }
 
-    public void addLootChest(BlockPos pos, int tier, Direction facing) {
-        this.lootChests.put(pos, new IngameLootChest(tier, facing));
+    public void addLootChest(LootChest lootChest) {
+        this.lootChests.put(lootChest.pos(), new IngameLootChest(lootChest));
     }
 
     protected ChestLootDataContainer getLootContext() {
