@@ -2,7 +2,7 @@ package com.soc.game.map;
 
 import com.soc.game.manager.GameType;
 import com.soc.lib.InfoList;
-import com.soc.nbt.SkywarsChest;
+import com.soc.nbt.LootChest;
 import com.soc.nbt.SpawnPosition;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
@@ -14,7 +14,7 @@ import java.util.stream.Collectors;
 
 import static com.soc.lib.SocWarsLib.*;
 
-public record MapCheckResults(Set<SpawnPosition> spawnPositions, Set<BlockPos> centrePositions, Set<Direction> flaggedFaces, Set<BlockPos> diamondGens, Set<BlockPos> emeraldGens, Set<BlockPos> islandGens, Set<BlockPos> bedPositions, Set<BlockPos> individualShops, Set<BlockPos> teamShops, Set<SkywarsChest> lootChests, Set<BlockPos> powerups) {
+public record MapCheckResults(Set<SpawnPosition> spawnPositions, Set<BlockPos> centrePositions, Set<Direction> flaggedFaces, Set<BlockPos> diamondGens, Set<BlockPos> emeraldGens, Set<BlockPos> islandGens, Set<BlockPos> bedPositions, Set<BlockPos> individualShops, Set<BlockPos> teamShops, Set<LootChest> lootChests, Set<BlockPos> powerups) {
     public InfoList generateWarnings(GameType mapType) {
         final InfoList warnings = new InfoList();
 

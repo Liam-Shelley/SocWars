@@ -10,7 +10,7 @@ import com.soc.lib.SparseVoxelOctree;
 import com.soc.nbt.SpawnPosition;
 import com.soc.networking.s2c.BlockProtectionPayload;
 import com.soc.networking.s2c.SetAnglesPayload;
-import com.soc.resourcedata.listeners.ChestLootData;
+import com.soc.resourcedata.containers.ChestLootDataContainer;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.block.Block;
@@ -40,6 +40,7 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+import static com.soc.lib.SocWarsLib.ifNotNull;
 import static com.soc.lib.SocWarsLib.iterateInCube;
 
 public abstract class AbstractGameMap {
@@ -368,8 +369,12 @@ public abstract class AbstractGameMap {
         return this.name;
     }
 
-    public void populateInventory(int tier, BlockPos pos, int fillOrdinal) { //TODO: exclude pools
-        ChestLootData.INSTANCE.getSkywarsItemData().populateInventory(tier, this.world, pos, fillOrdinal, Optional.empty());
+    public void populateInventory(int tier, BlockPos pos, int fillOrdinal) {
+        ifNotNull(this.getLootContext(), container -> container.populateInventory(tier, this.world, pos, fillOrdinal, Optional.empty()));
+    }
+
+    protected ChestLootDataContainer getLootContext() {
+        return null;
     }
 
     public static Map<String, RangedIntField> buildFields(RangedIntField... fields) {

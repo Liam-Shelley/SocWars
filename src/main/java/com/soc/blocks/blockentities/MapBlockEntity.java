@@ -10,7 +10,7 @@ import com.soc.game.map.*;
 import com.soc.lib.CubicList;
 import com.soc.lib.InfoList;
 import com.soc.lib.SparseVoxelOctree;
-import com.soc.nbt.SkywarsChest;
+import com.soc.nbt.LootChest;
 import com.soc.nbt.SpawnPosition;
 import com.soc.util.ModBlockTags;
 import net.minecraft.block.*;
@@ -99,7 +99,7 @@ public class MapBlockEntity extends BlockEntity {
         final HashSet<BlockPos> teamShops = new HashSet<>();
 
         //Skywars
-        final HashSet<SkywarsChest> lootChests = new HashSet<>();
+        final HashSet<LootChest> lootChests = new HashSet<>();
 
         //Hiding
         final HashSet<BlockPos> powerups = new HashSet<>();
@@ -122,7 +122,7 @@ public class MapBlockEntity extends BlockEntity {
             else if (block == TEAM_SHOP_PLACEHOLDER) teamShops.add(pos);
             else if (block == CHEST_PLACEHOLDER) {
                 final BlockState state = world.getBlockState(pos);
-                lootChests.add(new SkywarsChest(pos, state.get(TierBlock.TIER), state.get(HorizontalFacingBlock.FACING).getOpposite()));
+                lootChests.add(new LootChest(pos, state.get(TierBlock.TIER), state.get(HorizontalFacingBlock.FACING).getOpposite()));
             }
 
             else if (block == POWERUP_PLACEHOLDER) powerups.add(pos);

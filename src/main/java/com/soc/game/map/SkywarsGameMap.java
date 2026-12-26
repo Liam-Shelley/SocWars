@@ -2,8 +2,9 @@ package com.soc.game.map;
 
 import com.soc.SocWars;
 import com.soc.lib.SparseVoxelOctree;
-import com.soc.nbt.SkywarsChest;
+import com.soc.nbt.LootChest;
 import com.soc.nbt.SpawnPosition;
+import com.soc.resourcedata.containers.ChestLootDataContainer;
 import com.soc.resourcedata.listeners.ChestLootData;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.HorizontalFacingBlock;
@@ -28,7 +29,7 @@ public class SkywarsGameMap extends AbstractGameMap {
             new RangedIntField("game_duration", 0, 24 * 60 * 60, AbstractGameMap::setGameDurationSeconds)
     );
 
-    private final Map<BlockPos, IngameSkywarsChest> lootChests;
+    private final Map<BlockPos, IngameLootChest> lootChests;
 
     public SkywarsGameMap(
             StructureTemplate structure,
@@ -40,11 +41,11 @@ public class SkywarsGameMap extends AbstractGameMap {
             int maxBuildY,
             int gameDuration,
             ServerWorld world,
-            Set<SkywarsChest> lootChests,
+            Set<LootChest> lootChests,
             File file
     ) {
         super(structure, spawnPositions, centrePos, absoluteCentrePos, blockProtectionOverlay, minBuildY, maxBuildY, gameDuration, world, file);
-        this.lootChests = lootChests.stream().collect(Collectors.toMap(chest -> super.pos(chest.pos()), IngameSkywarsChest::new));
+        this.lootChests = lootChests.stream().collect(Collectors.toMap(chest -> super.pos(chest.pos()), IngameLootChest::new));
     }
 
     /// Constructor used only for saving the map to file
@@ -53,10 +54,10 @@ public class SkywarsGameMap extends AbstractGameMap {
             Set<SpawnPosition> spawnPositions,
             BlockPos centrePos,
             @Nullable SparseVoxelOctree<Boolean> blockProtectionOverlay,
-            Set<SkywarsChest> lootChests,
+            Set<LootChest> lootChests,
             Map<String, Integer> fields) {
         super(structure, spawnPositions, centrePos, blockProtectionOverlay, fields);
-        this.lootChests = lootChests.stream().collect(Collectors.toMap(chest -> super.pos(chest.pos()), IngameSkywarsChest::new));
+        this.lootChests = lootChests.stream().collect(Collectors.toMap(chest -> super.pos(chest.pos()), IngameLootChest::new));
     }
 
     public void placeLootChests() {
@@ -65,8 +66,14 @@ public class SkywarsGameMap extends AbstractGameMap {
         });
     }
 
-    public void populateInventory(int tier, BlockPos pos, int fillOrdinal) {
+    @Override
+    public void populateInventory(int tier, BlockPos pos, int fillOrdinal) { //TODO: exclude pools
         ChestLootData.INSTANCE.getSkywarsItemData().populateInventory(tier, this.world, pos, fillOrdinal, this.starterWoolColour(tier, pos, fillOrdinal));
+    }
+
+    @Override
+    protected ChestLootDataContainer getLootContext() {
+        return ChestLootData.INSTANCE.getSkywarsItemData();
     }
 
     @Override
@@ -83,7 +90,7 @@ public class SkywarsGameMap extends AbstractGameMap {
         })).map(Map.Entry::getKey) : Optional.empty();
     }
 
-    public Optional<IngameSkywarsChest> getLootChest(BlockPos pos) {
+    public Optional<IngameLootChest> getLootChest(BlockPos pos) {
         return Optional.ofNullable(this.lootChests.get(pos));
     }
 
@@ -99,7 +106,7 @@ public class SkywarsGameMap extends AbstractGameMap {
         }
 
         final Set<SpawnPosition> spawns = compound.getListOrEmpty(SpawnPosition.LIST_KEY).stream().map(element -> new SpawnPosition(element.asCompound().orElseThrow())).collect(Collectors.toSet());
-        final Set<SkywarsChest> chests = compound.getListOrEmpty(SkywarsChest.LIST_KEY).stream().map(element -> new SkywarsChest(element.asCompound().orElseThrow())).collect(Collectors.toSet());
+        final Set<LootChest> chests = compound.getListOrEmpty(LootChest.LIST_KEY).stream().map(element -> new LootChest(element.asCompound().orElseThrow())).collect(Collectors.toSet());
 
         return Optional.of(new SkywarsGameMap(
                 template,
@@ -120,14 +127,14 @@ public class SkywarsGameMap extends AbstractGameMap {
     public NbtCompound toNbt(NbtCompound compound) {
         super.toNbt(compound);
 
-        compound.put(SkywarsChest.LIST_KEY, this.getChestsAsNbt());
+        compound.put(LootChest.LIST_KEY, this.getChestsAsNbt());
 
         return compound;
     }
 
     private NbtList getChestsAsNbt() {
         final NbtList chests = new NbtList();
-        this.lootChests.forEach((pos, chest) -> chests.add(new SkywarsChest(pos, chest).toNbt()));
+        this.lootChests.forEach((pos, chest) -> chests.add(new LootChest(pos, chest).toNbt()));
         return chests;
     }
 

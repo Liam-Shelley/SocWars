@@ -1,19 +1,19 @@
 package com.soc.nbt;
 
-import com.soc.game.map.IngameSkywarsChest;
+import com.soc.game.map.IngameLootChest;
 import com.soc.game.map.SubtractPos;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 
-public record SkywarsChest(BlockPos pos, int tier, Direction facing) implements ToNbt, SubtractPos<SkywarsChest> {
+public record LootChest(BlockPos pos, int tier, Direction facing) implements ToNbt, SubtractPos<LootChest> {
     public static final String LIST_KEY = "skywars_chests";
 
     public static final String POSITION_KEY = "position";
     public static final String TIER_KEY = "tier";
     public static final String DIRECTION_KEY = "direction";
 
-    public SkywarsChest(NbtCompound nbt) {
+    public LootChest(NbtCompound nbt) {
         this(
                 BlockPos.fromLong(nbt.getLong(POSITION_KEY).orElseThrow()),
                 nbt.getInt(TIER_KEY, 1),
@@ -21,7 +21,7 @@ public record SkywarsChest(BlockPos pos, int tier, Direction facing) implements 
         );
     }
 
-    public SkywarsChest(BlockPos pos, IngameSkywarsChest chest) {
+    public LootChest(BlockPos pos, IngameLootChest chest) {
         this(
                 pos,
                 chest.getTier(),
@@ -39,12 +39,12 @@ public record SkywarsChest(BlockPos pos, int tier, Direction facing) implements 
         return nbt;
     }
 
-    public SkywarsChest withPos(BlockPos pos) {
-        return new SkywarsChest(pos, this.tier, this.facing);
+    public LootChest withPos(BlockPos pos) {
+        return new LootChest(pos, this.tier, this.facing);
     }
 
     @Override
-    public SkywarsChest subtractPos(BlockPos pos) {
+    public LootChest subtractPos(BlockPos pos) {
         return this.withPos(this.pos.subtract(pos));
     }
 }

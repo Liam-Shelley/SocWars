@@ -1,6 +1,6 @@
 package com.soc.game.map;
 
-import com.soc.nbt.SkywarsChest;
+import com.soc.nbt.LootChest;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.math.Direction;
 
@@ -8,18 +8,18 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
 
-public class IngameSkywarsChest {
+public class IngameLootChest {
     private final int tier;
     private final Direction facing;
     private final Set<UUID> playersWhoHaveOpened;
 
-    public IngameSkywarsChest(int tier, Direction facing) {
+    public IngameLootChest(int tier, Direction facing) {
         this.tier = tier;
         this.facing = facing;
         this.playersWhoHaveOpened = new HashSet<>(4, 0.8f);
     }
 
-    public IngameSkywarsChest(SkywarsChest chest) {
+    public IngameLootChest(LootChest chest) {
         this(chest.tier(), chest.facing());
     }
 
