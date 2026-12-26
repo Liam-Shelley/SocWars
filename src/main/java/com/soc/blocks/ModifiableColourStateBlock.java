@@ -15,6 +15,8 @@ import net.minecraft.world.World;
 
 import java.util.Optional;
 
+import static com.soc.lib.SocWarsLib.getDyeColour;
+
 public class ModifiableColourStateBlock extends ColourStateBlock {
     public ModifiableColourStateBlock(Settings settings) {
         super(settings);
@@ -30,17 +32,9 @@ public class ModifiableColourStateBlock extends ColourStateBlock {
             return ActionResult.SUCCESS;
         }
 
-        final Optional<TagKey<Item>> dyedTag = stack.streamTags().filter(tag -> tag.toString().contains("dyed/")).findFirst();
-        if (dyedTag.isEmpty()) return ActionResult.PASS_TO_DEFAULT_BLOCK_ACTION;
-
-
-        try {
-            final String tagString = dyedTag.toString().split("/")[2].replace("]", "");
-            world.setBlockState(pos, state.with(COLOUR, DyeColourWithEmpty.fromDyeColour(DyeColor.valueOf(tagString.toUpperCase()))));
-
+        return getDyeColour(stack).<ActionResult>map(colour -> {
+            world.setBlockState(pos, state.with(COLOUR, DyeColourWithEmpty.fromDyeColour(colour)));
             return ActionResult.SUCCESS;
-        } catch (IllegalArgumentException e) {
-            return ActionResult.FAIL;
-        }
+        }).orElse(ActionResult.PASS_TO_DEFAULT_BLOCK_ACTION);
     }
 }

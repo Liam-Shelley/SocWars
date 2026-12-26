@@ -15,6 +15,7 @@ public interface ModBlockTags {
     TagKey<Block> MAP_PLACEHOLDER_WITHOUT_BEDS = fromString("map_placeholder_without_beds");
     TagKey<Block> NO_BLOCK_DROP = fromString("no_block_drop");
     TagKey<Block> DISALLOW_MORPH = fromString("disallow_morph");
+    TagKey<Block> PORTAFORT_RECOLOURABLE = fromString("portafort_recolourable");
 
     private static TagKey<Block> fromString(String id) {
         return TagKey.of(RegistryKeys.BLOCK, Identifier.of(SocWars.MOD_ID, id));

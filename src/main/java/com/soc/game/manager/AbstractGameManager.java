@@ -461,7 +461,7 @@ public abstract class AbstractGameManager<MAP extends AbstractGameMap, TABLE ext
         return initial.add(0, 0, 1000 * this.gameId);
     }
 
-    public final DyeColor getTeam(ServerPlayerEntity player) {
+    public final DyeColor getTeam(PlayerEntity player) {
         return this.getTeam(player.getUuid());
     }
 

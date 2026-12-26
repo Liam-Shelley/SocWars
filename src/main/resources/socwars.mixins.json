@@ -65,6 +65,7 @@
     "SkeletonsRecogniseCustomBows",
     "SkeletonsUseCustomBows",
     "SpongeSmokescreen",
+    "StructurePlacementFlags",
     "ThrownEntityMixin",
     "UncapAttributes",
     "UncapEnchantCommand",

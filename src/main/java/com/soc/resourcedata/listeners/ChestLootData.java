@@ -87,12 +87,17 @@ public class ChestLootData implements SimpleSynchronousResourceReloadListener {
     }
 
     public void createDebugMessage(Item item, Consumer<Text> textConsumer) {
-        textConsumer.accept(Text.translatable("debug.chest_loot_data"));
+        final Map<String, ChestLootDataContainer> lootDataMap = this.getLootDataMap();
+        if (!lootDataMap.isEmpty()) {
+            textConsumer.accept(Text.translatable("debug.chest_loot_data"));
+        }
 
-        this.getLootDataMap().forEach((context, container) -> {
-            textConsumer.accept(Text.translatable("debug.chest_loot_data.context", Text.translatable("loot_context." + context)));
-
+        lootDataMap.forEach((context, container) -> {
             final Map<Integer, SkywarsItemData> dataMap = container.getPoolsForKey(item);
+            if (!dataMap.isEmpty()) {
+                textConsumer.accept(Text.translatable("debug.chest_loot_data.context", Text.translatable("loot_context." + context)));
+            }
+
             dataMap.forEach((pool, data) -> {
                 container.getPoolName(pool);
                 textConsumer.accept(container.getPoolName(pool));

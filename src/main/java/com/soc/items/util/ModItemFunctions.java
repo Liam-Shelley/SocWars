@@ -1,11 +1,14 @@
 package com.soc.items.util;
 
 import com.soc.SocWars;
+import com.soc.blocks.util.ModBlockFlags;
+import com.soc.game.manager.AbstractGameManager;
 import com.soc.game.manager.GamesManager;
 import com.soc.game.map.AbstractGameMap;
 import com.soc.lib.Events;
 import com.soc.lib.YSplitStructureTemplate;
 import com.soc.nbt.LootChest;
+import com.soc.util.ModBlockTags;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.player.PlayerEntity;
@@ -13,14 +16,14 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.structure.StructurePlacementData;
-import net.minecraft.structure.StructureTemplate;
 import net.minecraft.util.BlockRotation;
+import net.minecraft.util.DyeColor;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 
 import static com.soc.blocks.util.ModBlocks.CHEST_PLACEHOLDER;
-import static com.soc.lib.SocWarsLib.iterateInCubeInclusive;
+import static com.soc.lib.SocWarsLib.getColourSwappedBlock;
 
 public interface ModItemFunctions {
 	static void placePortafort(ServerWorld serverWorld, PlayerEntity user, BlockPos pos, Direction face) {
@@ -30,29 +33,40 @@ public interface ModItemFunctions {
 
 			final BlockPos pivot = pos.offset(face);
 			final BlockPos originPos = pivot.subtract(new BlockPos(portafort.getSize().getX() >> 1, 0, portafort.getSize().getZ() >> 1).rotate(placementData.getRotation()));
-			final BlockPos endPos = originPos.add(new BlockPos(portafort.getSize().getX() - 1, 0, portafort.getSize().getZ() - 1).rotate(placementData.getRotation()));
+
+			final ModBlockFlags.StructurePlacementCallback callback = GamesManager.getInstance()
+					.getGame(user)
+					.map(manager -> (ModBlockFlags.StructurePlacementCallback)(pos1, inState) -> portafortGameCallback(pos1, inState, manager.getTeam(user), manager))
+					.orElse((inPos, inState) -> {
+						if (inState.isOf(CHEST_PLACEHOLDER)) {
+							return new LootChest(inPos, inState).getChestState(); //TODO: Probably redo this without a constructor call but eh with the default portafort it literally only gets called once
+						}
+						return inState;
+					});
 
 			for (int i = 0; i < portafortLayers.getLayers().size(); i++) {
 				final int finalI = i;
 				Events.getInstance().scheduleEvent(() -> {
-					placePortafortLayer(serverWorld, user, originPos, pivot, placementData, portafortLayers.getLayer(finalI), originPos.up(finalI), endPos.up(finalI));
+					ModBlockFlags.placeStructureWithCallback(portafortLayers.getLayer(finalI), serverWorld, originPos, pivot, placementData, serverWorld.random, AbstractGameMap.PLACING_FLAGS | ModBlockFlags.REPLACE_ONLY_REPLACEABLE, callback);
 
-					serverWorld.playSound(null, pos, SoundEvents.BLOCK_NYLIUM_PLACE, SoundCategory.BLOCKS);
+					serverWorld.playSound(null, pos.up(finalI), SoundEvents.BLOCK_NYLIUM_PLACE, SoundCategory.BLOCKS);
 				}, i * 5L);
 			}
 		});
 	}
 
-	private static void placePortafortLayer(ServerWorld serverWorld, PlayerEntity user, BlockPos originPos, BlockPos pivot, StructurePlacementData placementData, StructureTemplate layer, BlockPos startPos, BlockPos endPos) {
-		layer.place(serverWorld, originPos, pivot, placementData, serverWorld.random, AbstractGameMap.PLACING_FLAGS);
+	private static BlockState portafortGameCallback(BlockPos pos, BlockState inState, DyeColor team, AbstractGameManager<?, ?, ?> manager) {
+		if (manager.isBlockProtected(pos, inState)) return null;
 
-		iterateInCubeInclusive(startPos, endPos, currentPos -> {
-			final BlockState currentState = serverWorld.getBlockState(currentPos);
-			if (currentState.isOf(CHEST_PLACEHOLDER)) {
-				final LootChest lootChest = new LootChest(currentPos, currentState);
-				serverWorld.setBlockState(currentPos, lootChest.getChestState());
-				GamesManager.getInstance().getGame(user).ifPresent(manager -> manager.addLootChest(lootChest));
-			}
-		});
+		if (inState.isOf(CHEST_PLACEHOLDER)) {
+			final LootChest lootChest = new LootChest(pos, inState);
+			manager.addLootChest(lootChest);
+			return lootChest.getChestState();
+		}
+		if (inState.isIn(ModBlockTags.PORTAFORT_RECOLOURABLE)) {
+			return getColourSwappedBlock(inState, team);
+		}
+
+		return inState;
 	}
 }

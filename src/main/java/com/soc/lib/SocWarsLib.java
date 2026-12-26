@@ -8,6 +8,10 @@ import com.soc.game.manager.GamesManager;
 import com.soc.mixin.GetItemSettingsComponent;
 import com.soc.mixin.GetItemSettingsComponentsMap;
 import com.soc.mixin.MostRecentDamage;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
+import net.minecraft.block.Block;
+import net.minecraft.block.BlockState;
 import net.minecraft.component.ComponentMap;
 import net.minecraft.component.ComponentType;
 import net.minecraft.component.DataComponentTypes;
@@ -36,9 +40,11 @@ import net.minecraft.item.equipment.trim.ArmorTrimMaterial;
 import net.minecraft.item.equipment.trim.ArmorTrimMaterials;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.network.packet.s2c.play.EntityVelocityUpdateS2CPacket;
+import net.minecraft.registry.Registries;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.entry.RegistryEntry;
+import net.minecraft.registry.tag.TagKey;
 import net.minecraft.scoreboard.Scoreboard;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
@@ -852,5 +858,43 @@ public final class SocWarsLib {
 
     public static <T extends Enum<T>> Codec<T> enumCodec(T[] values) {
         return Codec.intRange(0, values.length - 1).xmap(i -> values[i], Enum::ordinal);
+    }
+
+    @SuppressWarnings("unchecked")
+    public static Optional<DyeColor> getDyeColour(BlockState state) {
+        if (!state.isIn(ConventionalBlockTags.DYED)) return Optional.empty();
+        return getDyeColourInternal((Stream<TagKey<?>>)(Object)state.streamTags());
+    }
+
+    @SuppressWarnings("unchecked")
+    public static Optional<DyeColor> getDyeColour(ItemStack stack) {
+        if (!stack.isIn(ConventionalItemTags.DYED)) return Optional.empty();
+        return getDyeColourInternal((Stream<TagKey<?>>)(Object)stack.streamTags());
+    }
+
+    private static Optional<DyeColor> getDyeColourInternal(Stream<TagKey<?>> tagKeyStream) {
+        return tagKeyStream
+                .filter(tag -> tag.toString().contains("dyed/"))
+                .findFirst()
+                .flatMap(dyedTag -> {
+                    try {
+                        final String tagString = dyedTag.toString().split("/")[2].replace("]", "");
+                        return Optional.of(DyeColor.valueOf(tagString.toUpperCase()));
+                    } catch (Exception ignored) {
+                        return Optional.empty();
+                    }
+                });
+
+    }
+
+    ///Probably really horrible don't do this
+    public static BlockState getColourSwappedBlock(BlockState oldState, DyeColor newColour) {
+        final Optional<DyeColor> oldStateColour = getDyeColour(oldState);
+        if (oldStateColour.isEmpty() || oldStateColour.get() == newColour) return oldState;
+
+        final Identifier oldBlockId = Registries.BLOCK.getId(oldState.getBlock());
+        final Identifier newBlockId = Identifier.of(oldBlockId.getNamespace(), oldBlockId.getPath().replace(oldStateColour.get().toString(), newColour.toString()));
+
+        return Registries.BLOCK.getOptionalValue(newBlockId).map(block -> block.getStateWithProperties(oldState)).orElse(oldState);
     }
 }
