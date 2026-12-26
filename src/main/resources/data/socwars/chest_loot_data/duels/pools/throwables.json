@@ -107,7 +107,7 @@
     "pool": 8
   },
   {
-    "id": "socwars:caltrop",
+    "id": "socwars:caltrops",
     "tier_1_weight": 10,
     "tier_2_weight": 3,
     "count": 6,

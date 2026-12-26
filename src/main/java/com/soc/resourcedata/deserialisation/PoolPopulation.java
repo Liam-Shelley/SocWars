@@ -2,10 +2,12 @@ package com.soc.resourcedata.deserialisation;
 
 import com.google.gson.JsonObject;
 import com.soc.lib.CumulativeWeightList;
+import org.jetbrains.annotations.Nullable;
 
-import static com.soc.lib.json.JsonHelper.getDefaultedObject;
+import static com.soc.lib.json.JsonHelper.*;
 
-public record PoolPopulation(CumulativeWeightList<Integer> tier0, CumulativeWeightList<Integer> tier1, CumulativeWeightList<Integer> tier2, CumulativeWeightList<Integer> tier3) {
+public record PoolPopulation(@Nullable String name, CumulativeWeightList<Integer> tier0, CumulativeWeightList<Integer> tier1, CumulativeWeightList<Integer> tier2, CumulativeWeightList<Integer> tier3) {
+	public static final String NAME_KEY = "name";
 	public static final String TIER_0_KEY = "tier_1";
 	public static final String TIER_1_KEY = "tier_2";
 	public static final String TIER_2_KEY = "tier_3";
@@ -13,6 +15,7 @@ public record PoolPopulation(CumulativeWeightList<Integer> tier0, CumulativeWeig
 
 	public PoolPopulation(JsonObject json) {
 		this(
+				getDefaultedString(json, NAME_KEY),
 				getDefaultedObject(json, TIER_0_KEY, object -> new CumulativeWeightList<>(object, Integer::parseInt), CumulativeWeightList.empty()),
 				getDefaultedObject(json, TIER_1_KEY, object -> new CumulativeWeightList<>(object, Integer::parseInt), CumulativeWeightList.empty()),
 				getDefaultedObject(json, TIER_2_KEY, object -> new CumulativeWeightList<>(object, Integer::parseInt), CumulativeWeightList.empty()),

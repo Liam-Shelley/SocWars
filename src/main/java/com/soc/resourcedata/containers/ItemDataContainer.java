@@ -20,17 +20,12 @@ public abstract class ItemDataContainer<T extends ItemDataAccess<T>> implements 
         data.acceptFunction(pool, key).accept(this.itemDataPools);
     }
 
-    public Optional<HashMap<Item, T>> getPool(Integer pool) {
-        return Optional.ofNullable(this.itemDataPools.get(pool));
-    }
-
     public Map<Integer, T> getPoolsForKey(Item key) {
         return this.itemDataPools
                 .entrySet()
                 .stream()
-                .map(entry -> Pair.of(entry.getKey(), entry.getValue().get(key)))
-                .filter(entry -> entry.getValue() != null)
-                .collect(Collectors.toMap(Pair::getLeft, Pair::getRight)
+                .filter(entry -> entry.getValue().get(key) != null)
+                .collect(Collectors.toMap(Map.Entry::getKey, entry -> entry.getValue().get(key))
         );
     }
 

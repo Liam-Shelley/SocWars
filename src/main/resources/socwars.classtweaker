@@ -14,6 +14,7 @@ accessible field net/minecraft/client/option/GameOptions soundVolumeLevels Ljava
 accessible field net/minecraft/component/ComponentMap$Builder components Lit/unimi/dsi/fastutil/objects/Reference2ObjectMap;
 accessible field net/minecraft/item/Item$Settings components Lnet/minecraft/component/ComponentMap$Builder;
 accessible field net/minecraft/client/render/entity/EntityRenderer state Lnet/minecraft/client/render/entity/state/EntityRenderState;
+accessible field net/minecraft/client/option/KeyBinding boundKey Lnet/minecraft/client/util/InputUtil$Key;
 
 accessible field net/minecraft/entity/damage/DamageTracker recentDamage Ljava/util/List;
 

@@ -6,6 +6,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.soc.items.components.ModItemComponents;
 import com.soc.items.components.MultiEquippableComponent;
 import com.soc.items.util.ExtendedRarity;
+import com.soc.resourcedata.listeners.ChestLootData;
 import net.minecraft.component.ComponentHolder;
 import net.minecraft.component.type.TooltipDisplayComponent;
 import net.minecraft.entity.player.PlayerEntity;

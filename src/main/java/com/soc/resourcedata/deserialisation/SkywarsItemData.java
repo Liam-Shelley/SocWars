@@ -3,6 +3,8 @@ package com.soc.resourcedata.deserialisation;
 import com.google.gson.JsonObject;
 import com.soc.resourcedata.containers.ItemDataAccess;
 import net.minecraft.item.Item;
+import net.minecraft.text.Text;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.function.Consumer;
@@ -36,6 +38,10 @@ public record SkywarsItemData(float weightT1, float weightT2, float weightT3, fl
             case 3 -> this.weightT4;
             default -> throw new IllegalArgumentException("Unexpected value: " + tier);
         };
+    }
+
+    public Text buildInfoText() {
+        return Text.translatable("debug.chest_loot_weights", this.weightT1, this.weightT2, this.weightT3, this.weightT4);
     }
 
     @Override

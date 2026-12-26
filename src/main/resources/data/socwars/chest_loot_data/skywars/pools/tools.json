@@ -102,7 +102,7 @@
     "pool": 7
   },
   {
-    "id": "socwars:portable_stasis_chamber",
+    "id": "socwars:stasis_chamber",
     "tier_3_weight": 5,
     "tier_4_weight": 10,
     "pool": 7

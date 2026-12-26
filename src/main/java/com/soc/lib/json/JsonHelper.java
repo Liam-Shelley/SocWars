@@ -39,6 +39,19 @@ public class JsonHelper {
 
     private JsonHelper() {}
 
+    public static String getDefaultedString(JsonObject json, String key, String def) {
+        final JsonElement element = json.get(key);
+        try {
+            return element == null ? def : element.getAsString();
+        } catch(Exception ignored) {
+            return def;
+        }
+    }
+
+    public static String getDefaultedString(JsonObject json, String key) {
+        return getDefaultedString(json, key, null);
+    }
+
     public static boolean getDefaultedBoolean(JsonObject json, String key, boolean def) {
         final JsonElement element = json.get(key);
         try {

@@ -12,6 +12,7 @@ import net.minecraft.inventory.Inventory;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.registry.tag.ItemTags;
+import net.minecraft.text.Text;
 import net.minecraft.util.DyeColor;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -120,4 +121,11 @@ public class ChestLootDataContainer extends ItemDataContainer<SkywarsItemData> {
         this.cumulativeWeightPools.clear();
         this.poolPopulations.clear();
     }
+
+	public Text getPoolName(Integer pool) {
+		final String name = this.poolPopulations.get(pool).name();
+        return name == null ?
+                Text.translatable("debug.chest_loot_pool", pool) :
+                Text.translatable("debug.chest_loot_pool.named", pool, name);
+	}
 }
