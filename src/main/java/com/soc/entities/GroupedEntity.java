@@ -164,12 +164,12 @@ public abstract class GroupedEntity<T extends GroupedEntity<T>> extends Entity i
 			if (collisions > 0) {
 				collisions = this.checkCollisionsForNearbyClusters(collisions, nearbyEntity);
 
-				this.tickEntityCollision(nearbyEntity, collisions);
+				this.onEntityCollision(nearbyEntity, collisions);
 			}
 		}
 	}
 
-	protected abstract void tickEntityCollision(LivingEntity nearbyEntity, int collisions);
+	protected abstract void onEntityCollision(LivingEntity entity, int collisions);
 
 	private int checkCollisionsForNearbyClusters(int currentCollisions, LivingEntity nearbyEntity) { //Actually seems to work flawlessly woohoo! I mean it probably does check all touching caltrop clusters as many times as there are clusters but oh well it shouldn't be an issue
 		if (currentCollisions >= this.getMaxCollisions()) return currentCollisions;

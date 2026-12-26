@@ -114,10 +114,14 @@ public class CaltropEntity extends GroupedEntity<CaltropEntity> implements Ownab
     }
 
     @Override
-    protected void tickEntityCollision(LivingEntity nearbyEntity, int collisions) {
-        nearbyEntity.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 15 + 4, collisions - 1, false, true));
-        if (this.getWorld() instanceof ServerWorld serverWorld && nearbyEntity.hurtTime == 0) {
-            nearbyEntity.damage(serverWorld, damageSource(serverWorld, ModDamageTypes.CALTROP, this, this.getOwner()), collisions * 0.4f);
+    protected void onEntityCollision(LivingEntity entity, int collisions) { //Should probably filter out the double collisions
+        entity.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 15 + 4, collisions - 1, false, true));
+        if (this.isOnFire()) {
+            entity.setOnFireForTicks(this.getFireTicks());
+        }
+
+        if (this.getWorld() instanceof ServerWorld serverWorld && entity.hurtTime == 0) {
+            entity.damage(serverWorld, damageSource(serverWorld, ModDamageTypes.CALTROP, this, this.getOwner()), collisions * 0.4f);
         }
     }
 
