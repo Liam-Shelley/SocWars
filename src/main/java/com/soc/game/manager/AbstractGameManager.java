@@ -208,6 +208,8 @@ public abstract class AbstractGameManager<MAP extends AbstractGameMap, TABLE ext
             player.removeCommandTag("dungeon_run");
             player.removeCommandTag("dungeon_lobby");
         });
+
+        this.map.placeLootChests();
     }
 
     protected void onFinishCountdown() {
@@ -289,6 +291,15 @@ public abstract class AbstractGameManager<MAP extends AbstractGameMap, TABLE ext
     }
 
     public boolean onChestOpened(ServerPlayerEntity player, BlockPos pos) {
+        if (player.isSpectator()) return true;
+        this.map.getLootChest(pos).ifPresent(chest -> {
+            if (chest.open(player)) {
+                this.map.populateInventory(chest.getTier(), pos, chest.getFillOrdinal());
+                TABLE playerTable = this.getDbTable(player);
+                if (playerTable instanceof CombatTable combatTable) combatTable.openChest(chest.getTier());
+            }
+        });
+
         return true;
     }
 

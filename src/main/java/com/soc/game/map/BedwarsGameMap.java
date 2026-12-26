@@ -4,7 +4,10 @@ import com.soc.SocWars;
 import com.soc.entities.BedwarsShopEntity;
 import com.soc.game.manager.bedwars.ShopType;
 import com.soc.lib.SparseVoxelOctree;
+import com.soc.nbt.LootChest;
 import com.soc.nbt.SpawnPosition;
+import com.soc.resourcedata.containers.ChestLootDataContainer;
+import com.soc.resourcedata.listeners.ChestLootData;
 import net.minecraft.item.Items;
 import net.minecraft.nbt.*;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -64,9 +67,10 @@ public class BedwarsGameMap extends AbstractGameMap {
             Set<BlockPos> bedPositions,
             Set<BlockPos> individualShops,
             Set<BlockPos> teamShops,
+            Set<LootChest> lootChests,
             File file
     ) {
-        super(structure, spawnPositions, centrePos, absoluteCentrePos, blockProtectionOverlay, minBuildY, maxBuildY, gameDuration, world, file);
+        super(structure, spawnPositions, centrePos, absoluteCentrePos, blockProtectionOverlay, minBuildY, maxBuildY, gameDuration, lootChests, world, file);
         this.diamondGens = diamondGens.stream().map(pos -> new ResourceGenerator(Items.DIAMOND, 1, world, this.pos(pos), false, 30 * 20)).collect(Collectors.toSet());
         this.emeraldGens = emeraldGens.stream().map(pos -> new ResourceGenerator(Items.EMERALD, 1, world, this.pos(pos), false, 40 * 20)).collect(Collectors.toSet());
         this.islandGens = this.makeIslandGenerators(world, islandGens.stream().map(this::pos).collect(Collectors.toSet()), spawnPositions.stream().map(spawnPosition -> spawnPosition.withPos(this.pos(spawnPosition.pos()))).collect(Collectors.toSet()));
@@ -90,9 +94,10 @@ public class BedwarsGameMap extends AbstractGameMap {
             Set<BlockPos> bedPositions,
             Set<BlockPos> individualShops,
             Set<BlockPos> teamShops,
+            Set<LootChest> lootChests,
             Map<String, Integer> fields
     ) {
-        super(structure, spawnPositions, centrePos, blockProtectionOverlay, fields);
+        super(structure, spawnPositions, centrePos, blockProtectionOverlay, lootChests, fields);
         this.diamondGens = diamondGens.stream().map(pos -> new ResourceGenerator(Items.DIAMOND, 1, world, pos, false, 30 * 20)).collect(Collectors.toSet());
         this.emeraldGens = emeraldGens.stream().map(pos -> new ResourceGenerator(Items.EMERALD, 1, world, pos, false, 40 * 20)).collect(Collectors.toSet());
         this.islandGens = this.makeIslandGenerators(this.world, islandGens, spawnPositions);
@@ -126,6 +131,7 @@ public class BedwarsGameMap extends AbstractGameMap {
         }
 
         final Set<SpawnPosition> spawns = compound.getListOrEmpty(SpawnPosition.LIST_KEY).stream().map(element -> new SpawnPosition(element.asCompound().orElseThrow())).collect(Collectors.toSet());
+        final Set<LootChest> chests = compound.getListOrEmpty(LOOT_CHESTS_KEY).stream().map(element -> new LootChest(element.asCompound().orElseThrow())).collect(Collectors.toSet());
 
         return Optional.of(new BedwarsGameMap(
                 template,
@@ -143,6 +149,7 @@ public class BedwarsGameMap extends AbstractGameMap {
                 getBlockPosSet(compound, BED_POSITIONS_KEY).orElseGet(() -> { SocWars.LOGGER.error("Failed to load bed positions"); return Set.of(); }),
                 getBlockPosSet(compound, INDIVIDUAL_SHOPS_KEY).orElseGet(() -> { SocWars.LOGGER.error("Failed to load individual shops"); return Set.of(); }),
                 getBlockPosSet(compound, TEAM_SHOPS_KEY).orElseGet(() -> { SocWars.LOGGER.error("Failed to load team shops"); return Set.of(); }),
+                chests,
                 file
         ));
     }
@@ -223,5 +230,10 @@ public class BedwarsGameMap extends AbstractGameMap {
 
     public Optional<ResourceGenerator> getResourceGenerator(int id) {
         return Optional.ofNullable(this.resourceGeneratorIdMap.get(id));
+    }
+
+    @Override
+    protected ChestLootDataContainer getLootContext() {
+        return ChestLootData.INSTANCE.getSkywarsItemData();
     }
 }

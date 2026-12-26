@@ -29,7 +29,7 @@ public abstract class AbstractHidingGameMap extends AbstractGameMap {
 			ServerWorld world,
 			File file
 	) {
-		super(structure, spawnPositions, centrePos, absoluteCentrePos, blockProtectionOverlay, minBuildY, maxBuildY, gameDuration, world, file);
+		super(structure, spawnPositions, centrePos, absoluteCentrePos, blockProtectionOverlay, minBuildY, maxBuildY, gameDuration, Set.of(), world, file);
 	}
 
 	/// Constructor used only for saving the map to file
@@ -40,7 +40,7 @@ public abstract class AbstractHidingGameMap extends AbstractGameMap {
 			@Nullable SparseVoxelOctree<Boolean> blockProtectionOverlay,
 			Map<String, Integer> fields
 	) {
-		super(structure, spawnPositions, centrePos, blockProtectionOverlay, fields);
+		super(structure, spawnPositions, centrePos, blockProtectionOverlay, Set.of(), fields);
 	}
 
 	@Override

@@ -101,7 +101,6 @@ public class SkywarsGameManager extends AbstractGameManager<SkywarsGameMap, Skyw
     @Override
     public void startGame() {
         super.startGame();
-        this.map.placeLootChests();
 
         this.onPlayerEliminate(null);
     }
@@ -301,19 +300,6 @@ public class SkywarsGameManager extends AbstractGameManager<SkywarsGameMap, Skyw
             this.world.playSound(null, player.getBlockPos(), SoundEvents.BLOCK_NOTE_BLOCK_FLUTE.value(), SoundCategory.MASTER, 5, 1);
             player.addStatusEffect(new StatusEffectInstance(StatusEffects.GLOWING, 80, 0, false, false));
         });
-    }
-
-    @Override
-    public boolean onChestOpened(ServerPlayerEntity player, BlockPos pos) {
-        if (player.isSpectator()) return true;
-        this.map.getLootChest(pos).ifPresent(chest -> {
-            if (chest.open(player)) {
-                this.map.populateInventory(chest.getTier(), pos, chest.getFillOrdinal());
-                this.getDbTable(player).openChest(chest.getTier());
-            }
-        });
-
-        return true;
     }
 
     @Override

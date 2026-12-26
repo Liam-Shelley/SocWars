@@ -7,6 +7,7 @@ import com.soc.SocWars;
 import com.soc.lib.Coroutine;
 import com.soc.lib.Coroutines;
 import com.soc.lib.SparseVoxelOctree;
+import com.soc.nbt.LootChest;
 import com.soc.nbt.SpawnPosition;
 import com.soc.networking.s2c.BlockProtectionPayload;
 import com.soc.networking.s2c.SetAnglesPayload;
@@ -15,6 +16,7 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
+import net.minecraft.block.HorizontalFacingBlock;
 import net.minecraft.entity.EntityType;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtIo;
@@ -50,6 +52,7 @@ public abstract class AbstractGameMap {
     public static final String MIN_BUILD_Y_KEY = "min_build_y";
     public static final String MAX_BUILD_Y_KEY = "max_build_y";
     public static final String GAME_DURATION_KEY = "game_duration";
+    public static final String LOOT_CHESTS_KEY = "skywars_chests"; //TODO: Guess I have to rename the key in all of the map files at some point yippee
 
     private static final int Y_CLEARING_BUFFER = 64;
     private static final int XZ_CLEARING_BUFFER = 64;
@@ -66,6 +69,8 @@ public abstract class AbstractGameMap {
     protected final BlockPos absoluteCentrePos;
     protected final Multimap<DyeColor, BlockPos> spawnPositions;
     @Nullable protected final SparseVoxelOctree<Boolean> blockProtectionOverlay;
+
+    private final Map<BlockPos, IngameLootChest> lootChests;
 
     protected final ServerWorld world;
     private final String name;
@@ -87,6 +92,7 @@ public abstract class AbstractGameMap {
             int minBuildY,
             int maxBuildY,
             int gameDuration,
+            Set<LootChest> lootChests,
             ServerWorld world,
             File file
     ) {
@@ -103,6 +109,8 @@ public abstract class AbstractGameMap {
         this.maxBuildY = maxBuildY + this.absoluteCentrePos.getY();
         this.gameDuration = gameDuration;
         this.blockProtectionPacket = new BlockProtectionPayload(Optional.ofNullable(blockProtectionOverlay), blockProtectionOverlay == null ? Optional.empty() : Optional.of(this.getOrigin()), this.minBuildY, this.maxBuildY);
+
+        this.lootChests = lootChests.stream().collect(Collectors.toMap(chest -> this.pos(chest.pos()), IngameLootChest::new));
     }
 
     /// Constructor used only for saving the map to file
@@ -111,6 +119,7 @@ public abstract class AbstractGameMap {
             @NotNull Set<SpawnPosition> spawnPositions,
             @NotNull BlockPos centrePos,
             SparseVoxelOctree<Boolean> blockProtectionOverlay,
+            Set<LootChest> lootChests,
             Map<String, Integer> fields
     ) {
         this(
@@ -122,6 +131,7 @@ public abstract class AbstractGameMap {
                 DEFAULT_MIN_BUILD_Y,
                 DEFAULT_MAX_BUILD_Y,
                 DEFAULT_GAME_DURATION,
+                lootChests,
                 null,
                 null
         );
@@ -174,6 +184,7 @@ public abstract class AbstractGameMap {
         compound.putInt(MIN_BUILD_Y_KEY, this.minBuildY);
         compound.putInt(MAX_BUILD_Y_KEY, this.maxBuildY);
         compound.putInt(GAME_DURATION_KEY, this.gameDuration);
+        compound.put(LOOT_CHESTS_KEY, this.getChestsAsNbt());
 
         if (this.blockProtectionOverlay != null) this.blockProtectionOverlay.writeToNbtBooleanOnly(BLOCK_PROTECTION_OVERLAY_KEY, compound);
 
@@ -184,6 +195,12 @@ public abstract class AbstractGameMap {
         final NbtList spawns = new NbtList();
         this.spawnPositions.forEach((colour, pos) -> spawns.add(new SpawnPosition(pos, colour.getIndex()).toNbt()));
         return spawns;
+    }
+
+    private NbtList getChestsAsNbt() {
+        final NbtList chests = new NbtList();
+        this.lootChests.forEach((pos, chest) -> chests.add(new LootChest(pos, chest).toNbt()));
+        return chests;
     }
 
     public static File getMapDirectory() {
@@ -258,6 +275,16 @@ public abstract class AbstractGameMap {
 
     public void placeMap() {
         this.structure.place(this.world, this.getOrigin(), this.absoluteCentrePos, new StructurePlacementData(), this.world.random, Block.NOTIFY_LISTENERS);
+    }
+
+    public void placeLootChests() {
+        if (this.getLootContext() != null) this.lootChests.forEach((pos, chest) -> {
+            this.world.setBlockState(pos, Blocks.CHEST.getDefaultState().with(HorizontalFacingBlock.FACING, chest.getFacing()));
+        });
+    }
+
+    public Optional<IngameLootChest> getLootChest(BlockPos pos) {
+        return Optional.ofNullable(this.lootChests.get(pos));
     }
 
     public final void destroyMap(boolean immediate) {

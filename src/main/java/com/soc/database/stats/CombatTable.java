@@ -21,6 +21,35 @@ public abstract class CombatTable extends BaseGameTable {
     protected int fireballsShot = 0;
     public void shootFireball() { this.fireballsShot++; }
 
+    protected int t1chestsOpened = 0;
+    public void openT1Chest() {
+        this.t1chestsOpened++;
+        this.addXp(5);
+    }
+    protected int t2chestsOpened = 0;
+    public void openT2Chest() {
+        this.t2chestsOpened++;
+        this.addXp(10);
+    }
+    protected int t3chestsOpened = 0;
+    public void openT3Chest() {
+        this.t3chestsOpened++;
+        this.addXp(20);
+    }
+    protected int t4chestsOpened = 0;
+    public void openT4Chest() {
+        this.t4chestsOpened++;
+        this.addXp(30);
+    }
+    public void openChest(int tier) {
+        switch (tier) {
+            case 1 -> this.openT1Chest();
+            case 2 -> this.openT2Chest();
+            case 3 -> this.openT3Chest();
+            case 4 -> this.openT4Chest();
+        }
+    }
+
     protected CombatTable(UUID player) {
         super(player);
     }

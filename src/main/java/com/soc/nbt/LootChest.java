@@ -7,8 +7,6 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 
 public record LootChest(BlockPos pos, int tier, Direction facing) implements ToNbt, SubtractPos<LootChest> {
-    public static final String LIST_KEY = "skywars_chests";
-
     public static final String POSITION_KEY = "position";
     public static final String TIER_KEY = "tier";
     public static final String DIRECTION_KEY = "direction";

@@ -41,7 +41,6 @@ public class DuelsGameManager extends AbstractGameManager<DuelsGameMap, DuelsTab
 	@Override
 	public void startGame() {
 		super.startGame();
-		this.map.placeLootChests();
 	}
 
 	@Override
@@ -89,19 +88,6 @@ public class DuelsGameManager extends AbstractGameManager<DuelsGameMap, DuelsTab
 	@Override
 	public @Nullable Entity getWinningPlayer(@Nullable Entity except) {
 		return this.getPlayers().stream().filter(player -> player != except).max(Comparator.comparingDouble(ServerPlayerEntity::getHealth)).orElse(null);
-	}
-
-	@Override
-	public boolean onChestOpened(ServerPlayerEntity player, BlockPos pos) {
-		if (player.isSpectator()) return true;
-		this.map.getLootChest(pos).ifPresent(chest -> {
-			if (chest.open(player)) {
-				this.map.populateInventory(chest.getTier(), pos, chest.getFillOrdinal());
-				this.getDbTable(player).openChest(chest.getTier());
-			}
-		});
-
-		return true;
 	}
 
 	@Override

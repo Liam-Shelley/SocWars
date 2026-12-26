@@ -235,6 +235,7 @@ public class MapBlockEntity extends BlockEntity {
                     this.mapCheckResults.getRelative(this.mapCheckResults.bedPositions()),
                     this.mapCheckResults.getRelative(this.mapCheckResults.individualShops()),
                     this.mapCheckResults.getRelative(this.mapCheckResults.teamShops()),
+                    this.mapCheckResults.getRelativeGeneric(this.mapCheckResults.lootChests()),
                     this.fields
             );
             case PROP_HUNT -> new PropHuntGameMap(

@@ -29,8 +29,6 @@ public class SkywarsGameMap extends AbstractGameMap {
             new RangedIntField("game_duration", 0, 24 * 60 * 60, AbstractGameMap::setGameDurationSeconds)
     );
 
-    private final Map<BlockPos, IngameLootChest> lootChests;
-
     public SkywarsGameMap(
             StructureTemplate structure,
             Set<SpawnPosition> spawnPositions,
@@ -40,12 +38,11 @@ public class SkywarsGameMap extends AbstractGameMap {
             int minBuildY,
             int maxBuildY,
             int gameDuration,
-            ServerWorld world,
             Set<LootChest> lootChests,
+            ServerWorld world,
             File file
     ) {
-        super(structure, spawnPositions, centrePos, absoluteCentrePos, blockProtectionOverlay, minBuildY, maxBuildY, gameDuration, world, file);
-        this.lootChests = lootChests.stream().collect(Collectors.toMap(chest -> super.pos(chest.pos()), IngameLootChest::new));
+        super(structure, spawnPositions, centrePos, absoluteCentrePos, blockProtectionOverlay, minBuildY, maxBuildY, gameDuration, lootChests, world, file);
     }
 
     /// Constructor used only for saving the map to file
@@ -56,14 +53,7 @@ public class SkywarsGameMap extends AbstractGameMap {
             @Nullable SparseVoxelOctree<Boolean> blockProtectionOverlay,
             Set<LootChest> lootChests,
             Map<String, Integer> fields) {
-        super(structure, spawnPositions, centrePos, blockProtectionOverlay, fields);
-        this.lootChests = lootChests.stream().collect(Collectors.toMap(chest -> super.pos(chest.pos()), IngameLootChest::new));
-    }
-
-    public void placeLootChests() {
-        this.lootChests.forEach((pos, chest) -> {
-            this.world.setBlockState(pos, Blocks.CHEST.getDefaultState().with(HorizontalFacingBlock.FACING, chest.getFacing()));
-        });
+        super(structure, spawnPositions, centrePos, blockProtectionOverlay, lootChests, fields);
     }
 
     @Override
@@ -90,10 +80,6 @@ public class SkywarsGameMap extends AbstractGameMap {
         })).map(Map.Entry::getKey) : Optional.empty();
     }
 
-    public Optional<IngameLootChest> getLootChest(BlockPos pos) {
-        return Optional.ofNullable(this.lootChests.get(pos));
-    }
-
     public static Optional<SkywarsGameMap> fromNbt(@NotNull NbtCompound compound, @NotNull ServerWorld world, @NotNull BlockPos centrePos, File file) {
         final StructureTemplateManager templateManager = world.getStructureTemplateManager();
         final Optional<NbtCompound> structureCompound = compound.getCompound(STRUCTURE_KEY);
@@ -106,7 +92,7 @@ public class SkywarsGameMap extends AbstractGameMap {
         }
 
         final Set<SpawnPosition> spawns = compound.getListOrEmpty(SpawnPosition.LIST_KEY).stream().map(element -> new SpawnPosition(element.asCompound().orElseThrow())).collect(Collectors.toSet());
-        final Set<LootChest> chests = compound.getListOrEmpty(LootChest.LIST_KEY).stream().map(element -> new LootChest(element.asCompound().orElseThrow())).collect(Collectors.toSet());
+        final Set<LootChest> chests = compound.getListOrEmpty(LOOT_CHESTS_KEY).stream().map(element -> new LootChest(element.asCompound().orElseThrow())).collect(Collectors.toSet());
 
         return Optional.of(new SkywarsGameMap(
                 template,
@@ -117,25 +103,10 @@ public class SkywarsGameMap extends AbstractGameMap {
                 compound.getInt(MIN_BUILD_Y_KEY, 0) + centrePos.getY(),
                 compound.getInt(MAX_BUILD_Y_KEY, 60) + centrePos.getY(),
                 compound.getInt(GAME_DURATION_KEY, DEFAULT_GAME_DURATION) + centrePos.getY(),
-                world,
                 chests,
+                world,
                 file
         ));
-    }
-
-    @Override
-    public NbtCompound toNbt(NbtCompound compound) {
-        super.toNbt(compound);
-
-        compound.put(LootChest.LIST_KEY, this.getChestsAsNbt());
-
-        return compound;
-    }
-
-    private NbtList getChestsAsNbt() {
-        final NbtList chests = new NbtList();
-        this.lootChests.forEach((pos, chest) -> chests.add(new LootChest(pos, chest).toNbt()));
-        return chests;
     }
 
     @Override

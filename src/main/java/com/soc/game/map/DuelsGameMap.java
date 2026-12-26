@@ -30,8 +30,6 @@ public class DuelsGameMap extends AbstractGameMap {
 			new RangedIntField("game_duration", 0, 24 * 60 * 60, AbstractGameMap::setGameDurationSeconds)
 	);
 
-	private final Map<BlockPos, IngameLootChest> lootChests;
-
 	public DuelsGameMap(
 			StructureTemplate structure,
 			@NotNull Set<SpawnPosition> spawnPositions,
@@ -41,11 +39,10 @@ public class DuelsGameMap extends AbstractGameMap {
 			int minBuildY,
 			int maxBuildY,
 			int gameDuration,
-			ServerWorld world,
 			Set<LootChest> lootChests,
+			ServerWorld world,
 			File file) {
-		super(structure, spawnPositions, centrePos, absoluteCentrePos, blockProtectionOverlay, minBuildY, maxBuildY, gameDuration, world, file);
-		this.lootChests = lootChests.stream().collect(Collectors.toMap(chest -> super.pos(chest.pos()), IngameLootChest::new));
+		super(structure, spawnPositions, centrePos, absoluteCentrePos, blockProtectionOverlay, minBuildY, maxBuildY, gameDuration, lootChests, world, file);
 	}
 
 	public DuelsGameMap(
@@ -56,8 +53,7 @@ public class DuelsGameMap extends AbstractGameMap {
 			Set<LootChest> lootChests,
 			Map<String, Integer> fields
 	) {
-		super(structure, spawnPositions, centrePos, blockProtectionOverlay, fields);
-		this.lootChests = lootChests.stream().collect(Collectors.toMap(chest -> super.pos(chest.pos()), IngameLootChest::new));
+		super(structure, spawnPositions, centrePos, blockProtectionOverlay, lootChests, fields);
 	}
 
 	@Override
@@ -77,7 +73,7 @@ public class DuelsGameMap extends AbstractGameMap {
 		}
 
 		final Set<SpawnPosition> spawns = compound.getListOrEmpty(SpawnPosition.LIST_KEY).stream().map(element -> new SpawnPosition(element.asCompound().orElseThrow())).collect(Collectors.toSet());
-		final Set<LootChest> chests = compound.getListOrEmpty(LootChest.LIST_KEY).stream().map(element -> new LootChest(element.asCompound().orElseThrow())).collect(Collectors.toSet());
+		final Set<LootChest> chests = compound.getListOrEmpty(LOOT_CHESTS_KEY).stream().map(element -> new LootChest(element.asCompound().orElseThrow())).collect(Collectors.toSet());
 
 		return Optional.of(new DuelsGameMap(
 				template,
@@ -88,40 +84,15 @@ public class DuelsGameMap extends AbstractGameMap {
 				compound.getInt(MIN_BUILD_Y_KEY, 0) + centrePos.getY(),
 				compound.getInt(MAX_BUILD_Y_KEY, 60) + centrePos.getY(),
 				compound.getInt(GAME_DURATION_KEY, DEFAULT_GAME_DURATION) + centrePos.getY(),
-				world,
 				chests,
+				world,
 				file
 		));
 	}
 
 	@Override
-	public NbtCompound toNbt(NbtCompound compound) {
-		super.toNbt(compound);
-
-		compound.put(LootChest.LIST_KEY, this.getChestsAsNbt());
-
-		return compound;
-	}
-
-	@Override
 	protected Map<String, RangedIntField> getMapFields() {
 		return MAP_FIELDS;
-	}
-
-	private NbtList getChestsAsNbt() {
-		final NbtList chests = new NbtList();
-		this.lootChests.forEach((pos, chest) -> chests.add(new LootChest(pos, chest).toNbt()));
-		return chests;
-	}
-
-	public Optional<IngameLootChest> getLootChest(BlockPos pos) {
-		return Optional.ofNullable(this.lootChests.get(pos));
-	}
-
-	public void placeLootChests() {
-		this.lootChests.forEach((pos, chest) -> {
-			this.world.setBlockState(pos, Blocks.CHEST.getDefaultState().with(HorizontalFacingBlock.FACING, chest.getFacing()));
-		});
 	}
 
 	@Override
