@@ -156,16 +156,16 @@ public class CaltropEntity extends GroupedEntity<CaltropEntity> implements Ownab
             } else {
                 this.removeInstance(instance);
             }
-        }
+        } else {
+            player.damage(world, damageSource(world, ModDamageTypes.CALTROP, this, this.getOwner()), 3f);
 
-        player.damage(world, damageSource(world, ModDamageTypes.CALTROP, this, this.getOwner()), 3f);
+            final float removalChance = player.getStackInHand(Hand.MAIN_HAND).isIn(ItemTags.PICKAXES) ? 0.75f : 0.25f;
+            if (world.random.nextFloat() < removalChance) {
+                final Vec3d pos = this.getPos().add(this.getInstances().instances().get(instance));
+                world.spawnEntity(new ItemEntity(world, pos.x, pos.y, pos.z, new ItemStack(ModItems.CALTROPS)));
 
-        final float removalChance = player.getStackInHand(Hand.MAIN_HAND).isIn(ItemTags.PICKAXES) ? 0.75f : 0.25f;
-        if (world.random.nextFloat() < removalChance) {
-            final Vec3d pos = this.getPos().add(this.getInstances().instances().get(instance));
-            world.spawnEntity(new ItemEntity(world, pos.x, pos.y, pos.z, new ItemStack(ModItems.CALTROPS)));
-
-            this.removeInstance(instance);
+                this.removeInstance(instance);
+            }
         }
     }
 }
