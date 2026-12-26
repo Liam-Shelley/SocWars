@@ -74,6 +74,8 @@
   "database.status.op_message": "Database status: %s",
   "death.attack.blue_shell": "%1$s was in the lead and we can't have that",
   "death.attack.blue_shell.player": "%1$s was obliterated by %2$s's blue shell",
+  "death.attack.burning_caltrop": "%1$s fell into burning caltrops",
+  "death.attack.burning_caltrop.player": "%1$s was immolated after getting caught in %2$s's caltrops",
   "death.attack.caltrop": "%1$s got caught in caltrops",
   "death.attack.caltrop.player": "%1$s got caught in %2$s's caltrops",
   "death.attack.catastrophe_bow": "%1$s experienced catastrophic world ending absolute pandemonium",

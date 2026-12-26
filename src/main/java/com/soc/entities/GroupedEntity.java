@@ -24,8 +24,11 @@ public abstract class GroupedEntity<T extends GroupedEntity<T>> extends Entity i
 	private static final TrackedData<EntityInstances> INSTANCES = DataTracker.registerData(GroupedEntity.class, ModTrackedData.CALTROP_INSTANCES);
 	private static final String INSTANCES_KEY = "instances";
 
+	private final int collisionCheckTick;
+
 	public GroupedEntity(EntityType<?> type, World world) {
 		super(type, world);
+		this.collisionCheckTick = world.random.nextBetweenExclusive(0, this.getCollisionCheckInterval());
 	}
 
 	protected void setInstances(EntityInstances instances) {
@@ -155,7 +158,7 @@ public abstract class GroupedEntity<T extends GroupedEntity<T>> extends Entity i
 
 	@SuppressWarnings("unchecked")
 	private void tickEntityCollisions() {
-		if (this.getWorld().getTime() % this.getCollisionCheckInterval() > 0) return;
+		if (this.getWorld().getTime() % this.getCollisionCheckInterval() != this.collisionCheckTick) return;
 
 		//Merge this into the one single iterator because it's a little dumb currently? | Upon further inspection ¯\_(ツ)_/¯
 		final List<LivingEntity> nearbyEntities = (List<LivingEntity>)(Object)this.getWorld().getOtherEntities(this, this.getBoundingBox().expand(1d), entity -> entity instanceof LivingEntity);
@@ -270,5 +273,14 @@ public abstract class GroupedEntity<T extends GroupedEntity<T>> extends Entity i
 	@Override
 	protected void writeCustomData(WriteView view) {
 		view.put(INSTANCES_KEY, EntityInstances.CODEC, this.getInstances());
+	}
+
+	public void igniteEntity(Entity entity, float addedTicks, float maxFireTime) {
+		if (entity.isFireImmune()) return;
+
+		final int currentFireTicks = Math.max(entity.getFireTicks(), 0);
+
+		final int newFireTicks = (int)Math.min(maxFireTime * 20f, currentFireTicks + (this.getCollisionCheckInterval() + 1f) * addedTicks);
+		entity.setOnFireForTicks(newFireTicks);
 	}
 }

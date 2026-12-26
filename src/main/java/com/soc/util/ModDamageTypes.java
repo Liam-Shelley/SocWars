@@ -23,6 +23,7 @@ public interface ModDamageTypes {
     RegistryKey<DamageType> UNSWORD = register("unsword");
     RegistryKey<DamageType> DECOY = register("decoy");
     RegistryKey<DamageType> CALTROP = register("caltrop");
+    RegistryKey<DamageType> BURNING_CALTROP = register("burning_caltrop");
     RegistryKey<DamageType> RED_SHELL = register("red_shell");
     RegistryKey<DamageType> BLUE_SHELL = register("blue_shell");
 

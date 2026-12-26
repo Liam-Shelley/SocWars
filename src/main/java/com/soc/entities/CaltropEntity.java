@@ -3,6 +3,7 @@ package com.soc.entities;
 import com.soc.entities.util.*;
 import com.soc.items.util.ModItems;
 import com.soc.util.ModDamageTypes;
+import net.minecraft.block.AbstractFireBlock;
 import net.minecraft.entity.*;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.effect.StatusEffectInstance;
@@ -116,11 +117,14 @@ public class CaltropEntity extends GroupedEntity<CaltropEntity> implements Ownab
     @Override
     protected void onEntityCollision(LivingEntity entity, int collisions) { //Should probably filter out the double collisions
         entity.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 15 + 4, collisions - 1, false, true));
-        if (this.isOnFire()) {
-            entity.setOnFireForTicks(this.getFireTicks());
-        }
 
-        if (this.getWorld() instanceof ServerWorld serverWorld && entity.hurtTime == 0) {
+        if (entity.hurtTime > 0 || !(this.getWorld() instanceof ServerWorld serverWorld)) return;
+
+        if (this.isOnFire()) {
+            final float fireAmount = this.getCollisionCheckInterval() * (collisions / (float)this.getMaxCollisions());
+            this.igniteEntity(entity, fireAmount, 5f);
+            entity.damage(serverWorld, damageSource(serverWorld, ModDamageTypes.BURNING_CALTROP, this, this.getOwner()), collisions * 0.4f);
+        } else {
             entity.damage(serverWorld, damageSource(serverWorld, ModDamageTypes.CALTROP, this, this.getOwner()), collisions * 0.4f);
         }
     }

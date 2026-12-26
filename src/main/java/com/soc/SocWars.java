@@ -28,9 +28,7 @@ import com.soc.player.DeathNoteState;
 import com.soc.player.PlayerDataManager;
 import com.soc.resourcedata.ResourceManager;
 import com.soc.screenhandler.ScreenHandlers;
-import com.soc.util.ModBlockTags;
-import com.soc.util.ModItemTags;
-import com.soc.util.Sounds;
+import com.soc.util.*;
 import net.fabricmc.api.ModInitializer;
 
 import org.slf4j.Logger;
@@ -69,6 +67,7 @@ public class SocWars implements ModInitializer {
 
 		ModItemTags.initialise();
 		ModBlockTags.initialise();
+		ModDamageTypeTags.initialise();
 
 		SimpleShopItem.initialise();
 		UpgradeableShopItem.initialise();
