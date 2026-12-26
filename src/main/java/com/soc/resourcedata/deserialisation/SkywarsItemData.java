@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import com.soc.resourcedata.containers.ItemDataAccess;
 import net.minecraft.item.Item;
 import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
@@ -41,7 +42,11 @@ public record SkywarsItemData(float weightT1, float weightT2, float weightT3, fl
     }
 
     public Text buildInfoText() {
-        return Text.translatable("debug.chest_loot_weights", this.weightT1, this.weightT2, this.weightT3, this.weightT4);
+        return Text.translatable("debug.chest_loot_weights", format(this.weightT1), format(this.weightT2), format(this.weightT3), format(this.weightT4));
+    }
+
+    private static Text format(float weight) {
+        return weight > 0f ? Text.literal(String.valueOf(weight)) : Text.literal("0").formatted(Formatting.GRAY);
     }
 
     @Override

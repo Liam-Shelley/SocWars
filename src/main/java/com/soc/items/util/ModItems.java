@@ -491,7 +491,8 @@ public interface ModItems {
 				final ItemStack itemStack = user.getStackInHand(hand);
 
 				if (world instanceof ServerWorld serverWorld) {
-					SpectralArrowEntity arrow = ProjectileEntity.spawn(new SpectralArrowEntity(world, user, Items.AIR.getDefaultStack(), itemStack), serverWorld, itemStack);
+					final SpectralArrowEntity arrow = ProjectileEntity.spawn(new SpectralArrowEntity(world, user, new ItemStack(Items.SPECTRAL_ARROW), itemStack), serverWorld, itemStack);
+					arrow.pickupType = PersistentProjectileEntity.PickupPermission.CREATIVE_ONLY;
 					arrow.setPosition(user.getEyePos());
 					arrow.setVelocity(user.getRotationVector().multiply(2f));
 					arrow.setPitch(user.getPitch());
@@ -1900,7 +1901,13 @@ public interface ModItems {
 							final int finalI = i;
 							Events.getInstance().scheduleEvent(() -> {
 								final StructureTemplate layer = portafortLayers.getLayer(finalI);
-								layer.place(serverWorld, pos.offset(face).subtract(new BlockPos(layer.getSize().getX() >> 1, 0, layer.getSize().getZ() >> 1).rotate(placementData.getRotation())), pos, placementData, serverWorld.random, Block.NOTIFY_LISTENERS);
+								final BlockPos layerOrigin = pos.offset(face).subtract(new BlockPos(layer.getSize().getX() >> 1, 0, layer.getSize().getZ() >> 1).rotate(placementData.getRotation()));
+								layer.place(serverWorld, layerOrigin, pos, placementData, serverWorld.random, Block.NOTIFY_LISTENERS);
+								iterateInCube(layerOrigin, layerOrigin.add(new BlockPos(layer.size).rotate(placementData.getRotation())), currentPos -> {
+									if (!world.getBlockState(currentPos).isAir()) {
+										world.setBlockState(currentPos, Blocks.STONE.getDefaultState());
+									}
+								});
 
 								serverWorld.playSound(null, pos, SoundEvents.BLOCK_NYLIUM_PLACE, SoundCategory.BLOCKS);
 							}, i * 5L);

@@ -400,6 +400,10 @@ public abstract class AbstractGameMap {
         ifNotNull(this.getLootContext(), container -> container.populateInventory(tier, this.world, pos, fillOrdinal, Optional.empty()));
     }
 
+    public void addLootChest(BlockPos pos, int tier, Direction facing) {
+        this.lootChests.put(pos, new IngameLootChest(tier, facing));
+    }
+
     protected ChestLootDataContainer getLootContext() {
         return null;
     }

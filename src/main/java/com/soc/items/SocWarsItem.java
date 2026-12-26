@@ -50,7 +50,7 @@ public class SocWarsItem extends Item { //I wonder if I should just turn this in
 				.streamAll(ItemUseComponent.class)
 				.sorted(Comparator.comparingInt(ItemUseComponent::priority))
 				.map(itemUse -> itemUse.use(world, user, hand))
-				.reduce(ActionResult.PASS, SocWarsItem::combineActionResults);
+				.reduce(ActionResult.SUCCESS, SocWarsItem::combineActionResults);
 
 		return combineActionResults(result, super.use(world, user, hand)); //Honestly I have no idea how I actually want to handle this
 	}
