@@ -14,6 +14,6 @@ public abstract class FluidBlockBreakCancel {
     private static void socwars_dropItemEvent(BlockState state, CallbackInfoReturnable<Boolean> cir) {
         if (state.isIn(ModBlockTags.NO_BREAK_FROM_WATER)) {
             cir.setReturnValue(false);
-        };
+        }
     }
 }

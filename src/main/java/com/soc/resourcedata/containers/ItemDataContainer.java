@@ -9,7 +9,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 public abstract class ItemDataContainer<T extends ItemDataAccess<T>> implements CachedData {
-    protected HashMap<Integer, HashMap<Item, T>> itemDataPools = new HashMap<>();
+    protected final HashMap<Integer, HashMap<Item, T>> itemDataPools = new HashMap<>();
 
     @Override
     public void clear() {

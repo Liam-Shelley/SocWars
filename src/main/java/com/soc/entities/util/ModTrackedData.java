@@ -10,7 +10,7 @@ import java.util.UUID;
 
 public interface ModTrackedData {
 	TrackedDataHandler<UUID> UUID = TrackedDataHandler.create(ModPacketCodecs.NULLABLE_UUID);
-	TrackedDataHandler<CaltropInstances> CALTROP_INSTANCES = TrackedDataHandler.create(CaltropInstances.PACKET_CODEC);
+	TrackedDataHandler<EntityInstances> CALTROP_INSTANCES = TrackedDataHandler.create(EntityInstances.PACKET_CODEC);
 
 	static void initialise() {
 		FabricTrackedDataRegistry.register(Identifier.of(SocWars.MOD_ID, "uuid"), UUID);

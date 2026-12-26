@@ -27,7 +27,7 @@ public class DeathNoteState extends PersistentState {
 			Codec.list(Codec.STRING).fieldOf("names").forGetter(state -> state.names)
 	).apply(instance, DeathNoteState::new));
 
-	public static PersistentStateType<DeathNoteState> STATE_TYPE = new PersistentStateType<>("death_note", DeathNoteState::new, CODEC, null);
+	public static final PersistentStateType<DeathNoteState> STATE_TYPE = new PersistentStateType<>("death_note", DeathNoteState::new, CODEC, null);
 
 	public static DeathNoteState getPersistentState(ServerWorld serverWorld) {
 		return serverWorld.getServer().getOverworld().getPersistentStateManager().getOrCreate(STATE_TYPE);

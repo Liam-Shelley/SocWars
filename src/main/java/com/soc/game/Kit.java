@@ -25,7 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Kit implements Inventory {
-    public static int ITEM_SLOTS = 10;
+    public static final int ITEM_SLOTS = 10;
     public static final String DEFAULT_NAME = "unnamed";
 
     public static final PacketCodec<RegistryByteBuf, Kit> PACKET_CODEC = PacketCodec.tuple(

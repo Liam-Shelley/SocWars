@@ -1,5 +1,7 @@
 package com.soc.mixin;
 
+import com.llamalad7.mixinextras.expression.Definition;
+import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.soc.events.ModEvents;
 import net.minecraft.entity.player.PlayerEntity;
@@ -17,10 +19,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class DropSelectedItemOnDropTrigger {
 	@Shadow @Final public PlayerEntity player;
 
-	@Inject(method = "dropSelectedItem", at = @At(value = "INVOKE_ASSIGN", target = "Lnet/minecraft/entity/player/PlayerInventory;getSelectedStack()Lnet/minecraft/item/ItemStack;", shift = At.Shift.AFTER), cancellable = true)
+	@Definition(id = "getSelectedStack", method = "Lnet/minecraft/entity/player/PlayerInventory;getSelectedStack()Lnet/minecraft/item/ItemStack;")
+	@Expression("? = ?.getSelectedStack()")
+	@Inject(method = "dropSelectedItem", at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.AFTER), cancellable = true)
 	private void dropSelectedItemOnDropTrigger(boolean entireStack, CallbackInfoReturnable<ItemStack> cir, @Local ItemStack stack) {
 		if (stack != null && this.player instanceof ServerPlayerEntity serverPlayer && !ModEvents.ON_ITEM_DROPPED.invoker().onDropItem(serverPlayer, stack)) {
-			serverPlayer.onSpawn(); //yeh this bad
+			serverPlayer.onSpawn(); //yeh this bad. TODO: Should probably AW onScreenhandlerOpened or just go to the root or something idk
 			cir.setReturnValue(ItemStack.EMPTY);
 		}
 	}

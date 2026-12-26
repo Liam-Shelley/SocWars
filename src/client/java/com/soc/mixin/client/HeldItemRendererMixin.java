@@ -43,12 +43,13 @@ abstract class HeldItemRendererMixin {
 	}
 
 	@Inject(method = "renderArm", at = @At(value = "JUMP", opcode = Opcodes.IF_ACMPNE), cancellable = true)
-	private void socwars$renderBothArms(MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light, Arm arm, CallbackInfo ci, @Local PlayerEntityRenderer playerEntityRenderer, @Local Identifier identifier) {
+	private void socwars$renderBothArms(MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light, Arm arm, CallbackInfo ci, @Local PlayerEntityRenderer playerEntityRenderer) {
 		final PlayerEntity player = this.client.player;
 		assert player != null;
 		if (player.getStackInHand(Hand.MAIN_HAND).contains(ModItemComponents.RENDER_BOTH_HANDS) || player.getStackInHand(Hand.OFF_HAND).contains(ModItemComponents.RENDER_BOTH_HANDS)) {
-			playerEntityRenderer.renderRightArm(matrices, vertexConsumers, light, identifier, this.client.player.isPartVisible(PlayerModelPart.RIGHT_SLEEVE));
-			playerEntityRenderer.renderLeftArm(matrices, vertexConsumers, light, identifier, this.client.player.isPartVisible(PlayerModelPart.LEFT_SLEEVE));
+			final Identifier texture = this.client.player.getSkinTextures().texture();
+			playerEntityRenderer.renderRightArm(matrices, vertexConsumers, light, texture, this.client.player.isPartVisible(PlayerModelPart.RIGHT_SLEEVE));
+			playerEntityRenderer.renderLeftArm(matrices, vertexConsumers, light, texture, this.client.player.isPartVisible(PlayerModelPart.LEFT_SLEEVE));
 
 			matrices.pop();
 			ci.cancel();

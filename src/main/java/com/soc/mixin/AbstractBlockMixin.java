@@ -21,9 +21,11 @@ public abstract class AbstractBlockMixin {
 	@Inject(method = "onBlockBreakStart", at = @At("HEAD"))
 	protected void socwars$deposit(BlockState state, World world, BlockPos pos, PlayerEntity player, CallbackInfo ci) {}
 
+    @SuppressWarnings("CancellableInjectionUsage")
     @Inject(method = "getPickStack", at = @At("HEAD"), cancellable = true)
     protected void socwars$pickStack(WorldView world, BlockPos pos, BlockState state, boolean includeData, CallbackInfoReturnable<ItemStack> cir) {}
-
+	
+	@SuppressWarnings("CancellableInjectionUsage")
 	@Inject(method = "getCollisionShape", at = @At("HEAD"), cancellable = true)
 	protected void socwars$getCollisionShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context, CallbackInfoReturnable<VoxelShape> cir) {}
 }

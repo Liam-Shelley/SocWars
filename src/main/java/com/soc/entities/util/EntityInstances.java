@@ -10,29 +10,27 @@ import net.minecraft.util.math.Vec3d;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 import static com.soc.lib.SocWarsLib.max;
 import static com.soc.lib.SocWarsLib.min;
 
-public record CaltropInstances(List<Vec3d> instances) {
+public record EntityInstances(List<Vec3d> instances) {
+	public record Modified(EntityInstances instances, Vec3d offset) {}
 
-	public record Modified(CaltropInstances instances, Vec3d offset) {}
+	public static final Codec<EntityInstances> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+			Codec.list(Vec3d.CODEC).fieldOf("instances").forGetter(EntityInstances::instances)
+	).apply(instance, EntityInstances::new));
 
-	public static final Codec<CaltropInstances> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-			Codec.list(Vec3d.CODEC).fieldOf("instances").forGetter(CaltropInstances::instances)
-	).apply(instance, CaltropInstances::new));
-
-	public static final PacketCodec<ByteBuf, CaltropInstances> PACKET_CODEC = PacketCodec.tuple(
+	public static final PacketCodec<ByteBuf, EntityInstances> PACKET_CODEC = PacketCodec.tuple(
 			PacketCodecs.collection(ArrayList::new, Vec3d.PACKET_CODEC),
-			CaltropInstances::instances,
-			CaltropInstances::new
+			EntityInstances::instances,
+			EntityInstances::new
 	);
 
-	public static final CaltropInstances DEFAULT = new CaltropInstances(List.of(Vec3d.ZERO));
+	public static final EntityInstances DEFAULT = new EntityInstances(List.of(Vec3d.ZERO));
 
-	public Modified merge(CaltropInstances other, Vec3d otherOffset) {
+	public Modified merge(EntityInstances other, Vec3d otherOffset) {
 		final double minX = Math.min(min(this.instances, Vec3d::getX), min(other.instances, instance -> instance.getX() + otherOffset.x));
 		final double minZ = Math.min(min(this.instances, Vec3d::getZ), min(other.instances, instance -> instance.getZ() + otherOffset.z));
 		final double maxX = Math.max(max(this.instances, Vec3d::getX), max(other.instances, instance -> instance.getX() + otherOffset.x));
@@ -49,7 +47,7 @@ public record CaltropInstances(List<Vec3d> instances) {
 			instances.add(instance.add(otherOffset).subtract(offset)); //sorry gc
 		}
 
-		return new Modified(new CaltropInstances(instances), offset);
+		return new Modified(new EntityInstances(instances), offset);
 	}
 
 	public Modified remove(int i) {
@@ -73,7 +71,7 @@ public record CaltropInstances(List<Vec3d> instances) {
 
 		instances.replaceAll(instance -> instance.subtract(offset));
 
-		return new Modified(new CaltropInstances(instances), offset);
+		return new Modified(new EntityInstances(instances), offset);
 	}
 
 	public float getWidth() {
@@ -95,6 +93,6 @@ public record CaltropInstances(List<Vec3d> instances) {
 	public boolean equals(Object o) {
 		return
 				this == o ||
-				o instanceof CaltropInstances(List<Vec3d> otherInstances) && this.instances.equals(otherInstances);
+				o instanceof EntityInstances(List<Vec3d> otherInstances) && this.instances.equals(otherInstances);
 	}
 }

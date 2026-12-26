@@ -130,12 +130,10 @@ public class JsonHelper {
         final Identifier id = Identifier.of(element.getAsString());
         if (!Registries.ITEM.containsId(id)) return def;
 
-        final ItemStack stack = new ItemStack(
-                Registries.ITEM.get(id),
-                getDefaultedInt(object, ITEM_COUNT_KEY, 1)
-        );
-
-        return stack;
+		return new ItemStack(
+				Registries.ITEM.get(id),
+				getDefaultedInt(object, ITEM_COUNT_KEY, 1)
+		);
     }
 
     public static ItemStack getDefaultedItem(JsonObject object, ItemStack def) {

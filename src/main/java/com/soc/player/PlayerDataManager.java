@@ -52,7 +52,7 @@ public class PlayerDataManager extends PersistentState {
             Codec.unboundedMap(ModCodecs.UUID, PlayerData.CODEC).fieldOf("player_data_map").forGetter(PlayerDataManager::getPlayerDataMap)
     ).apply(instance, PlayerDataManager::new));
 
-    public static PersistentStateType<PlayerDataManager> STATE_TYPE = new PersistentStateType<>("player_data_manager", PlayerDataManager::new, CODEC, null);
+    public static final PersistentStateType<PlayerDataManager> STATE_TYPE = new PersistentStateType<>("player_data_manager", PlayerDataManager::new, CODEC, null);
 
     private final Map<UUID, PlayerData> playerDataMap;
 

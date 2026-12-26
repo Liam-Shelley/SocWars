@@ -233,10 +233,10 @@ public class ExtendedItemSettings extends Item.Settings {
 
 		final ToolComponent toolComponent = new ToolComponent(
 				List.of(
-						ToolComponent.Rule.ofAlwaysDropping(RegistryEntryList.of(Blocks.COBWEB.getRegistryEntry()), speed),
+						ToolComponent.Rule.ofAlwaysDropping(RegistryEntryList.of(Registries.BLOCK.getEntry(Blocks.COBWEB)), speed),
 						ToolComponent.Rule.of(registryEntryLookup.getOrThrow(BlockTags.LEAVES), speed * 0.75f),
 						ToolComponent.Rule.of(registryEntryLookup.getOrThrow(BlockTags.WOOL), speed * 0.65f),
-						ToolComponent.Rule.of(RegistryEntryList.of(Blocks.VINE.getRegistryEntry(), Blocks.GLOW_LICHEN.getRegistryEntry()), speed * 0.25f)
+						ToolComponent.Rule.of(RegistryEntryList.of(Registries.BLOCK.getEntry(Blocks.VINE), Registries.BLOCK.getEntry(Blocks.GLOW_LICHEN)), speed * 0.25f)
 				),1, 1, true
 		);
 

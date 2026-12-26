@@ -18,7 +18,7 @@ public class SpeakerItem extends Item {
     //Canned until I find some workaround for the fact that you can't have movable sound sources
     private final List<SpeakerSong> playlist;
 
-    private LinkedList<SpeakerSong> queue = new LinkedList<>();
+    private final LinkedList<SpeakerSong> queue = new LinkedList<>(); //TODO: Yeetus this linked list. Not worried about it until I 
     private int ticksRemaining;
 
     public SpeakerItem(Settings settings, Identifier playlistId) {

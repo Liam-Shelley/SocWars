@@ -6,8 +6,8 @@ import net.minecraft.util.math.random.Random;
 import static com.soc.lib.json.JsonHelper.getDefaultedInt;
 
 public record Range(int min, int max) {
-	public static String MIN_KEY = "min";
-	public static String MAX_KEY = "max";
+	public static final String MIN_KEY = "min";
+	public static final String MAX_KEY = "max";
 
 	public static Range EMPTY = new Range(0, 0);
 

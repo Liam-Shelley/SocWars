@@ -88,7 +88,8 @@ public class RedShellEntity extends Entity implements Ownable {
             this.velocityModified = true;
             this.velocityDirty = true;
 
-            if (this.getWorld().getBlockState(BlockPos.ofFloored(this.getPos().offset(this.direction, 0.2d))).blocksMovement()) {
+            final BlockPos pos = BlockPos.ofFloored(this.getPos().offset(this.direction, 0.2d));
+            if (!this.getWorld().getBlockState(pos).getCollisionShape(this.getWorld(), pos).isEmpty()) { //The heck am I supposed to use here
                 this.pickAxis(List.of(this.direction), false);
             } else {
                 final double axisDistance = Math.abs(this.getAxisDistance(this.direction.getAxis()));

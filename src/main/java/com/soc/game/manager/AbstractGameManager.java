@@ -72,7 +72,7 @@ public abstract class AbstractGameManager<MAP extends AbstractGameMap, TABLE ext
     }
 
     /// Event intended for resetting player state after a game ends. Designed in this static way to also allow for players to be reset outside of games in the event that they rejoin after a game has ended
-    protected static Event<OnGameEnd> ON_GAME_END = EventFactory.createArrayBacked(OnGameEnd.class, listeners -> (player, immediate) -> {
+    protected static final Event<OnGameEnd> ON_GAME_END = EventFactory.createArrayBacked(OnGameEnd.class, listeners -> (player, immediate) -> {
         for (OnGameEnd listener : listeners) {
             listener.onGameEnd(player, immediate);
         }

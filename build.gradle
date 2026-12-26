@@ -53,7 +53,7 @@ dependencies {
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
-	implementation "org.postgresql:postgresql:${project.pgjdbc_version}"
+	implementation "org.postgresql:postgresql:42.7.15"
 	include "org.postgresql:postgresql:${project.pgjdbc_version}"
 
 	modImplementation "maven.modrinth:jade:${project.jade_version}"

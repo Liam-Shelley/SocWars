@@ -21,7 +21,7 @@ import static java.util.Collections.nCopies;
 
 public class CollectiblesManager extends PersistentState {
     private record Entry(int id, RegistryKey<World> world, BlockPos pos) {
-        public static Codec<Entry> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+        public static final Codec<Entry> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 Codec.INT.fieldOf("id").orElse(-1).forGetter(Entry::id),
                 World.CODEC.fieldOf("world").orElse(null).forGetter(Entry::world),
                 BlockPos.CODEC.fieldOf("pos").orElse(null).forGetter(Entry::pos)
@@ -50,12 +50,12 @@ public class CollectiblesManager extends PersistentState {
     }
 
     //I love codecs so much why can't they be like packet codecs?
-    public static Codec<CollectiblesManager> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+    public static final Codec<CollectiblesManager> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.list(Entry.CODEC).fieldOf("entries").orElse(new ArrayList<>()).forGetter(CollectiblesManager::getEntries),
             Codec.list(Codec.INT).fieldOf("ledger").orElse(new ArrayList<>()).forGetter(CollectiblesManager::getLedger)
     ).apply(instance, CollectiblesManager::new));
 
-    public static PersistentStateType<CollectiblesManager> STATE_TYPE = new PersistentStateType<>("collectible_block_tracking", CollectiblesManager::new, CODEC, null);
+    public static final PersistentStateType<CollectiblesManager> STATE_TYPE = new PersistentStateType<>("collectible_block_tracking", CollectiblesManager::new, CODEC, null);
 
     public static void initialise() {}
 

@@ -31,7 +31,7 @@ public class OfflinePlayerTracker extends PersistentState {
 			Codec.unboundedMap(ModCodecs.UUID, ModCodecs.UUID).fieldOf("offline_players").forGetter(tracker -> tracker.playerGameMap)
 	).apply(instance, OfflinePlayerTracker::new));
 
-	public static PersistentStateType<OfflinePlayerTracker> STATE_TYPE = new PersistentStateType<>("offline_player_tracker", OfflinePlayerTracker::new, CODEC, null);
+	public static final PersistentStateType<OfflinePlayerTracker> STATE_TYPE = new PersistentStateType<>("offline_player_tracker", OfflinePlayerTracker::new, CODEC, null);
 
 	public static OfflinePlayerTracker getPersistentState(ServerWorld serverWorld) {
 		final OfflinePlayerTracker state = serverWorld.getServer().getOverworld().getPersistentStateManager().getOrCreate(STATE_TYPE);

@@ -34,14 +34,10 @@ replay_pid*
 /run/resourcepacks
 run/command_history.txt
 run/config/fabric/indigo-renderer.properties
-run/command_history.txt
 build/reports/problems/problems-report.html
 /build
-run/command_history.txt
 /run/shaderpacks
-run/command_history.txt
 run/eula.txt
-run/usercache.json
 run/usercache.json
 /.gradle
 /run/config

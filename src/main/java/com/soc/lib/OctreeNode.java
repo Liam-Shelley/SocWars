@@ -36,7 +36,7 @@ public interface OctreeNode {
 
     default boolean isLeaf() {
         return this.getNodeSize() <= 1;
-    };
+    }
 
     int getNodeSize();
 
