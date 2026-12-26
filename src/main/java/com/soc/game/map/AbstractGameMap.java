@@ -16,7 +16,6 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
-import net.minecraft.block.HorizontalFacingBlock;
 import net.minecraft.entity.EntityType;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtIo;
@@ -53,6 +52,8 @@ public abstract class AbstractGameMap {
     public static final String MAX_BUILD_Y_KEY = "max_build_y";
     public static final String GAME_DURATION_KEY = "game_duration";
     public static final String LOOT_CHESTS_KEY = "skywars_chests"; //TODO: Guess I have to rename the key in all of the map files at some point yippee
+
+    public static final int PLACING_FLAGS = Block.NOTIFY_LISTENERS | Block.SKIP_DROPS | Block.SKIP_BLOCK_ADDED_CALLBACK;
 
     private static final int Y_CLEARING_BUFFER = 64;
     private static final int XZ_CLEARING_BUFFER = 64;
@@ -274,7 +275,7 @@ public abstract class AbstractGameMap {
     }
 
     public void placeMap() {
-        this.structure.place(this.world, this.getOrigin(), this.absoluteCentrePos, new StructurePlacementData(), this.world.random, Block.NOTIFY_LISTENERS);
+        this.structure.place(this.world, this.getOrigin(), this.absoluteCentrePos, new StructurePlacementData(), this.world.random, PLACING_FLAGS);
     }
 
     public void placeLootChests() {

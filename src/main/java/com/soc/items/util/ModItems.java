@@ -93,6 +93,7 @@ import static com.soc.blocks.util.ModBlocks.CHEST_PLACEHOLDER;
 import static com.soc.blocks.util.ModBlocks.MANY_BEDS_BLOCK;
 import static com.soc.game.manager.AbstractGameManager.getBlockDamagePredicate;
 import static com.soc.items.components.BowComponent.playBowSound;
+import static com.soc.items.util.ModItemFunctions.placePortafort;
 import static com.soc.items.util.ModItemGroups.registerAndGroup;
 import static com.soc.items.util.ExtendedItemSettings.spawnEntityWithVelocity;
 import static com.soc.items.util.GenerateItem.Model.GENERATED;
@@ -1892,33 +1893,7 @@ public interface ModItems {
 	Item PORTAFORT = registerAndGroup("portafort", SocWarsItem::new, new ExtendedItemSettings()
 			.itemUseOnBlock((world, user, hand, state, pos, face) -> {
 				if (world instanceof ServerWorld serverWorld) {
-					serverWorld.getStructureTemplateManager().getTemplate(Identifier.of(SocWars.MOD_ID, "portafort")).ifPresent(portafort -> {
-						final YSplitStructureTemplate portafortLayers = new YSplitStructureTemplate(portafort);
-						final StructurePlacementData placementData = new StructurePlacementData().setRotation(BlockRotation.values()[(user.getHorizontalFacing().getHorizontalQuarterTurns() + 1) & 3]);
-
-						final BlockPos pivot = pos.offset(face);
-						final BlockPos originPos = pivot.subtract(new BlockPos(portafort.getSize().getX() >> 1, 0, portafort.getSize().getZ() >> 1).rotate(placementData.getRotation()));
-						final BlockPos endPos = originPos.add(new BlockPos(portafort.getSize().getX() - 1, 0, portafort.getSize().getZ() - 1).rotate(placementData.getRotation()));
-
-						for (int i = 0; i < portafortLayers.getLayers().size(); i++) {
-							final int finalI = i;
-							Events.getInstance().scheduleEvent(() -> {
-								final StructureTemplate layer = portafortLayers.getLayer(finalI);
-								layer.place(serverWorld, originPos, pivot, placementData, serverWorld.random, Block.NOTIFY_LISTENERS);
-
-								iterateInCubeInclusive(originPos.up(finalI), endPos.up(finalI), currentPos -> {
-									final BlockState currentState = world.getBlockState(currentPos);
-									if (currentState.isOf(CHEST_PLACEHOLDER)) {
-										final LootChest lootChest = new LootChest(currentPos, currentState);
-										world.setBlockState(currentPos, lootChest.getChestState());
-										GamesManager.getInstance().getGame(user).ifPresent(manager -> manager.addLootChest(lootChest));
-									}
-								});
-
-								serverWorld.playSound(null, pos, SoundEvents.BLOCK_NYLIUM_PLACE, SoundCategory.BLOCKS);
-							}, i * 5L);
-						}
-					});
+					placePortafort(serverWorld, user, pos, face);
 				}
 				user.getStackInHand(hand).decrementUnlessCreative(1, user);
 
