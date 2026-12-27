@@ -21,6 +21,7 @@
     "GetOptionsVolumes",
     "HeldItemRendererMixin",
     "InfoTooltip",
+    "InGameHudMixin",
     "KeyboardInputModifier",
     "MinecraftClientMixin",
     "MouseInputModifier",

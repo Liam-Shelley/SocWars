@@ -39,11 +39,6 @@ public class SocWarsItem extends Item { //I wonder if I should just turn this in
 		stack.streamAll(ItemHitAllComponent.class).forEach(itemHitAll -> itemHitAll.hit(player, stack));
 	}
 
-	//@Override
-	//public boolean onClicked(ItemStack stack, ItemStack otherStack, Slot slot, ClickType clickType, PlayerEntity player, StackReference cursorStackReference) {
-	//	return super.onClicked(stack, otherStack, slot, clickType, player, cursorStackReference);
-	//} //Maybe useful for MultiEquippable
-
 	@Override
 	public ActionResult use(World world, PlayerEntity user, Hand hand) {
 		final ActionResult result = user.getStackInHand(hand)

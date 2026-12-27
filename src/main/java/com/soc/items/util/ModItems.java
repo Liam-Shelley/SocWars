@@ -2124,6 +2124,15 @@ public interface ModItems {
 			.simpleTooltip(Text.translatable("tooltip.sonic_charger")),
 			ItemGroups.COMBAT
 	);
+	Item INFINITY_POTATO = registerAndGroup("infinity_potato", SocWarsTickingItem::new, new ExtendedItemSettings()
+			.rarity(ExtendedRarity.LEGENDARY)
+			.itemTick((stack, world, entity, slot) -> {
+				if (slot != null && slot.getType() == EquipmentSlot.Type.HAND && entity instanceof PlayerEntity player) player.giveOrDropStack(new ItemStack(Items.POTATO, stack.getCount()));
+			})
+			.simpleTooltip(Text.translatable("tooltip.infinity_potato"))
+			.enchantmentGlint(),
+			ItemGroups.FOOD_AND_DRINK
+	);
 
 
 

@@ -3,10 +3,11 @@ package com.soc.mixin;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.soc.items.components.ModItemComponents;
 import com.soc.items.components.MultiEquippableComponent;
 import com.soc.items.util.ExtendedRarity;
-import com.soc.resourcedata.listeners.ChestLootData;
 import net.minecraft.component.ComponentHolder;
 import net.minecraft.component.type.TooltipDisplayComponent;
 import net.minecraft.entity.player.PlayerEntity;
@@ -39,10 +40,14 @@ public abstract class ItemStackMixin {
         this.getItem().appendTooltip((ItemStack)(Object)this, context, displayComponent, textConsumer, type);
     }
 
-    @Redirect(method = "getFormattedName", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Rarity;getFormatting()Lnet/minecraft/util/Formatting;"))
-    private Formatting socwars$extendedRarityFormatting(Rarity instance) {
-        final ExtendedRarity extendedRarity = ((ComponentHolder) this).get(ModItemComponents.EXTENDED_RARITY);
-        return extendedRarity != null ? extendedRarity.formatting() : instance.getFormatting();
+    @WrapOperation(method = "getFormattedName", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Rarity;getFormatting()Lnet/minecraft/util/Formatting;"))
+    private Formatting socwars$extendedRarityInFormattedName(Rarity instance, Operation<Formatting> original) {
+        return ExtendedRarity.getStackFormattingMixin((ItemStack)(Object)this, instance, original);
+    }
+
+    @WrapOperation(method = "toHoverableText", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Rarity;getFormatting()Lnet/minecraft/util/Formatting;"))
+    private Formatting socwars$extendedRarityInHoverableText(Rarity instance, Operation<Formatting> original) {
+        return ExtendedRarity.getStackFormattingMixin((ItemStack)(Object)this, instance, original);
     }
 
     @Definition(id = "get", method = "Lnet/minecraft/item/ItemStack;get(Lnet/minecraft/component/ComponentType;)Ljava/lang/Object;")
