@@ -514,6 +514,8 @@
   "item.socwars.red_shell.info": "Right click to use, seeks the nearest player",
   "item.socwars.red_sword": "Red Sword",
   "item.socwars.red_sword.info": "Inflicts targets with weakness",
+  "item.socwars.reinventorium_wand": "Wand of Reinventorium",
+  "item.socwars.reinventorium_wand.info": "Randomly swaps nearby players' inventories. Hit a player for a targeted swap",
   "item.socwars.rubber_block": "Rubber Block",
   "item.socwars.saw_blade_bat": "Saw Blade Bat",
   "item.socwars.scroll_of_eau": "Scroll of Eau",

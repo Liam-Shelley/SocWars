@@ -37,7 +37,7 @@ public record ReinventoriumWandComponent(float range) implements ItemHitComponen
 	public ActionResult use(World world, PlayerEntity user, Hand hand) {
 		if (world.isClient) return ActionResult.SUCCESS;
 
-		final List<ServerPlayerEntity> players = GamesManager.getInstance().getGame(user).map(AbstractGameManager::getPlayers).orElse((List<ServerPlayerEntity>)(Object)world.getOtherEntities(null, new Box(user.getX() - this.range, user.getY() - this.range, user.getZ() - this.range, user.getX() + this.range, user.getY() + this.range, user.getZ() + this.range), entity -> entity instanceof ServerPlayerEntity));
+		final List<ServerPlayerEntity> players = GamesManager.getInstance().getGame(user).map(AbstractGameManager::getAlivePlayers).orElse((List<ServerPlayerEntity>)(Object)world.getOtherEntities(null, new Box(user.getX() - this.range, user.getY() - this.range, user.getZ() - this.range, user.getX() + this.range, user.getY() + this.range, user.getZ() + this.range), entity -> entity instanceof ServerPlayerEntity player && player.getGameMode().isSurvivalLike()));
 
 		Collections.shuffle(players); //Safe because either way a new mutable list is created
 

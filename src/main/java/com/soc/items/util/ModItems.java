@@ -94,7 +94,6 @@ import static com.soc.blocks.util.ModBlocks.MANY_BEDS_BLOCK;
 import static com.soc.game.manager.AbstractGameManager.getBlockDamagePredicate;
 import static com.soc.items.components.BowComponent.playBowSound;
 import static com.soc.items.util.ModItemFunctions.placePortafort;
-import static com.soc.items.util.ModItemFunctions.swapPlayerInventories;
 import static com.soc.items.util.ModItemGroups.registerAndGroup;
 import static com.soc.items.util.ExtendedItemSettings.spawnEntityWithVelocity;
 import static com.soc.items.util.GenerateItem.Model.GENERATED;
@@ -2134,14 +2133,11 @@ public interface ModItems {
 			.enchantmentGlint(),
 			ItemGroups.FOOD_AND_DRINK
 	);
+	@GenerateItem(HANDHELD)
 	Item REINVENTORUM_WAND = registerAndGroup("reinventorium_wand", SocWarsItem::new, new ExtendedItemSettings()
 			.component(ModItemComponents.REINVENTORIUM_WAND, new ReinventoriumWandComponent(150f))
-			.itemHit((stack, target, attacker) -> {
-				if (attacker instanceof ServerPlayerEntity player1 && target instanceof ServerPlayerEntity player2) {
-					swapPlayerInventories(player1, player2);
-					stack.damage(1, attacker, attacker.getActiveHand());
-				}
-			}),
+			.rarity(Rarity.EPIC)
+			.maxDamage(2),
 			ItemGroups.TOOLS
 	);
 

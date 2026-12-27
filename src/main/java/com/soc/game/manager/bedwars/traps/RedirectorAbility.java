@@ -29,7 +29,7 @@ public class RedirectorAbility extends AbstractAbility {
         return new ResultModifier(true, 1f);
     }));
     public static final AbstractAbility UNO_REVERSE_CARD = register(new RedirectorAbility("uno_reverse_card", Items.YELLOW_BANNER.getDefaultStack(), 30 * 20, (pos, manager, enemiesInRange, owningTeam, trapTriggerFunction) -> {
-        trapTriggerFunction.trigger(pos, manager, manager.getPlayers(owningTeam, player -> player.getPos().isInRange(pos, TRAP_DETECTION_RANGE * 5)), owningTeam, 1f);
+        trapTriggerFunction.trigger(pos, manager, manager.getFilteredAlivePlayers(owningTeam, player -> player.getPos().isInRange(pos, TRAP_DETECTION_RANGE * 5)), owningTeam, 1f);
         return new ResultModifier(true, 1f);
     }));
     public static final AbstractAbility TRAP_AMPLIFIER = register(new RedirectorAbility("trap_amplifier", Items.GLASS_PANE.getDefaultStack(), 30 * 20, TriggerReason.TRAP_MODIFIER, (pos, manager, enemiesInRange, owningTeam, trapTriggerFunction) -> {
