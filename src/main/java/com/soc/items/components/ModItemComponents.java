@@ -227,4 +227,9 @@ public interface ModItemComponents {
 			Identifier.of(SocWars.MOD_ID, "multi_equippable"),
 			ComponentType.<MultiEquippableComponent>builder().codec(MultiEquippableComponent.CODEC).build()
 	);
+	ComponentType<ReinventoriumWandComponent> REINVENTORIUM_WAND = Registry.register(
+			Registries.DATA_COMPONENT_TYPE,
+			Identifier.of(SocWars.MOD_ID, "reinventorium_wand"),
+			ComponentType.<ReinventoriumWandComponent>builder().codec(ReinventoriumWandComponent.CODEC).build()
+	);
 }

@@ -403,19 +403,19 @@ public abstract class AbstractGameManager<MAP extends AbstractGameMap, TABLE ext
         this.scoreboardTeams.values().forEach(scoreboard::removeTeam);
     }
 
-    public final Collection<ServerPlayerEntity> getPlayers() {
+    public final List<ServerPlayerEntity> getPlayers() {
         return mapUuidsToPlayers(this.world, this.teams.values());
     }
 
-    public final Collection<ServerPlayerEntity> getPlayers(DyeColor team) {
+    public final List<ServerPlayerEntity> getPlayers(DyeColor team) {
         return mapUuidsToPlayers(this.world, this.teams.get(team));
     }
 
-    public final Collection<ServerPlayerEntity> getPlayers(DyeColor team, Predicate<ServerPlayerEntity> predicate) {
+    public final List<ServerPlayerEntity> getPlayers(DyeColor team, Predicate<ServerPlayerEntity> predicate) {
         return this.getPlayers(team).stream().filter(serverPlayer -> predicate.test(serverPlayer) && serverPlayer.getGameMode().isSurvivalLike()).toList();
     }
 
-    public final Collection<ServerPlayerEntity> getSpectators() {
+    public final List<ServerPlayerEntity> getSpectators() {
         return mapUuidsToPlayers(this.world, this.spectators);
     }
 
@@ -424,7 +424,7 @@ public abstract class AbstractGameManager<MAP extends AbstractGameMap, TABLE ext
     }
 
     public static List<ServerPlayerEntity> mapUuidsToPlayers(World world, Collection<UUID> players) {
-        return players.stream().map(player -> (ServerPlayerEntity)world.getPlayerByUuid(player)).filter(Objects::nonNull).toList();
+        return players.stream().map(player -> (ServerPlayerEntity)world.getPlayerByUuid(player)).filter(Objects::nonNull).collect(Collectors.toList());
     }
 
     protected final Team addTeamFromColour(DyeColor colour) {

@@ -11,6 +11,9 @@ import com.soc.nbt.LootChest;
 import com.soc.util.ModBlockTags;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.ItemStack;
+import net.minecraft.screen.PlayerScreenHandler;
+import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
@@ -18,6 +21,8 @@ import net.minecraft.structure.StructurePlacementData;
 import net.minecraft.util.*;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
+
+import java.util.List;
 
 import static com.soc.blocks.util.ModBlocks.CHEST_PLACEHOLDER;
 import static com.soc.lib.SocWarsLib.getColourSwappedBlock;
@@ -65,5 +70,35 @@ public interface ModItemFunctions {
 		}
 
 		return inState;
+	}
+
+	static boolean rotatePlayerInventories(ServerPlayerEntity... players) {
+		return rotatePlayerInventories(List.of(players));
+	}
+
+	static boolean rotatePlayerInventories(List<ServerPlayerEntity> players) {
+		if (players.size() < 2) return false;
+
+		final List<ItemStack> player1Stacks = players.getFirst().playerScreenHandler.getStacks();
+		final ItemStack player1cursorStack = players.getFirst().playerScreenHandler.getCursorStack();
+
+		for (int i = 0; i < players.size() - 1; i++) {
+			transferInventory(players.get(i).playerScreenHandler, players.get(i + 1).playerScreenHandler);
+		}
+
+		final PlayerScreenHandler lastPlayerHandler = players.getLast().playerScreenHandler;
+		for (int i = 0; i < lastPlayerHandler.slots.size(); i++) {
+			lastPlayerHandler.setStackInSlot(i, lastPlayerHandler.nextRevision(), player1Stacks.get(i));
+		}
+		lastPlayerHandler.setCursorStack(player1cursorStack);
+
+		return true;
+	}
+
+	private static void transferInventory(PlayerScreenHandler receivingHandler, PlayerScreenHandler givingHandler) {
+		for (int i = 0; i < givingHandler.slots.size(); i++) {
+			receivingHandler.setStackInSlot(i, receivingHandler.nextRevision(), givingHandler.getSlot(i).getStack());
+		}
+		receivingHandler.setCursorStack(givingHandler.getCursorStack());
 	}
 }
