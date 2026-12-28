@@ -13,7 +13,7 @@ public class ArrowAntiGravityBowEntity extends ArrowEntity implements ModifyDrag
 	}
 
 	@Override
-	public float getDrag() {
-		return 1f;
+	public double getDrag() {
+		return 1d;
 	}
 }

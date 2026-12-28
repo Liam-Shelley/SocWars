@@ -60,6 +60,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.*;
 import java.util.function.*;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import static com.soc.lib.SocWarsLib.*;
 
@@ -411,11 +412,11 @@ public abstract class AbstractGameManager<MAP extends AbstractGameMap, TABLE ext
         return mapUuidsToPlayers(this.world, this.teams.get(team));
     }
 
-    public final List<ServerPlayerEntity> getAlivePlayers() {
+    public List<ServerPlayerEntity> getAlivePlayers() {
         return this.getPlayers().stream().filter(serverPlayer -> serverPlayer.getGameMode().isSurvivalLike()).collect(Collectors.toList());
     }
 
-    public final List<ServerPlayerEntity> getFilteredAlivePlayers(DyeColor team, Predicate<ServerPlayerEntity> predicate) {
+    public List<ServerPlayerEntity> getFilteredAlivePlayers(DyeColor team, Predicate<ServerPlayerEntity> predicate) {
         return this.getPlayers(team).stream().filter(serverPlayer -> predicate.test(serverPlayer) && serverPlayer.getGameMode().isSurvivalLike()).toList();
     }
 
@@ -427,8 +428,12 @@ public abstract class AbstractGameManager<MAP extends AbstractGameMap, TABLE ext
         this.teams.forEach((team, uuid) -> biConsumer.accept(team, (ServerPlayerEntity)this.world.getPlayerByUuid(uuid)));
     }
 
+    public static List<ServerPlayerEntity> mapUuidsToPlayers(World world, Stream<UUID> players) {
+        return players.map(player -> (ServerPlayerEntity)world.getPlayerByUuid(player)).filter(Objects::nonNull).toList();
+    }
+
     public static List<ServerPlayerEntity> mapUuidsToPlayers(World world, Collection<UUID> players) {
-        return players.stream().map(player -> (ServerPlayerEntity)world.getPlayerByUuid(player)).filter(Objects::nonNull).toList();
+        return mapUuidsToPlayers(world, players.stream());
     }
 
     protected final Team addTeamFromColour(DyeColor colour) {

@@ -20,7 +20,9 @@ import net.minecraft.sound.SoundEvents;
 import net.minecraft.structure.StructurePlacementData;
 import net.minecraft.util.*;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Direction;
+import net.minecraft.world.World;
 
 import java.util.List;
 
@@ -100,5 +102,10 @@ public interface ModItemFunctions {
 			receivingHandler.setStackInSlot(i, receivingHandler.nextRevision(), givingHandler.getSlot(i).getStack());
 		}
 		receivingHandler.setCursorStack(givingHandler.getCursorStack());
+	}
+
+	@SuppressWarnings("unchecked")
+	static List<ServerPlayerEntity> getPlayersInRangeOrGame(PlayerEntity user, double range) {
+		return GamesManager.getInstance().getGame(user).map(AbstractGameManager::getAlivePlayers).orElseGet(() -> (List<ServerPlayerEntity>)(Object)user.getWorld().getOtherEntities(null, new Box(user.getX() - range, user.getY() - range, user.getZ() - range, user.getX() + range, user.getY() + range, user.getZ() + range), entity -> entity instanceof ServerPlayerEntity player && player.getGameMode().isSurvivalLike()));
 	}
 }

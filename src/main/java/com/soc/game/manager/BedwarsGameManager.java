@@ -313,8 +313,8 @@ public class BedwarsGameManager extends AbstractGameManager<BedwarsGameMap, Bedw
         return this.teamStatsMap.get(this.getTeam(player)).hasBed();
     }
 
-    protected Set<ServerPlayerEntity> getAlivePlayers() {
-        return this.playerStatsMap.values().stream().filter(PlayerStats::isAlive).map(playerStats -> (ServerPlayerEntity)this.world.getPlayerByUuid(playerStats.getPlayer())).collect(Collectors.toSet());
+    public List<ServerPlayerEntity> getAlivePlayers() {
+        return this.playerStatsMap.values().stream().filter(PlayerStats::isAlive).map(playerStats -> (ServerPlayerEntity)this.world.getPlayerByUuid(playerStats.getPlayer())).collect(Collectors.toList());
     }
 
     protected Set<DyeColor> getAliveTeams() {

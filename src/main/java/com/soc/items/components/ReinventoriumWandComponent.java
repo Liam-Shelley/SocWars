@@ -2,21 +2,19 @@ package com.soc.items.components;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.soc.game.manager.AbstractGameManager;
-import com.soc.game.manager.GamesManager;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
-import net.minecraft.util.math.Box;
 import net.minecraft.world.World;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.stream.Collectors;
 
+import static com.soc.items.util.ModItemFunctions.getPlayersInRangeOrGame;
 import static com.soc.items.util.ModItemFunctions.rotatePlayerInventories;
 
 public record ReinventoriumWandComponent(float range) implements ItemHitComponent, ItemUseComponent {
@@ -34,18 +32,16 @@ public record ReinventoriumWandComponent(float range) implements ItemHitComponen
 	}
 
 	@Override
-	@SuppressWarnings({"unchecked", "SuspiciousMethodCalls"})
+	@SuppressWarnings("SuspiciousMethodCalls")
 	public ActionResult use(World world, PlayerEntity user, Hand hand) {
 		if (world.isClient) return ActionResult.SUCCESS;
 
 		final ItemStack stack = user.getStackInHand(hand);
 
-		final List<ServerPlayerEntity> playersOriginalOrder = GamesManager.getInstance().getGame(user).map(AbstractGameManager::getAlivePlayers).orElseGet(() -> (List<ServerPlayerEntity>)(Object)world.getOtherEntities(null, new Box(user.getX() - this.range, user.getY() - this.range, user.getZ() - this.range, user.getX() + this.range, user.getY() + this.range, user.getZ() + this.range), entity -> entity instanceof ServerPlayerEntity player && player.getGameMode().isSurvivalLike()));
-		if (playersOriginalOrder.size() < 2) return ActionResult.FAIL;
+		final List<ServerPlayerEntity> players = getPlayersInRangeOrGame(user, this.range).stream().filter(player -> player.getGameMode().isSurvivalLike()).collect(Collectors.toList());
+		if (players.size() < 2) return ActionResult.FAIL;
 
-		final List<ServerPlayerEntity> players = new ArrayList<>(playersOriginalOrder);
-
-		Collections.shuffle(players); //Safe because either way a new mutable list is created
+		Collections.shuffle(players);
 
 		final boolean success = rotatePlayerInventories(players);
 		if (success && players.contains(user)) {

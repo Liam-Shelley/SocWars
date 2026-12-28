@@ -44,6 +44,11 @@ public class CaltropEntity extends GroupedEntity<CaltropEntity> implements Ownab
         this.setPosition(position);
     }
 
+    public CaltropEntity(World world, Vec3d position) {
+        this(ModEntities.CALTROP, world);
+        this.setPosition(position);
+    }
+
     @Override
     protected float getMaxWidth() {
         return 3f;
@@ -130,7 +135,7 @@ public class CaltropEntity extends GroupedEntity<CaltropEntity> implements Ownab
 
     @Override
     protected CaltropEntity createSplitEntity(Vec3d position) {
-        return new CaltropEntity(this.getOwner(), position);
+        return new CaltropEntity(this.getWorld(), position);
     }
 
     private void setOwner(Entity owner) {

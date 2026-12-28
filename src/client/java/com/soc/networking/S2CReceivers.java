@@ -161,6 +161,11 @@ public class S2CReceivers {
         ClientPlayNetworking.registerGlobalReceiver(AllSyncPlayerDataPayload.ID, (payload, context) -> {
             ClientPlayerDataManager.setMultiplePlayerData(payload.playerDataMap());
         });
+        ClientPlayNetworking.registerGlobalReceiver(SetVelocityAndAnglesPayload.ID, (payload, context) -> {
+            context.player().setVelocity(payload.velocity());
+            context.player().setYaw(payload.yaw());
+            context.player().setPitch(payload.pitch());
+        });
     }
 
     private static void traps() {

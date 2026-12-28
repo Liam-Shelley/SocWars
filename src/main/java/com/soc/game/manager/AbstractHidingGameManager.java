@@ -180,7 +180,7 @@ public abstract class AbstractHidingGameManager<MAP extends AbstractHidingGameMa
 
 	protected void taunt(ServerPlayerEntity player) {
 		this.world.playSound(null, player.getBlockPos(), SoundEvents.BLOCK_NOTE_BLOCK_FLUTE.value(), SoundCategory.MASTER, 5, 1);
-		if (this.getAlivePlayers().size() < 2) player.addStatusEffect(new StatusEffectInstance(StatusEffects.GLOWING, 10, 0, false, false));
+		if (this.getNumAlivePlayers() < 2) player.addStatusEffect(new StatusEffectInstance(StatusEffects.GLOWING, 10, 0, false, false));
 	}
 
 	public abstract void tryFindPlayer(Entity seeker, ServerPlayerEntity hider);
@@ -204,14 +204,14 @@ public abstract class AbstractHidingGameManager<MAP extends AbstractHidingGameMa
 		this.teams.remove(HIDER_COLOUR, hider.getUuid());
 		this.teams.put(FOUND_COLOUR, hider.getUuid());
 
-		if (this.getAlivePlayers().isEmpty()) {
+		if (this.getNumAlivePlayers() == 0) {
 			this.endGame(false, SEEKER_COLOUR);
 		}
 	}
 
 	//Maybe refactor this so that each manager has a function to determine whether a player is 'in'
-	private Collection<UUID> getAlivePlayers() {
-		return this.teams.get(HIDER_COLOUR);
+	private int getNumAlivePlayers() {
+		return this.teams.get(HIDER_COLOUR).size();
 	}
 
 	@Override

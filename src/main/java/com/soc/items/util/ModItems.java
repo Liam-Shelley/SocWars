@@ -3,7 +3,6 @@ package com.soc.items.util;
 import com.google.common.util.concurrent.AtomicDouble;
 import com.soc.SocWars;
 import com.soc.blocks.Omniblock;
-import com.soc.blocks.TierBlock;
 import com.soc.blocks.util.ModBlocks;
 import com.soc.effects.util.ModEffects;
 import com.soc.entities.*;
@@ -21,10 +20,10 @@ import com.soc.items.components.*;
 import com.soc.lib.*;
 import com.soc.mixin.GetAbsorptionAmountDataTracker;
 import com.soc.mixinducks.OwnableLightningAccess;
-import com.soc.nbt.LootChest;
 import com.soc.networking.s2c.AddVelocityPayload;
 import com.soc.networking.s2c.BatchParticlePayload;
 import com.soc.networking.s2c.OpenDeathNoteScreenPayload;
+import com.soc.networking.s2c.SetVelocityAndAnglesPayload;
 import com.soc.player.DeathNoteState;
 import com.soc.player.Morph;
 import com.soc.util.*;
@@ -52,6 +51,7 @@ import net.minecraft.entity.projectile.thrown.EnderPearlEntity;
 import net.minecraft.item.*;
 import net.minecraft.item.consume.UseAction;
 import net.minecraft.item.equipment.EquipmentType;
+import net.minecraft.network.packet.s2c.play.EntityVelocityUpdateS2CPacket;
 import net.minecraft.network.packet.s2c.play.ParticleS2CPacket;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.registry.*;
@@ -64,8 +64,6 @@ import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.state.property.Properties;
-import net.minecraft.structure.StructurePlacementData;
-import net.minecraft.structure.StructureTemplate;
 import net.minecraft.text.Text;
 import net.minecraft.util.*;
 import net.minecraft.util.hit.BlockHitResult;
@@ -93,6 +91,7 @@ import static com.soc.blocks.util.ModBlocks.CHEST_PLACEHOLDER;
 import static com.soc.blocks.util.ModBlocks.MANY_BEDS_BLOCK;
 import static com.soc.game.manager.AbstractGameManager.getBlockDamagePredicate;
 import static com.soc.items.components.BowComponent.playBowSound;
+import static com.soc.items.util.ModItemFunctions.getPlayersInRangeOrGame;
 import static com.soc.items.util.ModItemFunctions.placePortafort;
 import static com.soc.items.util.ModItemGroups.registerAndGroup;
 import static com.soc.items.util.ExtendedItemSettings.spawnEntityWithVelocity;
@@ -1874,7 +1873,7 @@ public interface ModItems {
 	Item KNOCKBACK_STICK = registerAndGroup("knockback_stick", SocWarsItem::new, new ExtendedItemSettings()
 			.enchantmentGlint()
 			.itemHit((stack, target, attacker) -> {
-				final Vec3d velocity = attacker.getRotationVector().multiply(1.5f).add(0d, 0.2d, 0d);
+				final Vec3d velocity = attacker.getRotationVector().multiply(1.5f, 0.3f, 1.5f).add(0d, 0.2d, 0d);
 				applyKnockback(target, velocity);
 			})
 			.simpleTooltip(Text.translatable("tooltip.knockback_stick").formatted(Formatting.GRAY)),
@@ -1883,9 +1882,8 @@ public interface ModItems {
 	Item TRUE_KNOCKBACK_STICK = registerAndGroup("true_knockback_stick", SocWarsItem::new, new ExtendedItemSettings()
 			.enchantmentGlint()
 			.itemHit((stack, target, attacker) -> {
-				final Vec3d velocity = attacker.getRotationVector().multiply(5f).add(0d, 1d, 0d);
+				final Vec3d velocity = attacker.getRotationVector().multiply(15f, 2f, 15f).add(0d, 1d, 0d);
 				applyKnockback(target, velocity);
-				Events.getInstance().scheduleEvent(() -> applyKnockback(target, velocity), 20L);
 			})
 			.simpleTooltip(Text.translatable("tooltip.true_knockback_stick").formatted(Formatting.GRAY)),
 			ItemGroups.COMBAT
@@ -2136,6 +2134,49 @@ public interface ModItems {
 	@GenerateItem(HANDHELD)
 	Item REINVENTORUM_WAND = registerAndGroup("reinventorium_wand", SocWarsItem::new, new ExtendedItemSettings()
 			.component(ModItemComponents.REINVENTORIUM_WAND, new ReinventoriumWandComponent(150f))
+			.rarity(Rarity.EPIC)
+			.maxDamage(2),
+			ItemGroups.TOOLS
+	);
+	@GenerateItem(HANDHELD)
+	Item DIMENSION_BREAKER = registerAndGroup("dimension_breaker", SocWarsItem::new, new ExtendedItemSettings()
+			.itemUse((world, user, hand) -> {
+				final List<ServerPlayerEntity> players = getPlayersInRangeOrGame(user, 150f).stream().filter(player -> player.getGameMode().isSurvivalLike()).collect(Collectors.toList());
+				if (players.size() < 2) return ActionResult.FAIL;
+
+				user.getStackInHand(hand).decrementUnlessCreative(1, user);
+
+				Collections.shuffle(players);
+
+				final Vec3d firstDestination = players.getFirst().getPos();
+				for (int i = 0; i < players.size() - 1; i++) {
+					final Vec3d destination = players.get((i + 1) % players.size()).getPos();
+					players.get(i).requestTeleport(destination.x, destination.y, destination.z);
+				}
+				players.getLast().requestTeleport(firstDestination.x, firstDestination.y, firstDestination.z);
+
+				if (user.isSneaking()) Collections.shuffle(players);
+
+				final ServerPlayerEntity firstPlayer = players.getFirst();
+				final Vec3d firstVelocity = firstPlayer.getVelocity();
+				final float firstYaw = firstPlayer.getYaw();
+				final float firstPitch = firstPlayer.getPitch();
+				for (int i = 0; i < players.size(); i++) {
+					final ServerPlayerEntity givingPlayer = players.get((i + 1) % players.size());
+					final ServerPlayerEntity receivingPlayer = players.get(i);
+
+					final Vec3d givingVelocity = givingPlayer.getVelocity();
+
+					receivingPlayer.setVelocity(givingVelocity);
+					receivingPlayer.setAngles(givingPlayer.getYaw(), givingPlayer.getPitch());
+					ServerPlayNetworking.send(receivingPlayer, new SetVelocityAndAnglesPayload(givingVelocity, givingPlayer.getYaw(), givingPlayer.getPitch()));
+				}
+				final ServerPlayerEntity lastPlayer = players.getLast();
+				lastPlayer.setVelocity(firstVelocity);
+				ServerPlayNetworking.send(lastPlayer, new SetVelocityAndAnglesPayload(firstVelocity, firstYaw, firstPitch));
+
+				return ActionResult.SUCCESS;
+			})
 			.rarity(Rarity.EPIC)
 			.maxDamage(2),
 			ItemGroups.TOOLS

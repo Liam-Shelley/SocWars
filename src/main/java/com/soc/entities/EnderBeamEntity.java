@@ -29,8 +29,8 @@ public class EnderBeamEntity extends EnderPearlEntity implements ModifyDrag {
     }
 
     @Override
-    public float getDrag() {
-        return this.isTouchingWater() ? 0.9f : 1f;
+    public double getDrag() {
+        return this.isTouchingWater() ? 0.9d : 1d;
     }
 }
 

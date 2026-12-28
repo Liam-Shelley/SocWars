@@ -29,7 +29,6 @@ import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.minecraft.util.DyeColor;
 import net.minecraft.util.Identifier;
-import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.GameMode;
 import org.jetbrains.annotations.Nullable;
 
@@ -182,7 +181,7 @@ public class SkywarsGameManager extends AbstractGameManager<SkywarsGameMap, Skyw
         this.broadcastDeath(player, source, !canRespawn);
         this.broadcastPacket(new SetTeamLivesPayload(this.getTeam(player), livesRemaining));
 
-        if (this.getAlivePlayers().size() < (super.getPlayers().size() > 1 ? 2 : 1)) {
+        if (this.getNumAlivePlayers() < (this.getPlayers().size() > 1 ? 2 : 1)) {
             this.endGame(false);
             return false;
         }
@@ -269,28 +268,26 @@ public class SkywarsGameManager extends AbstractGameManager<SkywarsGameMap, Skyw
     }
 
     private void onPlayerEliminate(ServerPlayerEntity player) { //Redo this all properly
-        final List<UUID> alivePlayers = this.getAlivePlayers();
-        if (alivePlayers.size() == 2) {
-            this.onGameReducedToTwoPlayers(alivePlayers);
+        if (this.getNumAlivePlayers() == 2) {
+            this.onGameReducedToTwoPlayers(this.getAlivePlayers());
 
             //this.onPlayerDamage(serverPlayerEntities.get(0), null, 0f);
             //this.onPlayerDamage(serverPlayerEntities.get(1), null, 0f); //More disgusting code
         }
     }
 
-    private void onGameReducedToTwoPlayers(List<UUID> alivePlayers) {
+    private void onGameReducedToTwoPlayers(List<ServerPlayerEntity> alivePlayers) {
         for (int i = 15 * 20; i < this.map.getGameDuration(); i += 15 * 20) {
             this.addEvent(i, SkywarsGameManager::pingPlayers, Text.translatable("events.skywars.ping"));
         }
 
-        final List<ServerPlayerEntity> serverPlayerEntities = mapUuidsToPlayers(this.world, alivePlayers);
-        if (serverPlayerEntities.size() != 2) return;
+        if (alivePlayers.size() != 2) return;
 
-        this.bossBarMap.put(serverPlayerEntities.get(1).getUuid(), new CommandBossBar(this.getBossBarId(), serverPlayerEntities.get(1).getDisplayName()));
-        this.bossBarMap.put(serverPlayerEntities.get(0).getUuid(), new CommandBossBar(this.getBossBarId(), serverPlayerEntities.get(0).getDisplayName()));
+        this.bossBarMap.put(alivePlayers.get(1).getUuid(), new CommandBossBar(this.getBossBarId(), alivePlayers.get(1).getDisplayName()));
+        this.bossBarMap.put(alivePlayers.get(0).getUuid(), new CommandBossBar(this.getBossBarId(), alivePlayers.get(0).getDisplayName()));
 
-        serverPlayerEntities.get(0).networkHandler.sendPacket(BossBarS2CPacket.add(this.bossBarMap.get(serverPlayerEntities.get(1).getUuid())));
-        serverPlayerEntities.get(1).networkHandler.sendPacket(BossBarS2CPacket.add(this.bossBarMap.get(serverPlayerEntities.get(0).getUuid())));
+        alivePlayers.get(0).networkHandler.sendPacket(BossBarS2CPacket.add(this.bossBarMap.get(alivePlayers.get(1).getUuid())));
+        alivePlayers.get(1).networkHandler.sendPacket(BossBarS2CPacket.add(this.bossBarMap.get(alivePlayers.get(0).getUuid())));
 
         this.broadcastSound(SoundEvents.ENTITY_WITHER_SPAWN);
     }
@@ -322,7 +319,12 @@ public class SkywarsGameManager extends AbstractGameManager<SkywarsGameMap, Skyw
     //    return super.onPlayerDamage(player, source, amount);
     //}
 
-    private List<UUID> getAlivePlayers() {
-        return this.playerMap.entrySet().stream().filter(entry -> entry.getValue().isAlive()).map(Map.Entry::getKey).toList();
+    private int getNumAlivePlayers() {
+        return (int)this.playerMap.entrySet().stream().filter(entry -> entry.getValue().isAlive()).count();
+    }
+
+    @Override
+    public List<ServerPlayerEntity> getAlivePlayers() {
+        return mapUuidsToPlayers(this.world, this.teams.values().stream().filter(player -> this.playerMap.get(player).isAlive()).toList());
     }
 }
