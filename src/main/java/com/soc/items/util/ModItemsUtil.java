@@ -9,9 +9,16 @@ import com.soc.lib.Events;
 import com.soc.lib.YSplitStructureTemplate;
 import com.soc.nbt.LootChest;
 import com.soc.util.ModBlockTags;
+import com.soc.util.ModItemTags;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
+import net.minecraft.registry.RegistryKeys;
+import net.minecraft.registry.entry.RegistryEntry;
+import net.minecraft.registry.entry.RegistryEntryList;
 import net.minecraft.screen.PlayerScreenHandler;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
@@ -24,12 +31,39 @@ import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Direction;
 import net.minecraft.world.World;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import static com.soc.blocks.util.ModBlocks.CHEST_PLACEHOLDER;
 import static com.soc.lib.SocWarsLib.getColourSwappedBlock;
 
-public interface ModItemFunctions {
+public interface ModItemsUtil {
+	List<Item> MOD_SWORDS = new ArrayList<>();
+
+	static List<Item> getModSwords(World world) {
+		if (MOD_SWORDS.isEmpty()) collectModSwords(world);
+		return MOD_SWORDS;
+	}
+
+	static void initialise() {
+		ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server, resourceManager, success) -> {
+			MOD_SWORDS.clear();
+			collectModSwords(server.getOverworld());
+		});
+	}
+
+	private static void collectModSwords(World world) {
+		world.getRegistryManager()
+				.getOrThrow(RegistryKeys.ITEM)
+				.getOptional(ModItemTags.SWORDS)
+				.map(RegistryEntryList.ListBacked::stream)
+				.orElseGet(Stream::empty)
+				.map(RegistryEntry::value)
+				.forEach(MOD_SWORDS::add);
+	}
+
 	static void placePortafort(ServerWorld serverWorld, PlayerEntity user, BlockPos pos, Direction face) {
 		serverWorld.getStructureTemplateManager().getTemplate(Identifier.of(SocWars.MOD_ID, "portafort")).ifPresent(portafort -> {
 			final YSplitStructureTemplate portafortLayers = new YSplitStructureTemplate(portafort);

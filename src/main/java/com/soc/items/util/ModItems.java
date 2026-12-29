@@ -90,12 +90,11 @@ import static com.soc.blocks.util.ModBlocks.CHEST_PLACEHOLDER;
 import static com.soc.blocks.util.ModBlocks.MANY_BEDS_BLOCK;
 import static com.soc.game.manager.AbstractGameManager.getBlockDamagePredicate;
 import static com.soc.items.components.BowComponent.playBowSound;
-import static com.soc.items.util.ModItemFunctions.getPlayersInRangeOrGame;
-import static com.soc.items.util.ModItemFunctions.placePortafort;
 import static com.soc.items.util.ModItemGroups.registerAndGroup;
 import static com.soc.items.util.ExtendedItemSettings.spawnEntityWithVelocity;
 import static com.soc.items.util.GenerateItem.Model.GENERATED;
 import static com.soc.items.util.GenerateItem.Model.HANDHELD;
+import static com.soc.items.util.ModItemsUtil.*;
 import static com.soc.lib.SocWarsLib.*;
 import static com.soc.util.SphereExplosion.fireExplosion;
 import static net.minecraft.item.Items.ENCHANTED_GOLDEN_APPLE;
@@ -1826,12 +1825,9 @@ public interface ModItems {
 	@GenerateItem(GENERATED)
 	Item GOBLIN_SPAWN_EGG = registerAndGroup("goblin_spawn_egg", SocWarsItem::new, new ExtendedItemSettings()
 			.rarity(Rarity.RARE)
-			.itemUseOnBlock((world, user, hand, state, pos, face) -> {
-				final ZombieEntity goblin = new ZombieEntity(world);
-				goblin.setPosition(pos.offset(face).toBottomCenterPos());
-
+			.spawnEgg(EntityType.ZOMBIE, (user, goblin) -> {
 				goblin.setBaby(true);
-				copyTeam(world, goblin, user);
+				copyTeam(user.getWorld(), goblin, user);
 				goblin.setCustomName(Text.translatable("entity.goblin", user.getDisplayName()));
 
 				goblin.equipStack(EquipmentSlot.HEAD, new ItemStack(Items.NETHERITE_HELMET));
@@ -1839,21 +1835,10 @@ public interface ModItems {
 				goblin.equipStack(EquipmentSlot.LEGS, new ItemStack(Items.NETHERITE_LEGGINGS));
 				goblin.equipStack(EquipmentSlot.FEET, new ItemStack(Items.NETHERITE_BOOTS));
 
-				final List<Item> swords = world.getRegistryManager()
-						.getOrThrow(RegistryKeys.ITEM)
-						.getOptional(ModItemTags.SWORDS)
-						.map(RegistryEntryList.ListBacked::stream)
-						.orElseGet(Stream::empty)
-						.map(RegistryEntry::value)
-						.collect(Collectors.toList());
-				swords.add(Items.NETHERITE_SWORD);
-				goblin.equipStack(EquipmentSlot.MAINHAND, new ItemStack(getRandomElement(swords, world.random)));
+				final List<Item> swords = getModSwords(user.getWorld());
+				final Item sword = user.getRandom().nextFloat() > swords.size() / (swords.size() + 1f) ? NETHERITE_SWORD : getRandomElement(swords, user.getRandom());
 
-				world.spawnEntity(goblin);
-
-				user.getStackInHand(hand).decrementUnlessCreative(1, user);
-
-				return ActionResult.SUCCESS;
+				goblin.equipStack(EquipmentSlot.MAINHAND, new ItemStack(sword));
 			})
 			.simpleTooltip(Text.translatable("tooltip.goblin_spawn_egg")),
 			ItemGroups.SPAWN_EGGS
@@ -2178,6 +2163,12 @@ public interface ModItems {
 			.foodWithPotionTooltip(new FoodComponent(1, 6, true), ModConsumeEffects.SPINACH_CAN)
 			.rarity(Rarity.RARE),
 			ItemGroups.FOOD_AND_DRINK
+	);
+	@GenerateItem(GENERATED)
+	Item RUSSIAN_NESTING_ZOMBIE_SPAWN_EGG = registerAndGroup("russian_nesting_zombie_spawn_egg", SocWarsItem::new, new ExtendedItemSettings()
+			.spawnEgg(ModEntities.RUSSIAN_NESTING_ZOMBIE)
+			.rarity(ExtendedRarity.LEGENDARY),
+			ItemGroups.SPAWN_EGGS
 	);
 
 

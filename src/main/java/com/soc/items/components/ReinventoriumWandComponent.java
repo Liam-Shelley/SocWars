@@ -14,8 +14,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static com.soc.items.util.ModItemFunctions.getPlayersInRangeOrGame;
-import static com.soc.items.util.ModItemFunctions.rotatePlayerInventories;
+import static com.soc.items.util.ModItemsUtil.getPlayersInRangeOrGame;
+import static com.soc.items.util.ModItemsUtil.rotatePlayerInventories;
 
 public record ReinventoriumWandComponent(float range) implements ItemHitComponent, ItemUseComponent {
 	public static final Codec<ReinventoriumWandComponent> CODEC = RecordCodecBuilder.create(instance -> instance.group(

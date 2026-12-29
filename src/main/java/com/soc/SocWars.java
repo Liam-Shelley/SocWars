@@ -16,6 +16,7 @@ import com.soc.game.manager.bedwars.traps.Traps;
 import com.soc.items.util.ModItems;
 import com.soc.items.old.ItemHardCodes;
 import com.soc.items.util.ModItemGroups;
+import com.soc.items.util.ModItemsUtil;
 import com.soc.lib.Coroutines;
 import com.soc.lib.ModEntityAttributes;
 import com.soc.lib.Events;
@@ -48,6 +49,7 @@ public class SocWars implements ModInitializer {
 		ModItems.initialise();
 
 		Sounds.initialise();
+		ModItemsUtil.initialise();
 		ModBlocks.initialise();
 		ModEntities.initialise();
 		ModBlockEntities.initialise();

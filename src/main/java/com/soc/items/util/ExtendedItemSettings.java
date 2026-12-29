@@ -9,13 +9,11 @@ import net.minecraft.block.Blocks;
 import net.minecraft.component.ComponentType;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.*;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityType;
-import net.minecraft.entity.EquipmentSlot;
-import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.*;
 import net.minecraft.entity.damage.DamageType;
 import net.minecraft.entity.effect.StatusEffect;
 import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.projectile.ArrowEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -37,13 +35,15 @@ import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Rarity;
 import net.minecraft.util.Unit;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Direction;
+import net.minecraft.world.event.GameEvent;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.function.Function;
-import java.util.function.IntFunction;
-import java.util.function.Predicate;
+import java.util.function.*;
 import java.util.stream.IntStream;
 
 import static com.soc.items.components.MultiEquippableComponent.createMultiEquippableAttributeModifiers;
@@ -309,6 +309,28 @@ public class ExtendedItemSettings extends Item.Settings {
 				.multiEquippable(
 					EquippableComponent.builder(null).equipSound(material.equipSound()).model(material.assetId()).build(), Arrays.stream(types).map(EquipmentType::getEquipmentSlot).toArray(EquipmentSlot[]::new)
 				);
+	}
+
+	public <T extends Entity> ExtendedItemSettings spawnEgg(EntityType<T> entityType) {
+		return this.spawnEgg(entityType, null);
+	}
+
+	public <T extends Entity> ExtendedItemSettings spawnEgg(EntityType<T> entityType, @Nullable BiConsumer<PlayerEntity, T> consumer) {
+		return this.itemUseOnBlock((world, user, hand, state, pos, face) -> {
+			final ItemStack stack = user.getStackInHand(hand);
+
+			if (world instanceof ServerWorld serverWorld) {
+				final boolean blockIsEmpty = state.getCollisionShape(world, pos).isEmpty();
+				final BlockPos spawnPos = blockIsEmpty ? pos : pos.offset(face);
+				world.emitGameEvent(user, GameEvent.ENTITY_PLACE, spawnPos);
+
+				final T entity = entityType.spawnFromItemStack(serverWorld, stack, user, spawnPos, SpawnReason.SPAWN_ITEM_USE, true, !blockIsEmpty && face == Direction.UP);
+				if (consumer != null) consumer.accept(user, entity);
+			}
+			stack.decrementUnlessCreative(1, user);
+
+			return ActionResult.SUCCESS;
+		});
 	}
 
 	public static <T extends Entity> T spawnEntityWithVelocity(T entity, ServerWorld world, LivingEntity user, float speed) {

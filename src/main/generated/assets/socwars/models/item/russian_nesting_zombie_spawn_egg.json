@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "socwars:item/russian_nesting_zombie_spawn_egg"
+  }
+}
