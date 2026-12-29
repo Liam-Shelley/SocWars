@@ -1906,6 +1906,7 @@ public interface ModItems {
 			.rarity(Rarity.RARE),
 			ItemGroups.COMBAT
 	);
+	@GenerateItem(HANDHELD)
 	Item PORTAFORT = registerAndGroup("portafort", SocWarsItem::new, new ExtendedItemSettings()
 			.itemUseOnBlock((world, user, hand, state, pos, face) -> {
 				if (world instanceof ServerWorld serverWorld) {
@@ -2159,7 +2160,7 @@ public interface ModItems {
 	);
 	@GenerateItem(HANDHELD)
 	Item DIMENSION_BREAKER = registerAndGroup("dimension_breaker", SocWarsItem::new, new ExtendedItemSettings()
-			.itemUse((world, user, hand) -> {
+			.itemUse((world, user, hand) -> { //TODO: Move this to the ModItemFunctions class
 				final List<ServerPlayerEntity> players = getPlayersInRangeOrGame(user, 150f).stream().filter(player -> player.getGameMode().isSurvivalLike()).collect(Collectors.toList());
 				if (players.size() < 2) return ActionResult.FAIL;
 
@@ -2203,7 +2204,7 @@ public interface ModItems {
 	@GenerateItem(GENERATED)
 	Item SPINACH_CAN = registerAndGroup("spinach_can", SocWarsItem::new, new ExtendedItemSettings()
 			.foodWithPotionTooltip(new FoodComponent(1, 6, true), ModConsumeEffects.SPINACH_CAN)
-			.enchantmentGlint(),
+			.rarity(Rarity.RARE),
 			ItemGroups.FOOD_AND_DRINK
 	);
 
