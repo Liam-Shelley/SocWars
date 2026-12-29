@@ -73,4 +73,7 @@ public interface ModConsumeEffects {
 			new StatusEffectInstance(StatusEffects.INSTANT_HEALTH, 1, 100),
 			new StatusEffectInstance(StatusEffects.ABSORPTION, -1, 7)
 	))).build();
+	ConsumableComponent SPINACH_CAN = food().consumeEffect(new ApplyEffectsConsumeEffect(List.of(
+			new StatusEffectInstance(StatusEffects.STRENGTH, 15 * 20, 3)
+	))).build();;
 }

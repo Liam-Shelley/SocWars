@@ -2199,6 +2199,12 @@ public interface ModItems {
 			.maxDamage(2),
 			ItemGroups.TOOLS
 	);
+	@GenerateItem(GENERATED)
+	Item SPINACH_CAN = registerAndGroup("spinach_can", SocWarsItem::new, new ExtendedItemSettings()
+			.foodWithPotionTooltip(new FoodComponent(1, 6, true), ModConsumeEffects.SPINACH_CAN)
+			.enchantmentGlint(),
+			ItemGroups.FOOD_AND_DRINK
+	);
 
 
 
