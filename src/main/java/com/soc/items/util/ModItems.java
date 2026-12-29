@@ -51,7 +51,6 @@ import net.minecraft.entity.projectile.thrown.EnderPearlEntity;
 import net.minecraft.item.*;
 import net.minecraft.item.consume.UseAction;
 import net.minecraft.item.equipment.EquipmentType;
-import net.minecraft.network.packet.s2c.play.EntityVelocityUpdateS2CPacket;
 import net.minecraft.network.packet.s2c.play.ParticleS2CPacket;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.registry.*;
@@ -1875,17 +1874,35 @@ public interface ModItems {
 			.itemHit((stack, target, attacker) -> {
 				final Vec3d velocity = attacker.getRotationVector().multiply(1.5f, 0.3f, 1.5f).add(0d, 0.2d, 0d);
 				applyKnockback(target, velocity);
+				stack.damage(1, attacker, attacker.getActiveHand());
 			})
-			.simpleTooltip(Text.translatable("tooltip.knockback_stick").formatted(Formatting.GRAY)),
+			.simpleTooltip(Text.translatable("tooltip.knockback_stick"))
+			.maxDamage(50)
+			.rarity(Rarity.RARE),
 			ItemGroups.COMBAT
 	);
 	Item TRUE_KNOCKBACK_STICK = registerAndGroup("true_knockback_stick", SocWarsItem::new, new ExtendedItemSettings()
 			.enchantmentGlint()
 			.itemHit((stack, target, attacker) -> {
-				final Vec3d velocity = attacker.getRotationVector().multiply(15f, 2f, 15f).add(0d, 1d, 0d);
+				final Vec3d velocity = attacker.getRotationVector().multiply(10f, 4f, 10f).add(0d, 0.8d, 0d);
 				applyKnockback(target, velocity);
+				stack.damage(1, attacker, attacker.getActiveHand());
 			})
-			.simpleTooltip(Text.translatable("tooltip.true_knockback_stick").formatted(Formatting.GRAY)),
+			.simpleTooltip(Text.translatable("tooltip.true_knockback_stick"))
+			.maxDamage(1)
+			.rarity(ExtendedRarity.LEGENDARY),
+			ItemGroups.COMBAT
+	);
+	@GenerateItem(HANDHELD)
+	Item POOL_CUE = registerAndGroup("pool_cue", SocWarsItem::new, new ExtendedItemSettings()
+			.itemHit((stack, target, attacker) -> {
+				final Vec3d velocity = randomRoundCentredVec3d(attacker.getRandom(), 3d, 0.3d, 3d).add(0d, 0.4d, 0d);
+				applyKnockback(target, velocity);
+				stack.damage(1, attacker, attacker.getActiveHand());
+			})
+			.simpleTooltip(Text.translatable("tooltip.pool_cue"))
+			.maxDamage(20)
+			.rarity(Rarity.RARE),
 			ItemGroups.COMBAT
 	);
 	Item PORTAFORT = registerAndGroup("portafort", SocWarsItem::new, new ExtendedItemSettings()
@@ -1896,7 +1913,8 @@ public interface ModItems {
 				user.getStackInHand(hand).decrementUnlessCreative(1, user);
 
 				return ActionResult.SUCCESS;
-			}),
+			})
+			.simpleTooltip(Text.translatable("tooltip.portafort")),
 			ItemGroups.TOOLS
 	);
 	@GenerateItem(GENERATED)
@@ -1904,7 +1922,7 @@ public interface ModItems {
 			.itemUse((world, user, hand) -> {
 				final Vec3d origin = user.getPos().add(0d, 5d, 0d);
 				for (int i = 0; i < 100; i++) {
-					final Vec3d pos = origin.add(randomCentredVec3d(world.random, 5d));
+					final Vec3d pos = origin.add(randomSquareCentredVec3d(world.random, 5d));
 					world.spawnEntity(new RedShellEntity(world, pos, user));
 				}
 

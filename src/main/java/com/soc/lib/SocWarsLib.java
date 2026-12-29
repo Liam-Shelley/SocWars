@@ -10,7 +10,6 @@ import com.soc.mixin.GetItemSettingsComponentsMap;
 import com.soc.mixin.MostRecentDamage;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
-import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.component.ComponentMap;
 import net.minecraft.component.ComponentType;
@@ -609,16 +608,34 @@ public final class SocWarsLib {
         }
     }
 
-    public static Vec3d randomCentredVec3d(Random random, double xSize, double ySize, double zSize) {
+    ///Generates an evenly randomly distributed point on a sphere assuming that {@code xSize == ySize == zSize}
+    public static Vec3d randomRoundCentredVec3d(Random random, double xSize, double ySize, double zSize) {
+        final double azimuth = 2d * Math.PI * random.nextDouble();
+        final double cosAzimuth = Math.cos(azimuth);
+        final double sinAltitude = 2d * (random.nextDouble() - 1d);
+        final double cosAltitude = Math.sqrt(1d - (sinAltitude * sinAltitude));
+
+        return new Vec3d(cosAzimuth * cosAltitude * xSize, sinAltitude * ySize, Math.sin(azimuth) * cosAltitude * zSize);
+    }
+
+    public static Vec3d randomRoundCentredVec3d(Random random, double size) {
+        return randomRoundCentredVec3d(random, size, size, size);
+    }
+
+    public static Vec3d randomRoundCentredVec3d(Random random) {
+        return randomRoundCentredVec3d(random, 1d);
+    }
+
+    public static Vec3d randomSquareCentredVec3d(Random random, double xSize, double ySize, double zSize) {
         return new Vec3d(random.nextDouble() * 2 * xSize - xSize, random.nextDouble() * 2 * ySize - ySize, random.nextDouble() * 2 * zSize - zSize);
     }
 
-    public static Vec3d randomCentredVec3d(Random random, double size) {
-        return randomCentredVec3d(random, size, size, size);
+    public static Vec3d randomSquareCentredVec3d(Random random, double size) {
+        return randomSquareCentredVec3d(random, size, size, size);
     }
 
-    public static Vec3d randomCentredVec3d(Random random) {
-        return randomCentredVec3d(random, 1d);
+    public static Vec3d randomSquareCentredVec3d(Random random) {
+        return randomSquareCentredVec3d(random, 1d);
     }
 
     @SuppressWarnings("unchecked")
@@ -842,13 +859,11 @@ public final class SocWarsLib {
 		}
 	}
 
-	public static void applyKnockback(LivingEntity target, Vec3d knockback) { //TODO: Fix this because this is bad
-        try {
-            final double knockbackResistance = target.getAttributeValue(EntityAttributes.KNOCKBACK_RESISTANCE);
-            if (knockbackResistance > 0d) {
-                knockback = knockback.multiply(1d - knockbackResistance);
-            }
-        } catch (Exception ignored) {}
+	public static void applyKnockback(LivingEntity target, Vec3d knockback) {
+        final double knockbackResistance = target.getAttributeValue(EntityAttributes.KNOCKBACK_RESISTANCE);
+        if (knockbackResistance > 0d) {
+            knockback = knockback.multiply(1d - knockbackResistance);
+        }
 
 		if (target instanceof ServerPlayerEntity serverPlayer) {
 			serverPlayer.networkHandler.sendPacket(new EntityVelocityUpdateS2CPacket(serverPlayer.getId(), serverPlayer.getVelocity().add(knockback)));

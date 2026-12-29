@@ -180,7 +180,7 @@ public class PlayerData {
     public void addIllusion(World world, EquipmentSlot slot) {
         final long expiryTime = world.getTime() + 3 * 20;
 
-        ifNotNullElse(this.illusions.get(slot), illusion -> illusion.setExpiryTime(expiryTime), () -> illusions.put(slot, new Illusion(randomCentredVec3d(world.random, 3d, 0d, 3d), expiryTime)));
+        ifNotNullElse(this.illusions.get(slot), illusion -> illusion.setExpiryTime(expiryTime), () -> illusions.put(slot, new Illusion(randomSquareCentredVec3d(world.random, 3d, 0d, 3d), expiryTime)));
         ifNotNull(world.getServer(), PlayerDataManager::sendDataToAll);
     }
 

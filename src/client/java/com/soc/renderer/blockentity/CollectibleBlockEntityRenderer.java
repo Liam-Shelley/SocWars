@@ -11,7 +11,7 @@ import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.math.Vec3d;
 import org.joml.Quaternionf;
 
-import static com.soc.lib.SocWarsLib.randomCentredVec3d;
+import static com.soc.lib.SocWarsLib.randomSquareCentredVec3d;
 
 public class CollectibleBlockEntityRenderer implements BlockEntityRenderer<CollectibleBlockEntity> {
     private final BlockRenderManager blockRenderManager;

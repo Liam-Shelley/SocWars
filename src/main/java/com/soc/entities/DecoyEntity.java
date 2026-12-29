@@ -120,7 +120,7 @@ public class DecoyEntity extends MobEntity implements Ownable {
     public boolean damage(ServerWorld world, DamageSource source, float amount) {
         final double particleY = this.getY() + 0.8f * this.getAttributeInstance(EntityAttributes.SCALE).getValue();
 
-        final BatchParticlePayload payload = new BatchParticlePayload(ParticleTypes.CLOUD, nObjects(32, () -> new Vec3d(this.getX(), particleY + 0.5f * world.random.nextFloat(), this.getZ())), nObjects(32, () -> randomCentredVec3d(world.random, 0.2d)));
+        final BatchParticlePayload payload = new BatchParticlePayload(ParticleTypes.CLOUD, nObjects(32, () -> new Vec3d(this.getX(), particleY + 0.5f * world.random.nextFloat(), this.getZ())), nObjects(32, () -> randomSquareCentredVec3d(world.random, 0.2d)));
         for (ServerPlayerEntity serverPlayer : PlayerLookup.around(world, this.getPos(), 50d)) {
             ServerPlayNetworking.send(serverPlayer, payload);
         }

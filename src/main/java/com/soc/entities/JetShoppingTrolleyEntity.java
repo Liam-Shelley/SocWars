@@ -15,8 +15,7 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.math.random.Random;
 import net.minecraft.world.World;
 
-import static com.soc.lib.SocWarsLib.ifNotNull;
-import static com.soc.lib.SocWarsLib.randomCentredVec3d;
+import static com.soc.lib.SocWarsLib.randomSquareCentredVec3d;
 
 public class JetShoppingTrolleyEntity extends Entity implements AllowsDismount {
     public JetShoppingTrolleyEntity(EntityType<JetShoppingTrolleyEntity> entityType, World world) {

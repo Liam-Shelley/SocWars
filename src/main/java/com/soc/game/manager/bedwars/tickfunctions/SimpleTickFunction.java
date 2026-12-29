@@ -1,5 +1,6 @@
 package com.soc.game.manager.bedwars.tickfunctions;
 
+import com.soc.lib.SocWarsLib;
 import com.soc.networking.s2c.BatchParticlePayload;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.component.type.PotionContentsComponent;
@@ -17,7 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static com.soc.game.manager.bedwars.tickfunctions.TickFunctions.register;
-import static com.soc.lib.SocWarsLib.randomCentredVec3d;
+import static com.soc.lib.SocWarsLib.randomSquareCentredVec3d;
 
 public class SimpleTickFunction extends AbstractTickFunction {
     private static final Vec3d UP_ONE_TENTH = new Vec3d(0d, 0.1d, 0d);
@@ -27,7 +28,7 @@ public class SimpleTickFunction extends AbstractTickFunction {
     public static final AbstractTickFunction HEAL_POOL = register(new SimpleTickFunction("heal_pool", PotionContentsComponent.createStack(Items.POTION, Potions.HEALING), (pos, team, tier, world) -> {
         final List<Vec3d> positions = new ArrayList<>(); //Optimise this rubbish at some point hey | nvm the managers take up like 0.5% of the tick time I don't need to optimise this
         for (int i = 0; i < (tier << 2); i++) {
-            positions.add(pos.add(randomCentredVec3d(world.random, 25)));
+            positions.add(pos.add(SocWarsLib.randomSquareCentredVec3d(world.random, 25)));
         }
 
         for (ServerPlayerEntity player : team) {

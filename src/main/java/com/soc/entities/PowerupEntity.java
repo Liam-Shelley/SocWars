@@ -2,6 +2,7 @@ package com.soc.entities;
 
 import com.soc.entities.util.ModEntities;
 import com.soc.game.manager.GamesManager;
+import com.soc.lib.SocWarsLib;
 import com.soc.networking.s2c.BatchParticlePayload;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.entity.Entity;
@@ -24,7 +25,7 @@ import net.minecraft.world.World;
 import java.util.ArrayList;
 import java.util.List;
 
-import static com.soc.lib.SocWarsLib.randomCentredVec3d;
+import static com.soc.lib.SocWarsLib.randomSquareCentredVec3d;
 
 public class PowerupEntity extends Entity {
 	public PowerupEntity(EntityType<?> type, World world) {
@@ -75,7 +76,7 @@ public class PowerupEntity extends Entity {
 
 			final List<Vec3d> velocities = new ArrayList<>(20);
 			for (int i = 0; i < 20; i++) {
-				velocities.add(randomCentredVec3d(this.random, 0.2d).add(0d, 0.1d, 0d));
+				velocities.add(SocWarsLib.randomSquareCentredVec3d(this.random, 0.2d).add(0d, 0.1d, 0d));
 			}
 
 			if (player instanceof ServerPlayerEntity serverPlayer) ServerPlayNetworking.send(serverPlayer, new BatchParticlePayload(ParticleTypes.TRIAL_SPAWNER_DETECTION, this.getPos(), velocities));

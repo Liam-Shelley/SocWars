@@ -44,7 +44,7 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static com.soc.lib.SocWarsLib.iterateInSphere;
-import static com.soc.lib.SocWarsLib.randomCentredVec3d;
+import static com.soc.lib.SocWarsLib.randomSquareCentredVec3d;
 
 public class S2CReceivers {
     public static void initialise() {
@@ -78,7 +78,7 @@ public class S2CReceivers {
                     context.player().playSound(SoundEvents.BLOCK_BAMBOO_WOOD_BUTTON_CLICK_OFF, 1f, currentTime / 200f + 1.1f);
 
                     iterateInSphere(payload.pos(), 5f, 0.5f, currentPos -> {
-                        final Vec3d randomPosOffset = randomCentredVec3d(random).multiply(0.5d);
+                        final Vec3d randomPosOffset = randomSquareCentredVec3d(random).multiply(0.5d);
 
                         final double x = currentPos.getX() + randomPosOffset.x + 0.5d; //How about I don't forget to centre it from the blockpos
                         final double y = currentPos.getY() + randomPosOffset.y + 0.5d;

@@ -122,7 +122,7 @@ public class HideAndSeekGameManager extends AbstractHidingGameManager<HideAndSee
     @Override
     protected void taunt(ServerPlayerEntity player) {
         if (this.playerHasPowerup(player, Powerup.ECCENTRIC)) {
-            final BlockPos pos = BlockPos.ofFloored(player.getPos().add(randomCentredVec3d(this.world.random, 10d)));
+            final BlockPos pos = BlockPos.ofFloored(player.getPos().add(randomSquareCentredVec3d(this.world.random, 10d)));
             this.world.playSound(null, pos, SoundEvents.BLOCK_NOTE_BLOCK_FLUTE.value(), SoundCategory.MASTER, 5, 1);
         } else {
             super.taunt(player);
