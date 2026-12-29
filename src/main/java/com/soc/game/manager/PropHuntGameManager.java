@@ -93,7 +93,7 @@ public class PropHuntGameManager extends AbstractHidingGameManager<PropHuntGameM
 
 	@Override
 	public boolean onPlayerDamage(ServerPlayerEntity player, DamageSource source, float amount) {
-		ifNotNull(this.getDbTable(source.getSource()), PropHuntTable::hitPlayer);
+		ifNotNull(this.getDbTable(source.getAttacker()), PropHuntTable::hitPlayer);
 
 		return super.onPlayerDamage(player, source, amount);
 	}

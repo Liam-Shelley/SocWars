@@ -120,7 +120,7 @@ public abstract class AbstractHidingGameManager<MAP extends AbstractHidingGameMa
 	protected abstract void onHiderDeath(ServerPlayerEntity player, DamageSource source, float amount);
 
 	protected void onSeekerDeath(ServerPlayerEntity player, DamageSource source, float amount) {
-		ifNotNull(this.getDbTable(source.getSource()), AbstractHidingTable::killSeeker);
+		ifNotNull(this.getDbTable(source.getAttacker()), AbstractHidingTable::killSeeker);
 		player.changeGameMode(GameMode.SPECTATOR);
 
 		this.endGame(false, HIDER_COLOUR);

@@ -501,7 +501,7 @@ public final class SocWarsLib {
 
     public static Optional<PlayerEntity> getPlayerAttacker(PlayerEntity player) {
         for (DamageRecord record : ((MostRecentDamage)player.getDamageTracker()).getRecentDamage()) {
-            final Entity source = record.damageSource().getSource();
+            final Entity source = record.damageSource().getAttacker();
             if (source != null && source.getType() == EntityType.PLAYER) {
                 return Optional.of((PlayerEntity)source);
             }

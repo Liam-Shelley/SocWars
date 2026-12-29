@@ -21,7 +21,7 @@ public record GlassArmourComponent() implements ArmourHitComponent {
 			final DamageSource glassSource = damageSource(serverWorld, ModDamageTypes.GLASS_ARMOUR, wearer);
 			final float baseAmount = world.random.nextFloat();
 
-			if (source.getSource() != null) source.getSource().damage(serverWorld, glassSource, baseAmount * 0.25f + 1f);
+			if (source.getAttacker() != null) source.getAttacker().damage(serverWorld, glassSource, baseAmount * 0.25f + 1f);
 
 			wearer.damage(serverWorld, glassSource, baseAmount * 0.2f + 0.5f);
 		}

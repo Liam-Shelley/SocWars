@@ -37,8 +37,8 @@ abstract class ExplosionImplMixin {
 
 	@Inject(method = "getBlocksToDestroy", at = @At("HEAD"))
 	private void socwars$vanillaExplosionBlockProtectionCachePredicate(CallbackInfoReturnable<List<BlockPos>> cir) {
-		final Entity source = this.damageSource.getSource();
-		this.damagePredicate = getBlockDamagePredicate(this.world, true, source instanceof Ownable ownableEntity ? ownableEntity.getOwner() : source);
+		final Entity attacker = this.damageSource.getAttacker();
+		this.damagePredicate = getBlockDamagePredicate(this.world, true, attacker instanceof Ownable ownableEntity ? ownableEntity.getOwner() : attacker);
 	}
 
 	@Redirect(method = "getBlocksToDestroy", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/explosion/ExplosionBehavior;canDestroyBlock(Lnet/minecraft/world/explosion/Explosion;Lnet/minecraft/world/BlockView;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;F)Z"))
