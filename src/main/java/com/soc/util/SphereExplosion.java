@@ -85,6 +85,8 @@ public class SphereExplosion {
             if (world instanceof ServerWorld serverWorld) {
                 entity.damage(serverWorld, source, intensity * damageFactor);
             }
+
+            entity.onExplodedBy(source.getSource()); //TODO: Check whether this should be changed to getAttacker();
         });
 
         if (world instanceof ServerWorld serverWorld) {

@@ -7,6 +7,7 @@ import com.soc.renderer.entity.*;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.block.Blocks;
 import net.minecraft.client.render.entity.ArrowEntityRenderer;
+import net.minecraft.client.render.entity.WindChargeEntityRenderer;
 import net.minecraft.client.render.entity.ZombieEntityRenderer;
 import net.minecraft.util.Identifier;
 
@@ -44,5 +45,6 @@ public interface ModEntityRenderers {
         EntityRendererRegistry.register(ModEntities.SEEKING_BOW_ARROW, ArrowEntityRenderer::new);
 
         EntityRendererRegistry.register(ModEntities.RUSSIAN_NESTING_ZOMBIE, ZombieEntityRenderer::new);
+        EntityRendererRegistry.register(ModEntities.WIND_SUPERCHARGE_ENTITY, WindChargeEntityRenderer::new);
     }
 }

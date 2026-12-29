@@ -1950,34 +1950,7 @@ public interface ModItems {
 	);
 	@GenerateItem(GENERATED)
 	Item WIND_SUPERCHARGE = registerAndGroup("wind_supercharge", SocWarsItem::new, new ExtendedItemSettings()
-			.itemUse((world, user, hand) -> {
-				final WindChargeEntity entity = new WindChargeEntity(user, world, user.getX(), user.getEyeY(), user.getZ()) {
-					@Override
-					protected void createExplosion(Vec3d pos) {
-						this.getWorld().createExplosion(
-								this,
-								null,
-								new AdvancedExplosionBehavior(true, false, Optional.of(20f), Registries.BLOCK.getOptional(BlockTags.BLOCKS_WIND_CHARGE_EXPLOSIONS).map(Function.identity())),
-								pos.getX(),
-								pos.getY(),
-								pos.getZ(),
-								10f,
-								false,
-								World.ExplosionSourceType.TRIGGER,
-								ParticleTypes.GUST_EMITTER_SMALL,
-								ParticleTypes.GUST_EMITTER_LARGE,
-								SoundEvents.ENTITY_WIND_CHARGE_WIND_BURST
-						);
-					}
-				};
-
-				entity.setVelocity(user.getRotationVector().multiply(3f));
-
-				world.spawnEntity(entity);
-
-				user.getStackInHand(hand).decrementUnlessCreative(1, user);
-				return ActionResult.SUCCESS;
-			})
+			.throwable(WindSuperchargeEntity::new, 3f)
 			.rarity(Rarity.EPIC),
 			ItemGroups.COMBAT
 	);

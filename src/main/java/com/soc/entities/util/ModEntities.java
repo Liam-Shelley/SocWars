@@ -190,6 +190,13 @@ public interface ModEntities {
             .vehicleAttachment(-0.7f)
             .maxTrackingRange(8)
     );
+    EntityType<WindSuperchargeEntity> WIND_SUPERCHARGE_ENTITY = ModEntities.registerType(Identifier.of(SocWars.MOD_ID, "wind_supercharge"), EntityType.Builder.<WindSuperchargeEntity>create(WindSuperchargeEntity::new, SpawnGroup.MISC)
+            .dropsNothing() //Ditto with the wind charge
+            .dimensions(0.3125f, 0.3125f)
+            .eyeHeight(0f)
+            .maxTrackingRange(4)
+            .trackingTickInterval(10)
+    );
 
     static <T extends Entity> EntityType<T> registerType(Identifier id, EntityType.Builder<T> type) {
         RegistryKey<EntityType<?>> key = RegistryKey.of(RegistryKeys.ENTITY_TYPE, id);
