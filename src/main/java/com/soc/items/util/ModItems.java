@@ -1783,7 +1783,7 @@ public interface ModItems {
 	);
 	Item ANTI_GRAVITY_BOW = registerAndGroup("anti_gravity_bow", SocWarsItem::new, new ExtendedItemSettings()
 			.rarity(Rarity.EPIC)
-			.bow(0.35f, 1f, ModEntities.ANTI_GRAVITY_BOW_ARROW, 100),
+			.bow(0.4f, 2f, ModEntities.ANTI_GRAVITY_BOW_ARROW, 100),
 			ItemGroups.COMBAT
 	);
 	Item UNSTOPPABLE_BOW = registerAndGroup("unstoppable_bow", SocWarsItem::new, new ExtendedItemSettings()

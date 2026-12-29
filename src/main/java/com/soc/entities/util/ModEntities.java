@@ -13,7 +13,7 @@ import net.minecraft.registry.RegistryKeys;
 import net.minecraft.util.Identifier;
 
 public interface ModEntities {
-    static void initialise() {}
+	static void initialise() {}
 
     EntityType<BWFireballEntity> FIREBALL = ModEntities.registerType(Identifier.of(SocWars.MOD_ID, "fireball"), EntityType.Builder.<BWFireballEntity>create((type, world) -> new BWFireballEntity(type, world, 4f, BWFireballEntity::fireballExplosion), SpawnGroup.MISC)
             .dropsNothing()
@@ -182,6 +182,13 @@ public interface ModEntities {
             .dropsNothing()
             .dimensions(0.4f, 0.35f)
             .maxTrackingRange(2)
+    );
+    EntityType<RussianNestingZombieEntity> RUSSIAN_NESTING_ZOMBIE = ModEntities.registerType(Identifier.of(SocWars.MOD_ID, "russian_nesting_zombie"), EntityType.Builder.<RussianNestingZombieEntity>create(RussianNestingZombieEntity::new, SpawnGroup.MONSTER)
+            .dimensions(0.6f, 1.95f) //Yeah these are just the same as the normal zombie
+            .eyeHeight(1.74f)
+            .passengerAttachments(2.0125f)
+            .vehicleAttachment(-0.7f)
+            .maxTrackingRange(8)
     );
 
     static <T extends Entity> EntityType<T> registerType(Identifier id, EntityType.Builder<T> type) {

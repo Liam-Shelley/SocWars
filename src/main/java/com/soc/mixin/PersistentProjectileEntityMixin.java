@@ -85,6 +85,6 @@ public abstract class PersistentProjectileEntityMixin extends ProjectileEntityMi
 
 	@WrapMethod(method = "applyDrag")
 	private void socwar$modifyDrag(float drag, Operation<Void> original) {
-		original.call((Object)this instanceof ModifyDrag modifyDrag ? modifyDrag.getDrag() : drag);
+		original.call((Object)this instanceof ModifyDrag modifyDrag ? (float)modifyDrag.getDrag() : drag);
 	}
 }
