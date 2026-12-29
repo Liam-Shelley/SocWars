@@ -1896,7 +1896,8 @@ public interface ModItems {
 	@GenerateItem(HANDHELD)
 	Item POOL_CUE = registerAndGroup("pool_cue", SocWarsItem::new, new ExtendedItemSettings()
 			.itemHit((stack, target, attacker) -> {
-				final Vec3d velocity = randomRoundCentredVec3d(attacker.getRandom(), 3d, 0.3d, 3d).add(0d, 0.4d, 0d);
+				final double speed = attacker.getVelocity().length() * 5d + 0.2d; //Hopefully this gets it into a range of roughly 0-1 for the sake of the next line's comprehensibility
+				final Vec3d velocity = randomRoundCentredVec3d(attacker.getRandom(), 2d, 0.2d, 2d).add(0d, 0.3d, 0d).multiply(speed);
 				applyKnockback(target, velocity);
 				stack.damage(1, attacker, attacker.getActiveHand());
 			})
