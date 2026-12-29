@@ -1,0 +1,6 @@
+{
+  "parent": "socwars:item/guardian_fairy",
+  "textures": {
+    "layer0": "socwars:item/guardian_fairy_used"
+  }
+}

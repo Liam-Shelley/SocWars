@@ -17,6 +17,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Objects;
 import java.util.Optional;
 
+@Deprecated
 public record OptionalProperty(Identifier component, String field, @NotNull Cache cache) implements BooleanProperty { //TODO: Nuke this whole thing into orbit - maybe it's actually not that bad now that I cache it?
 	public static final MapCodec<OptionalProperty> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			Identifier.CODEC.fieldOf("component").forGetter(OptionalProperty::component),

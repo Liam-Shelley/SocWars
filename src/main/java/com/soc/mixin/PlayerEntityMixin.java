@@ -7,6 +7,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.soc.entities.util.CanHitInContext;
+import com.soc.items.components.FullDeathProtectionComponent;
 import com.soc.items.components.ModItemComponents;
 import com.soc.items.components.MultiEquippableComponent;
 import com.soc.networking.s2c.CustomDeathProtectionPayload;
@@ -89,7 +90,7 @@ abstract class PlayerEntityMixin extends LivingEntityMixin {
 	@Override
 	protected void socwars$customDeathProtectors(DamageSource source, CallbackInfoReturnable<Boolean> cir) {
 		for (ItemStack itemStack : this.inventory) {
-			final Float deathProtection = itemStack.get(ModItemComponents.FULL_DEATH_PROTECTION);
+			final FullDeathProtectionComponent deathProtection = itemStack.get(ModItemComponents.FULL_DEATH_PROTECTION);
 			if (deathProtection != null) {
 				this.socwars$savePlayer(deathProtection, itemStack);
 				cir.setReturnValue(true);
@@ -99,9 +100,11 @@ abstract class PlayerEntityMixin extends LivingEntityMixin {
 	}
 
 	@Unique
-	private void socwars$savePlayer(float health, ItemStack stack) {
-		this.setHealth(health);
+	private void socwars$savePlayer(FullDeathProtectionComponent deathProtection, ItemStack stack) {
+		this.setHealth(deathProtection.health());
+		stack.set(ModItemComponents.FULL_DEATH_PROTECTION, deathProtection.use());
 		ifNotNull(stack.get(DataComponentTypes.DEATH_PROTECTION), component -> component.applyDeathEffects(stack, (PlayerEntity)(Object)this));
+
 
 		if ((Object)this instanceof ServerPlayerEntity serverPlayer) {
 			final CustomDeathProtectionPayload payload = new CustomDeathProtectionPayload(serverPlayer.getId(), stack.copy());

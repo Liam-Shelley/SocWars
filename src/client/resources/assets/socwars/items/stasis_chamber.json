@@ -9,8 +9,6 @@
       "type": "minecraft:model",
       "model": "socwars:item/stasis_chamber/full"
     },
-    "property": "socwars:optional_property",
-    "component": "socwars:stasis_chamber",
-    "field": "pos"
+    "property": "socwars:stasis_chamber"
   }
 }

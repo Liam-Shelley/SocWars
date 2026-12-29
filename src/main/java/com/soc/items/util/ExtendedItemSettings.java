@@ -179,7 +179,7 @@ public class ExtendedItemSettings extends Item.Settings {
 
 	public ExtendedItemSettings fullDeathProtection(float health, DeathProtectionComponent deathProtection) {
 		return this
-				.component(ModItemComponents.FULL_DEATH_PROTECTION, health)
+				.component(ModItemComponents.FULL_DEATH_PROTECTION, new FullDeathProtectionComponent(health, false))
 				.component(DataComponentTypes.DEATH_PROTECTION, deathProtection);
 	}
 
