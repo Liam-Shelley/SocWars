@@ -95,7 +95,9 @@
         "socwars:bedwars_shop_data/simple_items/demolitionist_helmet",
         "socwars:bedwars_shop_data/simple_items/gambler_helmet",
         "socwars:bedwars_shop_data/simple_items/glass_helmet",
-        "socwars:bedwars_shop_data/simple_items/illusioner_boots"
+        "socwars:bedwars_shop_data/simple_items/illusioner_boots",
+        "socwars:bedwars_shop_data/simple_items/pilot_helmet",
+        "socwars:bedwars_shop_data/simple_items/cactus_helmet"
       ]
     },
     {
@@ -106,7 +108,8 @@
         "socwars:bedwars_shop_data/simple_items/demolitionist_chestplate",
         "socwars:bedwars_shop_data/simple_items/gambler_chestplate",
         "socwars:bedwars_shop_data/simple_items/glass_chestplate",
-        "socwars:bedwars_shop_data/simple_items/illusioner_boots"
+        "socwars:bedwars_shop_data/simple_items/illusioner_chestaplate",
+        "socwars:bedwars_shop_data/simple_items/cactus_chestaplate"
       ]
     },
     {
@@ -117,7 +120,8 @@
         "socwars:bedwars_shop_data/simple_items/demolitionist_leggings",
         "socwars:bedwars_shop_data/simple_items/gambler_leggings",
         "socwars:bedwars_shop_data/simple_items/glass_leggings",
-        "socwars:bedwars_shop_data/simple_items/illusioner_boots"
+        "socwars:bedwars_shop_data/simple_items/illusioner_leggings",
+        "socwars:bedwars_shop_data/simple_items/cactus_leggings"
       ]
     },
     {
@@ -128,7 +132,8 @@
         "socwars:bedwars_shop_data/simple_items/demolitionist_boots",
         "socwars:bedwars_shop_data/simple_items/gambler_boots",
         "socwars:bedwars_shop_data/simple_items/glass_boots",
-        "socwars:bedwars_shop_data/simple_items/illusioner_boots"
+        "socwars:bedwars_shop_data/simple_items/illusioner_boots",
+        "socwars:bedwars_shop_data/simple_items/cactis_boots"
       ]
     }
   ]

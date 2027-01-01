@@ -48,7 +48,8 @@
       "options": [
         "socwars:bedwars_shop_data/simple_items/chorus_fruit_salad",
         "socwars:bedwars_shop_data/simple_items/diamond_apple",
-        "socwars:bedwars_shop_data/simple_items/enchanted_diamond_apple"
+        "socwars:bedwars_shop_data/simple_items/enchanted_diamond_apple",
+        "socwars:bedwars_shop_data/simple_items/spinach_can"
       ]
     },
     {
@@ -59,6 +60,22 @@
         "socwars:bedwars_shop_data/simple_items/enchanted_emerald_apple",
         "socwars:bedwars_shop_data/simple_items/netherite_apple",
         "socwars:bedwars_shop_data/simple_items/enchanted_netherite_apple"
+      ]
+    },
+    {
+      "x": 7,
+      "y": 0,
+      "options": [
+        "socwars:bedwars_shop_data/simple_items/empty",
+        "socwars:bedwars_shop_data/simple_items/empty",
+        "socwars:bedwars_shop_data/simple_items/empty",
+        "socwars:bedwars_shop_data/simple_items/empty",
+        "socwars:bedwars_shop_data/simple_items/empty",
+        "socwars:bedwars_shop_data/simple_items/empty",
+        "socwars:bedwars_shop_data/simple_items/empty",
+        "socwars:bedwars_shop_data/simple_items/empty",
+        "socwars:bedwars_shop_data/simple_items/empty",
+        "socwars:bedwars_shop_data/simple_items/infinity_potato"
       ]
     }
   ]

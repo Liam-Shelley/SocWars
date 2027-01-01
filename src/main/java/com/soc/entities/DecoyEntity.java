@@ -130,7 +130,7 @@ public class DecoyEntity extends MobEntity implements Ownable {
         this.discard();
 
         if (this.explodes) {
-            SphereExplosion.explode(world, this.getPos(), 5f, 1f, 1.75f, 6f, true, this, this.getOwner(), ModDamageTypes.DECOY);
+            SphereExplosion.explode(world, this.getPos(), 5f, 1f, 1.75f, 2f, true, this, this.getOwner(), ModDamageTypes.DECOY);
         }
 
         return true;

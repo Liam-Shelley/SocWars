@@ -37,7 +37,7 @@ public class CaltropEntityRenderer extends GroupedEntityRenderer<CaltropEntity, 
     }
 
     private static RenderLayer getRenderLayer() {
-        return RenderLayer.getEntitySolid(Identifier.of(SocWars.MOD_ID, "textures/entity/caltrop.png"));
+        return RenderLayer.getEntitySolid(Identifier.of(SocWars.MOD_ID, "textures/entity/caltrops.png"));
     }
 
     @Override

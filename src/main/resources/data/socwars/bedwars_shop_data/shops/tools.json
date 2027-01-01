@@ -51,7 +51,8 @@
       "options": [
         "socwars:bedwars_shop_data/simple_items/extendo_bridge",
         "socwars:bedwars_shop_data/simple_items/decoy_glove",
-        "socwars:bedwars_shop_data/simple_items/decoy_glove_mk2"
+        "socwars:bedwars_shop_data/simple_items/decoy_glove_mk2",
+        "socwars:bedwars_shop_data/simple_items/goblin_spawn_egg"
       ]
     },
     {
@@ -73,7 +74,8 @@
         "socwars:bedwars_shop_data/simple_items/postura",
         "socwars:bedwars_shop_data/simple_items/god_complex",
         "socwars:bedwars_shop_data/simple_items/gravity_orb",
-        "socwars:bedwars_shop_data/simple_items/inflatable_iron_ingot"
+        "socwars:bedwars_shop_data/simple_items/inflatable_iron_ingot",
+        "socwars:bedwars_shop_data/simple_items/death_note"
       ]
     },
     {
@@ -85,14 +87,17 @@
         "socwars:bedwars_shop_data/simple_items/c_u_e_b",
         "socwars:bedwars_shop_data/simple_items/velocity_staff",
         "socwars:bedwars_shop_data/simple_items/vexing_staff",
-        "socwars:bedwars_shop_data/simple_items/jet_trolley"
+        "socwars:bedwars_shop_data/simple_items/jet_trolley",
+        "socwars:bedwars_shop_data/simple_items/reinventorium_wand"
       ]
     },
     {
       "x": 5,
       "y": 2,
       "options": [
-        "socwars:bedwars_shop_data/simple_items/sponge"
+        "socwars:bedwars_shop_data/simple_items/sponge",
+        "socwars:bedwars_shop_data/simple_items/portafort",
+        "socwars:bedwars_shop_data/simple_items/omniblock"
       ]
     }
   ]

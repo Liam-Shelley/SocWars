@@ -70,7 +70,8 @@
         "socwars:bedwars_shop_data/simple_items/red_shell",
         "socwars:bedwars_shop_data/simple_items/pocket_sand",
         "socwars:bedwars_shop_data/simple_items/wind_staff",
-        "socwars:bedwars_shop_data/simple_items/mobbing_staff"
+        "socwars:bedwars_shop_data/simple_items/mobbing_staff",
+        "socwars:bedwars_shop_data/simple_items/lightning_staff"
       ]
     },
     {
@@ -84,7 +85,8 @@
         "socwars:bedwars_shop_data/simple_items/shrink_ray",
         "socwars:bedwars_shop_data/simple_items/biggening_ray",
         "socwars:bedwars_shop_data/simple_items/blue_shell",
-        "socwars:bedwars_shop_data/simple_items/kinetic_fireball"
+        "socwars:bedwars_shop_data/simple_items/kinetic_fireball",
+        "socwars:bedwars_shop_data/simple_items/wind_supercharge"
       ]
     }
   ]

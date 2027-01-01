@@ -46,7 +46,8 @@
         "socwars:bedwars_shop_data/simple_items/knockforward_sword",
         "socwars:bedwars_shop_data/simple_items/biohacker",
         "socwars:bedwars_shop_data/simple_items/lifethief",
-        "socwars:bedwars_shop_data/simple_items/goo_shovel"
+        "socwars:bedwars_shop_data/simple_items/goo_shovel",
+        "socwars:bedwars_shop_data/simple_items/these_hands"
       ]
     },
     {
@@ -82,7 +83,11 @@
         "socwars:bedwars_shop_data/simple_items/alchemism",
         "socwars:bedwars_shop_data/simple_items/gambler_sword",
         "socwars:bedwars_shop_data/simple_items/pink_sword",
-        "socwars:bedwars_shop_data/simple_items/alpha_sword"
+        "socwars:bedwars_shop_data/simple_items/alpha_sword",
+        "socwars:bedwars_shop_data/simple_items/unsword",
+        "socwars:bedwars_shop_data/simple_items/one_hit_wonder",
+        "socwars:bedwars_shop_data/simple_items/knockback_stick",
+        "socwars:bedwars_shop_data/simple_items/true_knockback_stick"
       ]
     }
   ]
