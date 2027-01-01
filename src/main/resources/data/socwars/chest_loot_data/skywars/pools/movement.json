@@ -56,6 +56,11 @@
     "pool": 9
   },
   {
+    "id": "socwars:pilot_helmet",
+    "tier_4_weight": 5,
+    "pool": 9
+  },
+  {
     "id": "socwars:god_complex",
     "tier_4_weight": 10,
     "pool": 9

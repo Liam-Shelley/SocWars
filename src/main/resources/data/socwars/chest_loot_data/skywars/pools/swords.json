@@ -235,8 +235,35 @@
     "pool": 1
   },
   {
-    "id": "socwars:omniblock",
+    "id": "socwars:unsword",
+    "tier_3_weight": 5,
+    "tier_4_weight": 10,
+    "pool": 1
+  },
+  {
+    "id": "socwars:these_hands",
+    "tier_2_weight": 1,
+    "tier_3_weight": 5,
+    "tier_4_weight": 10,
+    "pool": 1
+  },
+  {
+    "id": "socwars:one_hit_wonder",
+    "tier_1_weight": 1,
+    "tier_2_weight": 1,
+    "tier_3_weight": 1,
     "tier_4_weight": 1,
+    "pool": 1
+  },
+  {
+    "id": "socwars:ban_hammer",
+    "tier_4_weight": 1,
+    "pool": 1
+  },
+  {
+    "id": "socwars:pool_cue",
+    "tier_3_weight": 2,
+    "tier_4_weight": 3,
     "pool": 1
   },
   {

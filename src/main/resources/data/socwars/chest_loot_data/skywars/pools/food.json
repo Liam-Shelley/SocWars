@@ -78,6 +78,12 @@
     "pool": 5
   },
   {
+    "id": "socwars:spinach_can",
+    "tier_3_weight": 1,
+    "tier_4_weight": 2,
+    "pool": 5
+  },
+  {
     "id": "minecraft:golden_apple",
     "tier_1_weight": 7,
     "tier_2_weight": 12,

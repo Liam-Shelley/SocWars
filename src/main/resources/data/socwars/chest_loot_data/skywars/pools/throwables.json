@@ -114,6 +114,17 @@
     "pool": 8
   },
   {
+    "id": "socwars:shellstorm",
+    "tier_4_weight": 2,
+    "pool": 8
+  },
+  {
+    "id": "socwars:wind_supercharge",
+    "tier_3_weight": 1,
+    "tier_4_weight": 2,
+    "pool": 8
+  },
+  {
     "id": "minecraft:ender_pearl",
     "tier_1_weight": 7,
     "tier_2_weight": 4,

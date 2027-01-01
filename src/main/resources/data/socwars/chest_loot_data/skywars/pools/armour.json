@@ -171,6 +171,32 @@
     "pool": 2
   },
   {
+    "id": "socwars:cactus_helmet",
+    "tier_1_weight": 15,
+    "tier_2_weight": 10,
+    "pool": 2
+  },
+  {
+    "id": "socwars:cactus_chestplate",
+    "tier_1_weight": 10,
+    "tier_2_weight": 10,
+    "tier_3_weight": 5,
+    "pool": 2
+  },
+  {
+    "id": "socwars:cactus_leggings",
+    "tier_1_weight": 10,
+    "tier_2_weight": 10,
+    "tier_3_weight": 5,
+    "pool": 2
+  },
+  {
+    "id": "socwars:cactus_boots",
+    "tier_1_weight": 15,
+    "tier_2_weight": 10,
+    "pool": 2
+  },
+  {
     "id": "minecraft:iron_helmet",
     "tier_1_weight": 12,
     "tier_2_weight": 5,
