@@ -88,7 +88,7 @@ public class ExtendedItemSettings extends Item.Settings {
 	public ExtendedItemSettings potionRing(RegistryEntry<StatusEffect> effect, int amplifier) {
 		return this.itemUse((world, user, hand) -> {
 			user.addStatusEffect(new StatusEffectInstance(effect, RING_GRACE_TICKS, amplifier, false, false, false));
-			return ActionResult.FAIL;
+			return ActionResult.PASS;
 		});
 	}
 
@@ -96,7 +96,7 @@ public class ExtendedItemSettings extends Item.Settings {
 		return this.itemUse((world, user, hand) -> {
 			user.addStatusEffect(new StatusEffectInstance(effect1, RING_GRACE_TICKS, amplifier1, false, false, false));
 			user.addStatusEffect(new StatusEffectInstance(effect2, RING_GRACE_TICKS, amplifier2, false, false, false));
-			return ActionResult.FAIL;
+			return ActionResult.PASS;
 		});
 	}
 
