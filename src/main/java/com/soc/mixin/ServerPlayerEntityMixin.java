@@ -2,6 +2,7 @@ package com.soc.mixin;
 
 import com.soc.items.components.ModItemComponents;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.damage.DamageTypes;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -28,7 +29,7 @@ abstract class ServerPlayerEntityMixin extends PlayerEntityMixin {
 
 		if (pieces > 0) {
 			final Box box = new Box(this.getPos().x - 1.5d, this.getPos().y, this.getPos().z - 1.5d, this.getPos().x + 1.5d, this.getPos().y + 1d, this.getPos().z + 1.5d);
-			final List<Entity> otherEntities = this.getWorld().getOtherEntities((Entity)(Object)this, box);
+			final List<Entity> otherEntities = this.getWorld().getOtherEntities((Entity)(Object)this, box, entity -> entity instanceof LivingEntity);
 
 			if (!otherEntities.isEmpty()) {
 				final DamageSource source = damageSource(this.getWorld(), DamageTypes.CACTUS, (Entity)(Object)this);

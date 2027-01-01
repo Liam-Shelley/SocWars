@@ -1,6 +1,6 @@
 {
-  "parent": "socwars:item/ender_staff/base",
+  "parent": "socwars:item/lightning_staff/base",
   "textures": {
-    "layer0": "socwars:item/ender_staff/hold_2"
+    "layer0": "socwars:item/lightning_staff/hold_2"
   }
 }
