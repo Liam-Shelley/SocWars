@@ -5,8 +5,6 @@ import com.soc.SocWars;
 import com.soc.items.util.ExtendedRarity;
 import com.soc.util.ServerArmPose;
 import net.minecraft.component.ComponentType;
-import net.minecraft.component.type.EquippableComponent;
-import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageType;
 import net.minecraft.item.consume.UseAction;
@@ -17,7 +15,6 @@ import net.minecraft.registry.RegistryKeys;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.Unit;
 
-import java.util.List;
 import java.util.function.Predicate;
 
 public interface ModItemComponents {

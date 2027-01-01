@@ -121,6 +121,6 @@ public class SocWarsItem extends Item { //I wonder if I should just turn this in
 	}
 
 	private static ActionResult combineActionResults(ActionResult a, ActionResult b) {
-		return b.isAccepted() ? a : a.isAccepted() ? b : a;
+		return a == ActionResult.FAIL ? a : b == ActionResult.FAIL ? b : a;
 	}
 }
