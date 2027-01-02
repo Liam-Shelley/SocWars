@@ -4,6 +4,9 @@
     "socwars:sphere_explosion",
     "socwars:holy_hand_grenade",
     "socwars:catastrophe_bow_backfire",
-    "socwars:decoy"
+    "socwars:decoy",
+    "socwars:nuclear_bomb",
+    "socwars:red_shell",
+    "socwars:blue_shell"
   ]
 }

@@ -1,6 +1,7 @@
 package com.soc.util;
 
 import com.soc.entities.util.PreExplosion;
+import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.minecraft.block.AbstractFireBlock;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
@@ -14,6 +15,7 @@ import net.minecraft.registry.RegistryKey;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundEvents;
+import net.minecraft.text.Text;
 import net.minecraft.util.math.*;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
@@ -25,10 +27,13 @@ import java.util.Set;
 import java.util.function.BiPredicate;
 
 import static com.soc.game.manager.AbstractGameManager.getBlockDamagePredicate;
-import static com.soc.lib.SocWarsLib.damageSource;
-import static com.soc.lib.SocWarsLib.iterateInSphere;
+import static com.soc.lib.SocWarsLib.*;
 
 public class SphereExplosion {
+    public static final float DAMAGE_CURVE_DIVISION_CEILING = 2f;
+    public static final float DAMAGE_CURVE_FALLOFF_EXPONENT = 1.75f;
+    public static final float MINIMUM_DAMAGE = 0.5f;
+
     private SphereExplosion() {}
 
     public static void explode(World world, Vec3d centre, float explosionRadius, float explosionVariance, float damageFactor, float knockbackFactor, boolean blockDamage, @Nullable Entity causingEntity, @Nullable RegistryKey<DamageType> damageType) {
@@ -59,42 +64,46 @@ public class SphereExplosion {
     }
 
     private static void applyDamageAndKnockback(World world, Vec3d centre, float explosionRadius, float damageFactor, float knockbackFactor, DamageSource source) {
-        final Box box = Box.of(centre, explosionRadius * 2f, explosionRadius * 2f, explosionRadius * 2f);
+        final Box box = Box.of(centre, explosionRadius * 4f, explosionRadius * 4f, explosionRadius * 4f);
         PreExplosion.applyForWorld(world, box);
 
         final List<Entity> nearbyEntities = world.getOtherEntities(null, box);
         final Set<PlayerEntity> knockbackAppliedPlayers = new HashSet<>();
 
         nearbyEntities.forEach(entity -> {
-            final Vec3d pos = entity.getPos();
-            final float distance = (float)pos.squaredDistanceTo(centre);
+            final Vec3d localCentre = new Vec3d(centre.x, centre.y - Math.clamp(centre.y - entity.getY(), 0d, entity.getHeight()), centre.z); //Vertical line sdf. Many thanks to Inigo Quilez the absolute legend
+
+            final Vec3d entityPos = entity.getPos();
+            final float distance = (float) entityPos.distanceTo(localCentre);
 
             if (distance > explosionRadius * 2f) return;
 
             //TODO: Check obstruction
-            final float intensity = Math.min(1f / (float)Math.pow(distance, 0.25d), 1.5f) * explosionRadius;
+            final float distanceOffset = (float)Math.pow(explosionRadius / DAMAGE_CURVE_DIVISION_CEILING, 1f / DAMAGE_CURVE_FALLOFF_EXPONENT);
+            final float intensity = Math.min(DAMAGE_CURVE_DIVISION_CEILING, explosionRadius / (float)Math.pow(distance + distanceOffset, DAMAGE_CURVE_FALLOFF_EXPONENT)) * explosionRadius;
 
-            final Vec3d knockback = pos.subtract(centre.subtract(0d, 0.5d, 0d)).normalize().multiply(intensity * knockbackFactor * 0.25f);
+            final float damage = intensity * damageFactor;
+            final float knockbackAmount = intensity * knockbackFactor * 0.25f;
+            final Vec3d knockback = entityPos.subtract(localCentre.subtract(0d, 0.5d, 0d)).normalize().multiply(knockbackAmount);
+
             if (entity instanceof ServerPlayerEntity serverPlayer) {
-                serverPlayer.networkHandler.sendPacket(new ExplosionS2CPacket(centre, Optional.of(knockback), ParticleTypes.EXPLOSION, SoundEvents.ENTITY_GENERIC_EXPLODE));
+                serverPlayer.networkHandler.sendPacket(new ExplosionS2CPacket(localCentre, Optional.of(knockback), ParticleTypes.EXPLOSION, SoundEvents.ENTITY_GENERIC_EXPLODE));
                 knockbackAppliedPlayers.add(serverPlayer);
+                serverPlayer.sendMessage(Text.of("distance: " + distance + " intensityFactor: " + intensity / explosionRadius + " intensity: " + intensity + " damage: " + damage), false);
             } else {
                 entity.addVelocity(knockback);
             }
 
-            if (world instanceof ServerWorld serverWorld) {
-                entity.damage(serverWorld, source, intensity * damageFactor);
+            if (damage > MINIMUM_DAMAGE && world instanceof ServerWorld serverWorld) {
+                entity.damage(serverWorld, source, damage);
+                entity.onExplodedBy(source.getSource());
             }
-
-            entity.onExplodedBy(source.getSource()); //TODO: Check whether this should be changed to getAttacker();
         });
 
         if (world instanceof ServerWorld serverWorld) {
-            serverWorld.getPlayers().forEach(player -> {
-               if (player.getPos().isInRange(centre, 250) && !knockbackAppliedPlayers.contains(player)) {
-                   player.networkHandler.sendPacket(new ExplosionS2CPacket(centre, Optional.empty(), ParticleTypes.EXPLOSION, SoundEvents.ENTITY_GENERIC_EXPLODE));
-               }
-            });
+            for (ServerPlayerEntity serverPlayer : PlayerLookup.around(serverWorld, centre, 250)) {
+               if (!knockbackAppliedPlayers.contains(serverPlayer)) serverPlayer.networkHandler.sendPacket(new ExplosionS2CPacket(centre, Optional.empty(), ParticleTypes.EXPLOSION, SoundEvents.ENTITY_GENERIC_EXPLODE));
+            }
         }
     }
 

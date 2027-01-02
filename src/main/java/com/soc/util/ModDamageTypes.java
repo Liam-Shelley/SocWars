@@ -26,6 +26,8 @@ public interface ModDamageTypes {
     RegistryKey<DamageType> BURNING_CALTROP = register("burning_caltrop");
     RegistryKey<DamageType> RED_SHELL = register("red_shell");
     RegistryKey<DamageType> BLUE_SHELL = register("blue_shell");
+    RegistryKey<DamageType> CACTUS_ARMOUR = register("cactus_armour");
+    RegistryKey<DamageType> NUCLEAR_BOMB = register("nuclear_bomb");
 
     static RegistryKey<DamageType> register(String id) {
         return RegistryKey.of(RegistryKeys.DAMAGE_TYPE, Identifier.of(SocWars.MOD_ID, id));

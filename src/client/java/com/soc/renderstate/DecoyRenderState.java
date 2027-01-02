@@ -1,5 +1,6 @@
 package com.soc.renderstate;
 
+import com.soc.SocWars;
 import com.soc.entities.DecoyEntity;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.PlayerListEntry;

@@ -1,3 +1,8 @@
 {
-  "parent": "minecraft:block/cube_all"
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "socwars:block/omniblock/bottom",
+    "side": "socwars:block/omniblock/side",
+    "top": "socwars:block/omniblock/top"
+  }
 }

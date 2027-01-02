@@ -859,8 +859,8 @@ public final class SocWarsLib {
 		}
 	}
 
-	public static void applyKnockback(LivingEntity target, Vec3d knockback) {
-        final double knockbackResistance = target.getAttributeValue(EntityAttributes.KNOCKBACK_RESISTANCE);
+	public static void applyKnockback(Entity target, Vec3d knockback) {
+        final double knockbackResistance = target instanceof LivingEntity livingTarget ? livingTarget.getAttributeValue(EntityAttributes.KNOCKBACK_RESISTANCE) : 0d;
         if (knockbackResistance > 0d) {
             knockback = knockback.multiply(1d - knockbackResistance);
         }

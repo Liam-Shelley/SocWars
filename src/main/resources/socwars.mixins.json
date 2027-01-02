@@ -17,6 +17,7 @@
     "ChestDepositableProperty",
     "ClearInventoryHoverItem",
     "ConditionallyConsumableComponent",
+    "DeathShowPlayerAttacker",
     "DepositableChest",
     "DepositableEnderChest",
     "DisableAdvancementNotifications",

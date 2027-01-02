@@ -5,11 +5,11 @@
   },
   "display": {
     "firstperson_righthand": {
-      "rotation": [0, 88, 2],
+      "rotation": [-5, 95, -35],
       "translation": [-2, 2, -2]
     },
     "firstperson_lefthand": {
-      "rotation": [0, -86, -2],
+      "rotation": [-5, -79, 35],
       "translation": [-2, 2, -2]
     },
     "thirdperson_righthand": {

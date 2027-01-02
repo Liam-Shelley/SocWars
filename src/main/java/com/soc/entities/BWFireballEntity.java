@@ -57,12 +57,12 @@ public class BWFireballEntity extends FireballEntity {
     }
 
     public static void fireballExplosion(ServerWorld world, Vec3d pos, float explosionPower, BWFireballEntity fireball, Entity owner) {
-        SphereExplosion.explode(world, pos, explosionPower, 1.5f, 1.1f, 1f, true, fireball, owner, null);
+        SphereExplosion.explode(world, pos, explosionPower, 1.5f, 1.1f, 1.5f, true, fireball, owner, null);
         SphereExplosion.fireExplosion(world, BlockPos.ofFloored(pos), explosionPower, 0.2f, owner);
     }
 
     public static void kineticFireballExplosion(ServerWorld world, Vec3d pos, float explosionPower, BWFireballEntity fireball, Entity owner) {
-        SphereExplosion.explode(world, pos, explosionPower, 1.5f, 1.1f, 3f, true, fireball, owner, null);
+        SphereExplosion.explode(world, pos, explosionPower, 2f, 1.2f, 4f, true, fireball, owner, null);
         SphereExplosion.fireExplosion(world, BlockPos.ofFloored(pos), explosionPower, 0.2f, owner);
     }
 
@@ -103,7 +103,7 @@ public class BWFireballEntity extends FireballEntity {
     }
 
     public static Entity kineticFireball(LivingEntity user) {
-        return new BWFireballEntity(ModEntities.FIREBALL, user.getWorld(), user, Vec3d.ZERO, 4f, BWFireballEntity::kineticFireballExplosion);
+        return new BWFireballEntity(ModEntities.FIREBALL, user.getWorld(), user, Vec3d.ZERO, 6f, BWFireballEntity::kineticFireballExplosion);
     }
 
     public static BWFireballEntity waterball(LivingEntity user) {

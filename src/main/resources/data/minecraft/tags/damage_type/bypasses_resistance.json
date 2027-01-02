@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "socwars:death_note"
+    "socwars:death_note",
+    "socwars:one_hit_wonder"
   ]
 }

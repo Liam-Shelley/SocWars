@@ -1738,7 +1738,8 @@ public interface ModItems {
 						world.spawnEntity(lightning);
 					}
 
-					return !world.getBlockState(BlockPos.ofFloored(pos)).isAir();
+					final BlockPos blockPos = BlockPos.ofFloored(pos);
+					return !world.getBlockState(blockPos).getCollisionShape(world, blockPos).isEmpty();
 				}));
 			}, 1f, 50)
 			.rarity(Rarity.RARE)

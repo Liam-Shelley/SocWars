@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/cube_bottom_top",
   "textures": {
-    "bottom": "socwars:block/hydrogen_bomb_bottom",
-    "side": "socwars:block/hydrogen_bomb_side",
-    "top": "socwars:block/hydrogen_bomb_top"
+    "bottom": "socwars:block/hydrogen_bomb/bottom",
+    "side": "socwars:block/hydrogen_bomb/side",
+    "top": "socwars:block/hydrogen_bomb/top"
   }
 }

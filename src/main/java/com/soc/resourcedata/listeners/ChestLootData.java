@@ -19,6 +19,7 @@ import net.minecraft.util.JsonHelper;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -88,14 +89,15 @@ public class ChestLootData implements SimpleSynchronousResourceReloadListener {
 
     public void createDebugMessage(Item item, Consumer<Text> textConsumer) {
         final Map<String, ChestLootDataContainer> lootDataMap = this.getLootDataMap();
-        if (!lootDataMap.isEmpty()) {
-            textConsumer.accept(Text.translatable("debug.chest_loot_data"));
-        }
+        textConsumer.accept(Text.translatable("debug.chest_loot_data"));
+
+        final AtomicBoolean isInLoot = new AtomicBoolean(false);
 
         lootDataMap.forEach((context, container) -> {
             final Map<Integer, SkywarsItemData> dataMap = container.getPoolsForKey(item);
             if (!dataMap.isEmpty()) {
                 textConsumer.accept(Text.translatable("debug.chest_loot_data.context", Text.translatable("loot_context." + context)));
+                isInLoot.set(true);
             }
 
             dataMap.forEach((pool, data) -> {
@@ -104,6 +106,8 @@ public class ChestLootData implements SimpleSynchronousResourceReloadListener {
                 textConsumer.accept(data.buildInfoText());
             });
         });
+
+        if (!isInLoot.get()) textConsumer.accept(Text.translatable("debug.chest_loot_data.empty"));
     }
 
     public Text createDebugMessage(Item item) {

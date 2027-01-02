@@ -1,6 +1,7 @@
 package com.soc.mixin;
 
 import com.soc.items.components.ModItemComponents;
+import com.soc.util.ModDamageTypes;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
@@ -32,7 +33,7 @@ abstract class ServerPlayerEntityMixin extends PlayerEntityMixin {
 			final List<Entity> otherEntities = this.getWorld().getOtherEntities((Entity)(Object)this, box, entity -> entity instanceof LivingEntity);
 
 			if (!otherEntities.isEmpty()) {
-				final DamageSource source = damageSource(this.getWorld(), DamageTypes.CACTUS, (Entity)(Object)this);
+				final DamageSource source = damageSource(this.getWorld(), ModDamageTypes.CACTUS_ARMOUR, (Entity)(Object)this);
 				for (Entity otherEntity : otherEntities) {
 					otherEntity.damage((ServerWorld)this.getWorld(), source, pieces * 1.5f);
 				}

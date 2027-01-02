@@ -158,7 +158,7 @@
   },
   {
     "id": "socwars:reinventorium_wand",
-    "tier_1_weight": 2,
+    "tier_1_weight": 3,
     "tier_2_weight": 2,
     "tier_3_weight": 2,
     "tier_4_weight": 2,
@@ -181,6 +181,13 @@
     "tier_2_weight": 3,
     "tier_3_weight": 4,
     "tier_4_weight": 5,
+    "pool": 7
+  },
+  {
+    "id": "socwars:sonic_charger",
+    "tier_2_weight": 1,
+    "tier_3_weight": 2,
+    "tier_4_weight": 4,
     "pool": 7
   },
   {
