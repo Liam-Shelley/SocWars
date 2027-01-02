@@ -89,7 +89,6 @@ public class SphereExplosion {
             if (entity instanceof ServerPlayerEntity serverPlayer) {
                 serverPlayer.networkHandler.sendPacket(new ExplosionS2CPacket(localCentre, Optional.of(knockback), ParticleTypes.EXPLOSION, SoundEvents.ENTITY_GENERIC_EXPLODE));
                 knockbackAppliedPlayers.add(serverPlayer);
-                serverPlayer.sendMessage(Text.of("distance: " + distance + " intensityFactor: " + intensity / explosionRadius + " intensity: " + intensity + " damage: " + damage), false);
             } else {
                 entity.addVelocity(knockback);
             }
