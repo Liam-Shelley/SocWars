@@ -2163,7 +2163,7 @@ public interface ModItems {
 	);
 	@GenerateItem(GENERATED)
 	Item RUSSIAN_NESTING_ZOMBIE_SPAWN_EGG = registerAndGroup("russian_nesting_zombie_spawn_egg", SocWarsItem::new, new ExtendedItemSettings()
-			.spawnEgg(ModEntities.RUSSIAN_NESTING_ZOMBIE)
+			.spawnEgg(ModEntities.RUSSIAN_NESTING_ZOMBIE, (user, zombie) -> copyTeam(user.getWorld(), zombie, user))
 			.rarity(ExtendedRarity.LEGENDARY),
 			ItemGroups.SPAWN_EGGS
 	);

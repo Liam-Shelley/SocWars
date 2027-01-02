@@ -13,8 +13,6 @@ import net.minecraft.text.Text;
 
 import java.util.Optional;
 
-import static com.soc.lib.SocWarsLib.colouredTextFromColour;
-
 public interface ShoutCommand {
     String SHOUT_COMMAND_ID = "shout";
     String MESSAGE_ARGUMENT = "message";

@@ -9,6 +9,7 @@ public interface ModCommands {
         CommandRegistrationCallback.EVENT.register(EndGameCommand::register);
         CommandRegistrationCallback.EVENT.register(CollectiblesCommand::register);
         CommandRegistrationCallback.EVENT.register(QueueCommand::register);
+        CommandRegistrationCallback.EVENT.register(ShoutCommand::register);
 
         GameIdArgumentType.initialise();
         GameTypeArgumentType.initialise();
