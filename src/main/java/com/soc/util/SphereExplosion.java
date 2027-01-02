@@ -71,7 +71,7 @@ public class SphereExplosion {
         final Set<PlayerEntity> knockbackAppliedPlayers = new HashSet<>();
 
         nearbyEntities.forEach(entity -> {
-            final Vec3d localCentre = new Vec3d(centre.x, centre.y - Math.clamp(centre.y - entity.getY(), 0d, entity.getHeight()), centre.z); //Vertical line sdf. Many thanks to Inigo Quilez the absolute legend
+            final Vec3d localCentre = new Vec3d(centre.x, centre.y - (Math.clamp(centre.y - entity.getY(), 0d, entity.getHeight()) * (entity.getHeight() - 0.5d) / entity.getHeight()), centre.z); //Vertical line sdf. Many thanks to Inigo Quilez the absolute legend
 
             final Vec3d entityPos = entity.getPos();
             final float distance = (float) entityPos.distanceTo(localCentre);
